@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">{{ major.name }}</h4>
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">عن التخصص</h5>
+                    <p class="card-text">{{ major.description }}</p>
+                    
+                    <hr>
+                    
+                    <h5>المهارات المطلوبة</h5>
+                    <p>{{ major.required_skills }}</p>
+                    
+                    <h5>طبيعة الدراسة</h5>
+                    <p>{{ major.study_nature }}</p>
+                    
+                    <h5>فرص العمل</h5>
+                    <p>{{ major.job_opportunities }}</p>
+                    
+                    <h5>الجامعات التي تقدمه</h5>
+                    <p>{{ major.universities }}</p>
+                </div>
+                <div class="card-footer">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <strong>متوسط الراتب:</strong> {{ major.average_salary }}
+                        </div>
+                        <div class="col-md-6">
+                            <strong>أنواع الشخصيات المناسبة:</strong> {{ major.personality_types }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="col-lg-4">
+            <div class="card shadow-sm mb-4">
+                <div class="card-header bg-info text-white">
+                    <h5 class="mb-0">تخصصات ذات صلة</h5>
+                </div>
+                <div class="list-group list-group-flush">
+                    {% for related in related_majors %}
+                    <a href="{% url 'majors:major_detail' related.id %}" class="list-group-item list-group-item-action">
+                        {{ related.name }}
+                    </a>
+                    {% empty %}
+                    <div class="list-group-item">لا توجد تخصصات ذات صلة.</div>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <div class="card shadow-sm">
+                <div class="card-header bg-success text-white">
+                    <h5 class="mb-0">هل هذا التخصص يناسبك؟</h5>
+                </div>
+                <div class="card-body">
+                    <p>قم بإجراء اختبار الميول لتعرف التخصصات المناسبة لشخصيتك.</p>
+                    <a href="{% url 'tests:test_home' %}" class="btn btn-success w-100">
+                        ابدأ الاختبار الآن
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- قسم البطل -->
+<section class="hero-section text-center">
+    <div class="container">
+        <h1 class="display-4 mb-4">المرشد الجامعي الذكي</h1>
+        <p class="lead mb-4">اكتشف التخصص الجامعي المناسب لمهاراتك وشخصيتك باستخدام الذكاء الاصطناعي</p>
+        <div class="mt-5">
+            <a href="{% url 'tests:test_home' %}" class="btn btn-light btn-lg me-3">
+                <i class="fas fa-play-circle me-2"></i> ابدأ الاختبار
+            </a>
+            <a href="{% url 'majors:catalog' %}" class="btn btn-outline-light btn-lg">
+                <i class="fas fa-search me-2"></i> استعرض التخصصات
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- الميزات -->
+<section class="py-5">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-4 mb-4">
+                <div class="card feature-card h-100">
+                    <div class="card-body">
+                        <i class="fas fa-brain fa-3x text-primary mb-3"></i>
+                        <h4 class="card-title">ذكاء اصطناعي متقدم</h4>
+                        <p class="card-text">نظام ذكي يحلل مهاراتك وشخصيتك ليقترح أفضل التخصصات الجامعية المناسبة لك.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card feature-card h-100">
+                    <div class="card-body">
+                        <i class="fas fa-book-open fa-3x text-primary mb-3"></i>
+                        <h4 class="card-title">دليل التخصصات</h4>
+                        <p class="card-text">تعرف على كل التخصصات الجامعية، متطلباتها، ومجالات العمل الخاصة بها.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card feature-card h-100">
+                    <div class="card-body">
+                        <i class="fas fa-chart-line fa-3x text-primary mb-3"></i>
+                        <h4 class="card-title">تقييم المهارات</h4>
+                        <p class="card-text">اختبر مهاراتك وقدراتك لتحصل على تقييم دقيق يساعدك في اختيار تخصصك.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- إحصائيات -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row text-center">
+            <div class="col-md-3 mb-3">
+                <h2 class="display-4 text-primary">{{ total_majors }}+</h2>
+                <p class="lead">تخصص جامعي</p>
+            </div>
+            <div class="col-md-3 mb-3">
+                <h2 class="display-4 text-primary">5</h2>
+                <p class="lead">مجالات رئيسية</p>
+            </div>
+            <div class="col-md-3 mb-3">
+                <h2 class="display-4 text-primary">50+</h2>
+                <p class="lead">سؤال في الاختبار</p>
+            </div>
+            <div class="col-md-3 mb-3">
+                <h2 class="display-4 text-primary">100%</h2>
+                <p class="lead">نتائج دقيقة</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

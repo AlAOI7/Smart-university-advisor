@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block title %}تسجيل الخروج - المرشد الجامعي الذكي{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm text-center">
+                <div class="card-body py-5">
+                    <i class="fas fa-sign-out-alt fa-5x text-primary mb-4"></i>
+                    <h2 class="mb-4">تم تسجيل الخروج بنجاح</h2>
+                    <p class="lead mb-4">شكراً لزيارتك لموقع المرشد الجامعي الذكي</p>
+                    
+                    <div class="d-grid gap-3 col-md-8 mx-auto">
+                        <a href="{% url 'login' %}" class="btn btn-primary btn-lg">
+                            <i class="fas fa-sign-in-alt me-2"></i>تسجيل الدخول مرة أخرى
+                        </a>
+                        <a href="{% url 'home' %}" class="btn btn-outline-primary btn-lg">
+                            <i class="fas fa-home me-2"></i>العودة للرئيسية
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% if not user.is_authenticated %}
+<script>
+    // إعادة التوجيه بعد 5 ثواني
+    setTimeout(function() {
+        window.location.href = "{% url 'home' %}";
+    }, 5000);
+</script>
+{% endif %}
+{% endblock %}

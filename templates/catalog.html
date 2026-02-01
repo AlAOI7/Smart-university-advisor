@@ -1,0 +1,485 @@
+{% extends 'base.html' %}
+
+{% block title %}دليل التخصصات الجامعية - المرشد الجامعي الذكي{% endblock %}
+
+{% block content %}
+<!-- العنوان والبحث -->
+<div class="py-5 bg-light">
+    <div class="container">
+        <div class="row mb-4">
+            <div class="col-12 text-center">
+                <h1 class="display-4 mb-3">دليل التخصصات الجامعية</h1>
+                <p class="lead text-muted">استكشف أكثر من 500 تخصص جامعي في مختلف المجالات</p>
+            </div>
+        </div>
+        
+        <!-- شريط البحث والتصفية -->
+        <div class="row mb-4">
+            <div class="col-md-8 mb-3 mb-md-0">
+                <div class="input-group input-group-lg">
+                    <span class="input-group-text bg-white border-end-0">
+                        <i class="fas fa-search"></i>
+                    </span>
+                    <input type="text" class="form-control border-start-0" 
+                           id="searchInput" placeholder="ابحث عن تخصص...">
+                </div>
+            </div>
+            <div class="col-md-4">
+                <select class="form-select form-select-lg" id="filterField">
+                    <option value="">جميع المجالات</option>
+                    <option value="medical">الطبية والصحية</option>
+                    <option value="engineering">الهندسة والتكنولوجيا</option>
+                    <option value="business">الأعمال والإدارة</option>
+                    <option value="arts">الآداب والفنون</option>
+                    <option value="science">العلوم الأساسية</option>
+                    <option value="education">التربية والتعليم</option>
+                    <option value="law">القانون والشرعية</option>
+                </select>
+            </div>
+        </div>
+        
+        <!-- التصفية السريعة -->
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="d-flex flex-wrap gap-2">
+                    <button class="btn btn-outline-primary active filter-btn" data-field="">
+                        الكل
+                    </button>
+                    <button class="btn btn-outline-primary filter-btn" data-field="medical">
+                        <i class="fas fa-stethoscope me-2"></i>طبية
+                    </button>
+                    <button class="btn btn-outline-primary filter-btn" data-field="engineering">
+                        <i class="fas fa-cogs me-2"></i>هندسة
+                    </button>
+                    <button class="btn btn-outline-primary filter-btn" data-field="business">
+                        <i class="fas fa-chart-line me-2"></i>إدارة أعمال
+                    </button>
+                    <button class="btn btn-outline-primary filter-btn" data-field="arts">
+                        <i class="fas fa-palette me-2"></i>فنون
+                    </button>
+                    <button class="btn btn-outline-primary filter-btn" data-field="science">
+                        <i class="fas fa-flask me-2"></i>علوم
+                    </button>
+                    <button class="btn btn-outline-primary filter-btn" data-field="education">
+                        <i class="fas fa-graduation-cap me-2"></i>تربية
+                    </button>
+                    <button class="btn btn-outline-primary filter-btn" data-field="law">
+                        <i class="fas fa-gavel me-2"></i>قانون
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- قائمة التخصصات -->
+<div class="container py-5">
+    <div class="row" id="majorsContainer">
+        {% for major in majors %}
+        <div class="col-lg-4 col-md-6 mb-4 major-card" data-field="{{ major.field }}">
+            <div class="card h-100 shadow-sm">
+                <div class="card-header text-white 
+                    {% if major.field == 'medical' %}bg-danger
+                    {% elif major.field == 'engineering' %}bg-primary
+                    {% elif major.field == 'business' %}bg-success
+                    {% elif major.field == 'arts' %}bg-warning
+                    {% elif major.field == 'science' %}bg-info
+                    {% elif major.field == 'education' %}bg-purple
+                    {% else %}bg-secondary{% endif %}">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <h5 class="mb-0">{{ major.name }}</h5>
+                        <span class="badge bg-light text-dark">
+                            <i class="fas {{ major.icon }}"></i>
+                        </span>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <p class="card-text">{{ major.description|truncatewords:30 }}</p>
+                    
+                    <div class="mb-3">
+                        <small class="text-muted d-block mb-1">
+                            <i class="fas fa-clock me-2"></i>مدة الدراسة: {{ major.duration }}
+                        </small>
+                        <small class="text-muted d-block mb-1">
+                            <i class="fas fa-university me-2"></i>متوسط التكلفة: {{ major.cost }}
+                        </small>
+                        <small class="text-muted d-block">
+                            <i class="fas fa-chart-line me-2"></i>فرص العمل: {{ major.job_opportunity }}
+                        </small>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <strong class="d-block mb-2">المهارات المطلوبة:</strong>
+                        <div class="d-flex flex-wrap gap-1">
+                            {% for skill in major.skills %}
+                            <span class="badge bg-light text-dark">{{ skill }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <strong class="d-block mb-2">مجالات العمل:</strong>
+                        <div class="d-flex flex-wrap gap-1">
+                            {% for job in major.jobs %}
+                            <span class="badge bg-light text-primary">{{ job }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+                <div class="card-footer bg-white border-top-0">
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="text-muted">
+                            <i class="fas fa-heart text-danger me-1"></i>
+                            {{ major.interest_rate }}% مهتمون
+                        </span>
+                        <a href="{% url 'majors:major_detail' major.id %}" 
+                           class="btn btn-sm btn-outline-primary">
+                            <i class="fas fa-eye me-1"></i>تفاصيل
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    <!-- رسالة عدم وجود نتائج -->
+    <div class="row d-none" id="noResults">
+        <div class="col-12 text-center py-5">
+            <i class="fas fa-search fa-4x text-muted mb-4"></i>
+            <h4 class="text-muted">لا توجد تخصصات تطابق بحثك</h4>
+            <p class="text-muted">جرب استخدام كلمات بحث مختلفة أو قم بتغيير عامل التصفية</p>
+        </div>
+    </div>
+</div>
+
+<!-- إحصائيات التخصصات -->
+<div class="bg-light py-5">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-12 text-center">
+                <h2 class="mb-3">إحصائيات التخصصات</h2>
+                <p class="lead text-muted">نظرة عامة على سوق العمل والتعليم</p>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-3 col-6 mb-4">
+                <div class="text-center">
+                    <div class="stat-circle bg-primary mb-3">
+                        <i class="fas fa-graduation-cap fa-2x text-white"></i>
+                    </div>
+                    <h3 class="mb-2">500+</h3>
+                    <p class="text-muted mb-0">تخصص جامعي</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 mb-4">
+                <div class="text-center">
+                    <div class="stat-circle bg-success mb-3">
+                        <i class="fas fa-briefcase fa-2x text-white"></i>
+                    </div>
+                    <h3 class="mb-2">95%</h3>
+                    <p class="text-muted mb-0">نسبة توظيف</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 mb-4">
+                <div class="text-center">
+                    <div class="stat-circle bg-warning mb-3">
+                        <i class="fas fa-money-bill-wave fa-2x text-white"></i>
+                    </div>
+                    <h3 class="mb-2">25%</h3>
+                    <p class="text-muted mb-0">نمو سنوي في الرواتب</p>
+                </div>
+            </div>
+            <div class="col-md-3 col-6 mb-4">
+                <div class="text-center">
+                    <div class="stat-circle bg-info mb-3">
+                        <i class="fas fa-star fa-2x text-white"></i>
+                    </div>
+                    <h3 class="mb-2">4.8/5</h3>
+                    <p class="text-muted mb-0">رضا الخريجين</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- التخصصات الأكثر طلباً -->
+<div class="container py-5">
+    <div class="row mb-5">
+        <div class="col-12 text-center">
+            <h2 class="mb-3">التخصصات الأكثر طلباً</h2>
+            <p class="lead text-muted">أفضل 5 تخصصات من حيث فرص العمل والرواتب</p>
+        </div>
+    </div>
+    
+    <div class="row">
+        {% for top_major in top_majors %}
+        <div class="col-lg-6 mb-4">
+            <div class="card h-100 shadow-sm border-0">
+                <div class="card-body">
+                    <div class="d-flex">
+                        <div class="rank-circle me-3">
+                            <span class="rank-number">{{ forloop.counter }}</span>
+                        </div>
+                        <div class="flex-grow-1">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h5 class="mb-0">{{ top_major.name }}</h5>
+                                <span class="badge bg-success">{{ top_major.demand }}</span>
+                            </div>
+                            <p class="text-muted mb-3">{{ top_major.description }}</p>
+                            <div class="d-flex justify-content-between">
+                                <div>
+                                    <small class="text-muted">
+                                        <i class="fas fa-money-bill me-1"></i>
+                                        متوسط الراتب: {{ top_major.salary }}
+                                    </small>
+                                </div>
+                                <div>
+                                    <small class="text-muted">
+                                        <i class="fas fa-chart-line me-1"></i>
+                                        نمو: {{ top_major.growth }}%
+                                    </small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<!-- مقارنة التخصصات -->
+<div class="bg-light py-5">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-12 text-center">
+                <h2 class="mb-3">مقارنة التخصصات</h2>
+                <p class="lead text-muted">قارن بين التخصصات المختلفة لاختيار الأنسب لك</p>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-12">
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <table class="table table-hover">
+                            <thead>
+                                <tr>
+                                    <th>التخصص</th>
+                                    <th>مدة الدراسة</th>
+                                    <th>متوسط التكلفة</th>
+                                    <th>فرص العمل</th>
+                                    <th>متوسط الراتب</th>
+                                    <th>نسبة الرضا</th>
+                                    <th>الإجراء</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for compare_major in compare_majors %}
+                                <tr>
+                                    <td>
+                                        <strong>{{ compare_major.name }}</strong>
+                                        <br>
+                                        <small class="text-muted">{{ compare_major.field }}</small>
+                                    </td>
+                                    <td>{{ compare_major.duration }}</td>
+                                    <td>{{ compare_major.cost }}</td>
+                                    <td>
+                                        <div class="progress" style="height: 20px;">
+                                            <div class="progress-bar" role="progressbar" 
+                                                 style="width: {{ compare_major.job_rate }}%">
+                                                {{ compare_major.job_rate }}%
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="text-success">{{ compare_major.salary }}</td>
+                                    <td>
+                                        <div class="stars">
+                                            {% for i in "12345"|make_list %}
+                                                {% if forloop.counter <= compare_major.satisfaction %}
+                                                <i class="fas fa-star text-warning"></i>
+                                                {% else %}
+                                                <i class="far fa-star text-warning"></i>
+                                                {% endif %}
+                                            {% endfor %}
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <a href="#" class="btn btn-sm btn-outline-primary compare-btn" 
+                                           data-major="{{ compare_major.id }}">
+                                            <i class="fas fa-balance-scale me-1"></i>مقارنة
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .stat-circle {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto;
+    }
+    .rank-circle {
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+    .rank-number {
+        color: white;
+        font-weight: bold;
+        font-size: 20px;
+    }
+    .bg-purple {
+        background-color: #6f42c1 !important;
+    }
+    .major-card {
+        transition: transform 0.3s;
+    }
+    .major-card:hover {
+        transform: translateY(-5px);
+    }
+    .stars {
+        font-size: 14px;
+    }
+</style>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const searchInput = document.getElementById('searchInput');
+        const filterSelect = document.getElementById('filterField');
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const majorCards = document.querySelectorAll('.major-card');
+        const noResults = document.getElementById('noResults');
+        
+        function filterMajors() {
+            const searchTerm = searchInput.value.toLowerCase();
+            const filterValue = filterSelect.value;
+            
+            let visibleCount = 0;
+            
+            majorCards.forEach(card => {
+                const majorName = card.querySelector('.card-header h5').textContent.toLowerCase();
+                const majorField = card.getAttribute('data-field');
+                
+                const matchesSearch = majorName.includes(searchTerm);
+                const matchesFilter = !filterValue || majorField === filterValue;
+                
+                if (matchesSearch && matchesFilter) {
+                    card.style.display = 'block';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+            
+            // إظهار/إخفاء رسالة عدم وجود نتائج
+            if (visibleCount === 0) {
+                noResults.classList.remove('d-none');
+            } else {
+                noResults.classList.add('d-none');
+            }
+        }
+        
+        // أحداث البحث والتصفية
+        searchInput.addEventListener('input', filterMajors);
+        filterSelect.addEventListener('change', filterMajors);
+        
+        // أحداث أزرار التصفية السريعة
+        filterButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                filterButtons.forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                
+                const field = this.getAttribute('data-field');
+                filterSelect.value = field;
+                filterMajors();
+            });
+        });
+        
+        // مقارنة التخصصات
+        const compareButtons = document.querySelectorAll('.compare-btn');
+        const selectedMajors = new Set();
+        
+        compareButtons.forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.preventDefault();
+                const majorId = this.getAttribute('data-major');
+                
+                if (selectedMajors.has(majorId)) {
+                    selectedMajors.delete(majorId);
+                    this.classList.remove('btn-primary');
+                    this.classList.add('btn-outline-primary');
+                    this.innerHTML = '<i class="fas fa-balance-scale me-1"></i>مقارنة';
+                } else {
+                    if (selectedMajors.size < 2) {
+                        selectedMajors.add(majorId);
+                        this.classList.remove('btn-outline-primary');
+                        this.classList.add('btn-primary');
+                        this.innerHTML = '<i class="fas fa-check me-1"></i>محدد';
+                    } else {
+                        alert('يمكنك مقارنة تخصصين فقط في نفس الوقت');
+                    }
+                }
+                
+                // تفعيل زر المقارنة إذا تم اختيار تخصصين
+                if (selectedMajors.size === 2) {
+                    if (!document.getElementById('compareAction')) {
+                        const compareAction = document.createElement('div');
+                        compareAction.id = 'compareAction';
+                        compareAction.className = 'fixed-bottom p-3 bg-white shadow-lg border-top';
+                        compareAction.innerHTML = `
+                            <div class="container">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h5 class="mb-0">تم اختيار تخصصين للمقارنة</h5>
+                                        <small class="text-muted">اضغط على زر المقارنة لمشاهدة النتائج</small>
+                                    </div>
+                                    <button class="btn btn-primary" id="doCompare">
+                                        <i class="fas fa-balance-scale-left me-2"></i>مقارنة الآن
+                                    </button>
+                                </div>
+                            </div>
+                        `;
+                        document.body.appendChild(compareAction);
+                        
+                        document.getElementById('doCompare').addEventListener('click', function() {
+                            // هنا يمكنك إضافة منطق المقارنة
+                            const majorsArray = Array.from(selectedMajors);
+                            window.location.href = `/majors/compare/${majorsArray[0]}/${majorsArray[1]}/`;
+                        });
+                    }
+                } else {
+                    const compareAction = document.getElementById('compareAction');
+                    if (compareAction) {
+                        compareAction.remove();
+                    }
+                }
+            });
+        });
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row">
+        <div class="col-lg-8 mx-auto">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h4 class="mb-0">من نحن</h4>
+                </div>
+                <div class="card-body">
+                    <h5 class="card-title">فكرة المشروع</h5>
+                    <p class="card-text">
+                        جاءت فكرة "المرشد الجامعي الذكي" من الحاجة الماسة لتوجيه الطلاب نحو التخصصات الجامعية المناسبة لمهاراتهم واهتماماتهم، مما يسهم في تخفيف حيرة الاختيار وزيادة فرص النجاح والتفوق في المجال الأكاديمي والمهني.
+                    </p>
+                    
+                    <hr>
+                    
+                    <h5 class="card-title">أهداف المشروع</h5>
+                    <ul>
+                        <li>مساعدة الطلاب على اكتشاف ميولهم وقدراتهم العلمية والشخصية.</li>
+                        <li>توجيه الطلاب نحو التخصصات الجامعية المناسبة بناءً على تحليل علمي.</li>
+                        <li>توفير معلومات شاملة عن التخصصات الجامعية ومتطلبات سوق العمل.</li>
+                        <li>تخفيف العبء عن كاهل أولياء الأمور والمستشارين الأكاديميين.</li>
+                        <li>رفع مستوى الرضا الوظيفي والمهني لدى الخريجين.</li>
+                    </ul>
+                    
+                    <hr>
+                    
+                    <h5 class="card-title">فريق العمل</h5>
+                    <div class="row">
+                        <div class="col-md-4 text-center mb-3">
+                            <img src="{% static 'images/team1.jpg' %}" class="rounded-circle mb-2" width="100" height="100" alt="">
+                            <h6>أحمد محمد</h6>
+                            <p class="text-muted">مطور الواجهة الخلفية</p>
+                        </div>
+                        <div class="col-md-4 text-center mb-3">
+                            <img src="{% static 'images/team2.jpg' %}" class="rounded-circle mb-2" width="100" height="100" alt="">
+                            <h6>سارة عبدالله</h6>
+                            <p class="text-muted">مصممة تجربة المستخدم</p>
+                        </div>
+                        <div class="col-md-4 text-center mb-3">
+                            <img src="{% static 'images/team3.jpg' %}" class="rounded-circle mb-2" width="100" height="100" alt="">
+                            <h6>خالد علي</h6>
+                            <p class="text-muted">خبير تربوي</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
