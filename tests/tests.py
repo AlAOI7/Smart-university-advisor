@@ -5,7 +5,7 @@ from django.test import TestCase
 
 from django.test import TestCase
 from django.contrib.auth.models import User
-from .models import Question, Choice, TestResult
+from .models import Question, Choice, TestResult, TestCategory
 from majors.models import Major
 from advisor.ai_service import AIAdvisor
 
@@ -15,18 +15,22 @@ class TestModels(TestCase):
             username='testuser',
             password='testpass123'
         )
+        self.test_category = TestCategory.objects.create(
+            name='اختبار الميول',
+            description='اختبار تجريبي'
+        )
     
     def test_test_result_creation(self):
         result = TestResult.objects.create(
             user=self.user,
-            personality_type='تحليلي',
-            strengths='تحليل, تنظيم',
-            interests='تكنولوجيا, علوم',
+            test_category=self.test_category,
+            score=85,
+            result_summary='نوع الشخصية: تحليلي\nنقاط القوة: تحليل, تنظيم\nالاهتمامات: تكنولوجيا, علوم',
             recommended_majors='هندسة الحاسب, علوم الحاسب'
         )
         
         self.assertEqual(result.user.username, 'testuser')
-        self.assertEqual(result.personality_type, 'تحليلي')
+        self.assertEqual(result.score, 85)
         self.assertTrue('هندسة الحاسب' in result.recommended_majors)
 
 class TestAIService(TestCase):

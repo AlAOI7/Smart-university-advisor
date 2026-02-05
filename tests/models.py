@@ -73,6 +73,9 @@ class Question(models.Model):
     category = models.ForeignKey(QuestionCategory, on_delete=models.CASCADE)
     order = models.IntegerField(default=0)
     
+    class Meta:
+        ordering = ['order']
+    
     def __str__(self):
         return f"{self.category.name}: {self.text[:50]}..."
 
@@ -82,19 +85,10 @@ class Choice(models.Model):
     value = models.IntegerField()
     personality_traits = models.CharField(max_length=300, help_text="سمات الشخصية (مفصولة بفواصل)")
     
+    class Meta:
+        ordering = ['-value']
+    
     def __str__(self):
         return self.text
 
-# ====== إزالة التعريف الثاني لـ TestResult ======
-# class TestResult(models.Model):  # هذا تعريف مزدوج - يجب إزالته
-#     user = models.ForeignKey(User, on_delete=models.CASCADE)
-#     completed_at = models.DateTimeField(auto_now_add=True)
-#     
-#     # النتائج
-#     personality_type = models.CharField(max_length=100)
-#     strengths = models.TextField()
-#     interests = models.TextField()
-#     recommended_majors = models.TextField()
-#     
-#     def __str__(self):
-#         return f"نتيجة {self.user.username} - {self.completed_at}"
+

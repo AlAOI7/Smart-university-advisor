@@ -3,3 +3,5 @@ django-crispy-forms
 crispy-bootstrap5
 mysqlclient
 pillow
+google-generativeai
+python-dotenv

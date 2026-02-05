@@ -55,8 +55,9 @@ def profile(request):
         u_form = UserUpdateForm(instance=request.user)
         p_form = ProfileUpdateForm(instance=request.user.profile)
     
-    # الحصول على نتائج الاختبارات للمستخدم
-    test_results = request.user.testresult_set.all().order_by('-completed_at')
+    # الحصول على نتائج الاختبارات للمستخدم (معطل حالياً)
+    # test_results = request.user.testresult_set.all().order_by('-completed_at')
+    test_results = []  # مؤقتاً فارغة
     
     context = {
         'u_form': u_form,

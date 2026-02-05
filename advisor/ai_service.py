@@ -6,9 +6,13 @@ from typing import List, Dict
 from django.db.models import Q
 from majors.models import Major
 from tests.models import TestResult
+from .gemini_service import GeminiService
 
 class AIAdvisor:
     def __init__(self):
+        # تهيئة خدمة Gemini
+        self.gemini = GeminiService()
+        
         self.personality_profiles = {
             'تحليلي': ['هندسة الحاسب', 'علوم الحاسب', 'الرياضيات', 'الفيزياء', 'الإحصاء'],
             'إبداعي': ['التصميم الجرافيكي', 'العمارة', 'الإعلام', 'الأدب الإنجليزي', 'الفنون الجميلة'],
@@ -28,6 +32,53 @@ class AIAdvisor:
     def analyze_user_profile(self, user_data: Dict) -> Dict:
         """تحليل ملف المستخدم وإرجاع توصيات مخصصة"""
         
+        # استخدام Gemini للتحليل إذا كان متوفراً
+        if self.gemini.is_configured:
+            try:
+                # تحليل البيانات باستخدام Gemini
+                gemini_analysis = self.gemini.analyze_test_results(user_data)
+                
+                # استخراج الاهتمامات من التحليل
+                interests = gemini_analysis.get('interests', [])
+                interests_with_scores = [(interest, 1.0) for interest in interests]
+                
+                # توليد التوصيات باستخدام Gemini
+                gemini_recommendations = self.gemini.recommend_majors(
+                    gemini_analysis, 
+                    interests
+                )
+                
+                # تحويل توصيات Gemini إلى التنسيق المناسب
+                matched_majors = []
+                for rec in gemini_recommendations[:5]:
+                    matched_majors.append({
+                        'major_name': rec['major_name'],
+                        'match_percentage': rec['match_percentage'],
+                        'reasons': rec['reasons'],
+                        'required_skills': rec.get('required_skills', []),
+                        'career_opportunities': rec.get('career_opportunities', [])
+                    })
+                
+                return {
+                    'personality_analysis': {
+                        'personality_type': gemini_analysis.get('personality_type', 'متوازن'),
+                        'strengths': gemini_analysis.get('strengths', []),
+                        'learning_style': gemini_analysis.get('learning_style', '')
+                    },
+                    'interest_analysis': {
+                        'top_interests': interests_with_scores,
+                        'suitable_environment': gemini_analysis.get('suitable_environment', '')
+                    },
+                    'recommendations': matched_majors,
+                    'suggested_skills': self.suggest_skills_to_develop([], interests_with_scores),
+                    'ai_powered': True
+                }
+            except Exception as e:
+                import logging
+                logging.error(f"خطأ في استخدام Gemini: {str(e)}")
+                # الرجوع للنظام التقليدي
+        
+        # النظام التقليدي (عند عدم توفر Gemini أو حدوث خطأ)
         # تحليل الشخصية
         personality_score = {}
         for trait, value in user_data.get('personality_scores', {}).items():
@@ -81,7 +132,8 @@ class AIAdvisor:
                 'interest_clusters': self.cluster_interests(top_interests)
             },
             'recommendations': matched_majors[:5],
-            'suggested_skills': self.suggest_skills_to_develop(dominant_traits, top_interests)
+            'suggested_skills': self.suggest_skills_to_develop(dominant_traits, top_interests),
+            'ai_powered': False
         }
     
     def find_matching_majors(self, traits, interests, preferences):
@@ -93,19 +145,20 @@ class AIAdvisor:
             score = 0
             
             # مطابقة السمات الشخصية
-            major_traits = [t.strip() for t in major.personality_types.split(',')]
+            # استخدام category و description بدلاً من personality_types غير الموجود
+            major_traits = [major.category.name if major.category else 'عام']
             for trait, _ in traits:
                 if trait in major_traits:
                     score += 2
             
             # مطابقة الاهتمامات
             for interest, _ in interests:
-                if interest in major.description or interest in major.required_skills:
+                if interest in major.description or interest in major.job_opportunities:
                     score += 1.5
             
             # مطابقة التفضيلات الأكاديمية
             for pref in preferences:
-                if pref.lower() in major.study_nature.lower():
+                if pref.lower() in major.description.lower():
                     score += 1
             
             if score >= 3:
@@ -118,14 +171,15 @@ class AIAdvisor:
         base_score = 50
         
         # إضافة نقاط للسمات الشخصية
-        major_traits = [t.strip() for t in major.personality_types.split(',')]
+        # استخدام category بدلاً من personality_types
+        major_traits = [major.category.name if major.category else 'عام']
         for trait, value in traits:
             if trait in major_traits:
                 base_score += (value * 5)
         
         # إضافة نقاط للاهتمامات
         for interest, value in interests:
-            if interest in major.description or interest in major.required_skills:
+            if interest in major.description or interest in major.job_opportunities:
                 base_score += (value * 3)
         
         # ضبط النتيجة بين 0-100
@@ -136,7 +190,8 @@ class AIAdvisor:
         reasons = []
         
         # أسباب بناءً على السمات الشخصية
-        major_traits = [t.strip() for t in major.personality_types.split(',')]
+        # استخدام category بدلاً من personality_types
+        major_traits = [major.category.name if major.category else 'عام']
         for trait, _ in traits:
             if trait in major_traits:
                 reasons.append(f"يناسب شخصيتك {trait}")

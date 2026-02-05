@@ -1,6 +1,7 @@
 # majors/admin.py
 from django.contrib import admin
 from .models import MajorCategory, Major, Course, Book, MajorReview, UserRecommendation
+
 @admin.register(MajorCategory)
 class MajorCategoryAdmin(admin.ModelAdmin):
     list_display = ['name', 'description']
@@ -8,14 +9,10 @@ class MajorCategoryAdmin(admin.ModelAdmin):
 
 @admin.register(Major)
 class MajorAdmin(admin.ModelAdmin):
-    list_display = ['name', 'category', 'duration', 'level', 'demand_level', 'created_at']
-    list_filter = ['category', 'level', 'demand_level', 'created_at']
+    list_display = ['name', 'category', 'duration', 'created_at']
+    list_filter = ['category', 'created_at']
     search_fields = ['name', 'description']
     readonly_fields = ['created_at']
-
-    def category_name(self, obj):
-        return obj.category.name
-    category_name.short_description = 'الفئة'
 
 @admin.register(Course)
 class CourseAdmin(admin.ModelAdmin):
@@ -30,7 +27,6 @@ class BookAdmin(admin.ModelAdmin):
     list_filter = ['format', 'created_at']
     search_fields = ['title', 'author', 'description']
     readonly_fields = ['created_at']
-
     
 @admin.register(MajorReview)
 class MajorReviewAdmin(admin.ModelAdmin):

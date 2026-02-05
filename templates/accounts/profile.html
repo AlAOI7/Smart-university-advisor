@@ -1,5 +1,4 @@
 {% extends 'base.html' %}
-{% load crispy_forms_tags %}
 
 {% block title %}الملف الشخصي - المرشد الجامعي الذكي{% endblock %}
 
@@ -21,22 +20,22 @@
                     
                     <ul class="list-unstyled mt-4">
                         <li class="mb-2">
-                            <a href="{% url 'profile' %}" class="text-primary fw-bold">
+                            <a href="{% url 'accounts:profile' %}" class="text-primary fw-bold">
                                 <i class="fas fa-user-circle me-2"></i>الملف الشخصي
                             </a>
                         </li>
                         <li class="mb-2">
-                            <a href="{% url 'password_change' %}" class="text-dark">
-                                <i class="fas fa-key me-2"></i>تغيير كلمة المرور
+                            <a href="{% url 'tests:test_home' %}" class="text-dark">
+                                <i class="fas fa-clipboard-check me-2"></i>الاختبارات
                             </a>
                         </li>
                         <li class="mb-2">
-                            <a href="{% url 'tests:test_results' %}" class="text-dark">
-                                <i class="fas fa-chart-bar me-2"></i>نتائج الاختبارات
+                            <a href="{% url 'majors:catalog' %}" class="text-dark">
+                                <i class="fas fa-book me-2"></i>التخصصات
                             </a>
                         </li>
                         <li>
-                            <a href="{% url 'logout' %}" class="text-danger">
+                            <a href="{% url 'accounts:logout' %}" class="text-danger">
                                 <i class="fas fa-sign-out-alt me-2"></i>تسجيل الخروج
                             </a>
                         </li>
@@ -54,7 +53,26 @@
                 <div class="card-body">
                     <form method="POST" enctype="multipart/form-data">
                         {% csrf_token %}
-                        {{ form|crispy }}
+                        
+                        {% if form.errors %}
+                            <div class="alert alert-danger">
+                                {% for field in form %}
+                                    {% for error in field.errors %}
+                                        <p>{{ error }}</p>
+                                    {% endfor %}
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                        
+                        {% for field in form %}
+                            <div class="mb-3">
+                                <label for="{{ field.id_for_label }}" class="form-label">{{ field.label }}</label>
+                                {{ field }}
+                                {% if field.help_text %}
+                                    <small class="form-text text-muted">{{ field.help_text }}</small>
+                                {% endif %}
+                            </div>
+                        {% endfor %}
                         
                         <div class="d-flex justify-content-between mt-4">
                             <button type="submit" class="btn btn-primary btn-lg">
