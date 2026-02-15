@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}الدردشة مع المرشد الذكي{% endblock %}
+{% block title %}Chat with Smart Advisor{% endblock %} <!-- الدردشة مع المرشد الذكي -->
 
 {% block extra_css %}
 <style>
@@ -199,16 +199,16 @@
 <div class="container">
     <div class="chat-container">
         <div class="chat-header">
-            <h3><i class="fas fa-robot"></i> المرشد الذكي</h3>
-            <p class="mb-0">مستشارك الأكاديمي المدعوم بالذكاء الاصطناعي</p>
+            <h3><i class="fas fa-robot"></i> Smart Advisor</h3> <!-- المرشد الذكي -->
+            <p class="mb-0">Your AI-powered Academic Advisor</p> <!-- مستشارك الأكاديمي المدعوم بالذكاء الاصطناعي -->
         </div>
         
         <div class="chat-messages" id="chatMessages">
             <div class="message message-ai">
                 <div class="message-bubble">
-                    مرحباً! أنا المرشد الذكي 🎓<br>
-                    سأساعدك في اختيار التخصص الجامعي المناسب لك.<br>
-                    اسألني أي سؤال عن التخصصات أو المجالات الدراسية!
+                    Hello! I am the Smart Advisor 🎓<br> <!-- مرحباً! أنا المرشد الذكي -->
+                    I will help you choose the right university major for you.<br> <!-- سأساعدك في اختيار التخصص الجامعي المناسب لك -->
+                    Ask me any question about majors or fields of study! <!-- اسألني أي سؤال عن التخصصات أو المجالات الدراسية! -->
                 </div>
             </div>
         </div>
@@ -226,11 +226,11 @@
                 <input 
                     type="text" 
                     id="messageInput" 
-                    placeholder="اكتب سؤالك هنا..."
+                    placeholder="Type your question here..." 
                     autocomplete="off"
-                >
+                > <!-- اكتب سؤالك هنا... -->
                 <button id="sendBtn">
-                    <i class="fas fa-paper-plane"></i> إرسال
+                    <i class="fas fa-paper-plane"></i> Send <!-- إرسال -->
                 </button>
             </div>
         </div>
@@ -247,14 +247,14 @@ const messageInput = document.getElementById('messageInput');
 const sendBtn = document.getElementById('sendBtn');
 const typingIndicator = document.getElementById('typingIndicator');
 
-// إرسال رسالة عند الضغط على Enter
+// Send message on Enter key
 messageInput.addEventListener('keypress', (e) => {
     if (e.key === 'Enter') {
         sendMessage();
     }
 });
 
-// إرسال رسالة عند الضغط على الزر
+// Send message on Button click
 sendBtn.addEventListener('click', sendMessage);
 
 async function sendMessage() {
@@ -262,22 +262,22 @@ async function sendMessage() {
     
     if (!message) return;
     
-    // إضافة رسالة المستخدم
+    // Add user message
     addUserMessage(message);
     
-    // مسح الإدخال
+    // Clear input
     messageInput.value = '';
     
-    // تعطيل الإدخال
+    // Disable input
     sendBtn.disabled = true;
     messageInput.disabled = true;
     
-    // إظهار مؤشر الكتابة
+    // Show typing indicator
     typingIndicator.classList.add('active');
     scrollToBottom();
     
     try {
-        // إرسال الطلب للسيرفر
+        // Send request to server
         const response = await fetch('{% url "api_chat" %}', {
             method: 'POST',
             headers: {
@@ -293,10 +293,10 @@ async function sendMessage() {
         const data = await response.json();
         
         if (data.success) {
-            // حفظ معرف المحادثة
+            // Save conversation ID
             conversationId = data.conversation_id;
             
-            // إضافة رد الذكاء الاصطناعي
+            // Add AI response
             addAIMessage(
                 data.response,
                 data.suggested_majors,
@@ -304,16 +304,16 @@ async function sendMessage() {
                 data.ai_powered
             );
         } else {
-            addAIMessage('عذراً، حدث خطأ. الرجاء المحاولة مرة أخرى.');
+            addAIMessage('Sorry, an error occurred. Please try again.'); // عذراً، حدث خطأ. الرجاء المحاولة مرة أخرى.
         }
     } catch (error) {
         console.error('Error:', error);
-        addAIMessage('عذراً، لا يمكن الاتصال بالخادم.');
+        addAIMessage('Sorry, cannot connect to the server.'); // عذراً، لا يمكن الاتصال بالخادم.
     } finally {
-        // إخفاء مؤشر الكتابة
+        // Hide typing indicator
         typingIndicator.classList.remove('active');
         
-        // تفعيل الإدخال
+        // Enable input
         sendBtn.disabled = false;
         messageInput.disabled = false;
         messageInput.focus();
@@ -339,17 +339,17 @@ function addAIMessage(text, suggestedMajors = [], followUpQuestions = [], aiPowe
         ${aiPowered ? '<span class="ai-powered-badge"><i class="fas fa-sparkles"></i> AI</span>' : ''}
     </div>`;
     
-    // إضافة التخصصات المقترحة
+    // Add suggested majors
     if (suggestedMajors && suggestedMajors.length > 0) {
         html += `<div class="suggested-majors">
-            <h6><i class="fas fa-graduation-cap"></i> تخصصات مقترحة:</h6>
+            <h6><i class="fas fa-graduation-cap"></i> Suggested Majors:</h6> <!-- تخصصات مقترحة: -->
             ${suggestedMajors.map(major => 
                 `<span class="major-badge">${major}</span>`
             ).join('')}
         </div>`;
     }
     
-    // إضافة أسئلة المتابعة
+    // Add follow-up questions
     if (followUpQuestions && followUpQuestions.length > 0) {
         html += `<div class="follow-up-questions">`;
         followUpQuestions.forEach(question => {

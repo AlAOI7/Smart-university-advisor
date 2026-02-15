@@ -79,63 +79,59 @@ class AIAdvisor:
                 # الرجوع للنظام التقليدي
         
         # النظام التقليدي (عند عدم توفر Gemini أو حدوث خطأ)
-        # تحليل الشخصية
-        personality_score = {}
-        for trait, value in user_data.get('personality_scores', {}).items():
-            personality_score[trait] = value
+        # استخراج البيانات
+        personality_scores = user_data.get('personality_scores', {})
+        interests_data = user_data.get('interests', {})
         
-        # تحديد السمات المهيمنة
-        dominant_traits = sorted(
-            personality_score.items(),
-            key=lambda x: x[1],
-            reverse=True
-        )[:2]
+        # تحليل نوع الشخصية
+        traits = list(personality_scores.items())
+        if not traits:
+            traits = [('عام', 5)]
         
-        # تحليل الاهتمامات
-        interest_score = {}
-        for interest, value in user_data.get('interests', {}).items():
-            interest_score[interest] = value
+        personality_type = self.determine_personality_type(traits)
         
-        top_interests = sorted(
-            interest_score.items(),
-            key=lambda x: x[1],
-            reverse=True
-        )[:3]
-        
-        # البحث عن التخصصات المناسبة
-        recommended_majors = self.find_matching_majors(
-            dominant_traits,
-            top_interests,
-            user_data.get('academic_preferences', [])
-        )
+        # البحث عن التخصصات المتطابقة
+        interests_list = [k for k, v in interests_data.items() if v > 5]
+        matched_majors = self.find_matching_majors(traits, interests_data, user_data.get('academic_preferences', []))
         
         # حساب نسب المطابقة
-        matched_majors = []
-        for major in recommended_majors:
-            match_score = self.calculate_match_score(major, dominant_traits, top_interests)
-            matched_majors.append({
-                'major': major,
+        recommendations = []
+        for major in matched_majors[:5]:
+            match_score = self.calculate_match_score(major, traits, interests_data)
+            reasons = self.generate_reasons(major, traits, interests_data)
+            
+            recommendations.append({
+                'name': major.name,
                 'match_percentage': match_score,
-                'reasons': self.generate_reasons(major, dominant_traits, top_interests)
+                'reasons': reasons,
+                'description': major.description
             })
         
-        # ترتيب حسب نسبة المطابقة
-        matched_majors.sort(key=lambda x: x['match_percentage'], reverse=True)
+        # إذا لم يتم العثور على تطابقات، اقترح تخصصات عامة
+        if not recommendations:
+            from majors.models import Major
+            top_majors = Major.objects.all()[:5]
+            recommendations = [
+                {
+                    'name': major.name,
+                    'match_percentage': 70,
+                    'reasons': ['تخصص شائع ومطلوب', 'فرص عمل جيدة'],
+                    'description': major.description
+                }
+                for major in top_majors
+            ]
         
         return {
             'personality_analysis': {
-                'dominant_traits': dominant_traits,
-                'personality_type': self.determine_personality_type(dominant_traits)
+                'personality_type': personality_type,
+                'dominant_traits': dict(traits[:3]) if len(traits) >= 3 else dict(traits),
+                'top_interests': interests_list
             },
-            'interest_analysis': {
-                'top_interests': top_interests,
-                'interest_clusters': self.cluster_interests(top_interests)
-            },
-            'recommendations': matched_majors[:5],
-            'suggested_skills': self.suggest_skills_to_develop(dominant_traits, top_interests),
-            'ai_powered': False
+            'recommendations': recommendations,
+            'interest_analysis': interests_data,
+            'suggested_skills': ['مهارات التعلم الذاتي', 'التفكير النقدي', 'حل المشكلات']
         }
-    
+        
     def find_matching_majors(self, traits, interests, preferences):
         """البحث عن التخصصات المتطابقة"""
         majors = Major.objects.all()

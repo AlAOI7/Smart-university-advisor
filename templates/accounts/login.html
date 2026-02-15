@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 
-{% block title %}تسجيل الدخول - المرشد الجامعي الذكي{% endblock %}
+{% block title %}Login - Smart University Advisor{% endblock %} <!-- العنوان: تسجيل الدخول -->
 
 {% block content %}
 <div class="container py-5">
@@ -8,7 +8,7 @@
         <div class="col-md-6">
             <div class="card shadow-sm">
                 <div class="card-header bg-primary text-white text-center">
-                    <h4 class="mb-0">تسجيل الدخول</h4>
+                    <h4 class="mb-0">Login</h4> <!-- تسجيل الدخول -->
                 </div>
                 <div class="card-body">
                     {% if messages %}
@@ -23,35 +23,35 @@
                         {% csrf_token %}
                         
                         <div class="mb-3">
-                            <label for="username" class="form-label">اسم المستخدم</label>
+                            <label for="username" class="form-label">Username</label> <!-- اسم المستخدم -->
                             <input type="text" name="username" id="username" 
                                    class="form-control form-control-lg" required>
                         </div>
                         
                         <div class="mb-3">
-                            <label for="password" class="form-label">كلمة المرور</label>
+                            <label for="password" class="form-label">Password</label> <!-- كلمة المرور -->
                             <input type="password" name="password" id="password" 
                                    class="form-control form-control-lg" required>
                         </div>
                         
                         <div class="mb-3 form-check">
                             <input type="checkbox" class="form-check-input" id="remember">
-                            <label class="form-check-label" for="remember">تذكرني</label>
+                            <label class="form-check-label" for="remember">Remember me</label> <!-- تذكرني -->
                         </div>
                         
                         <div class="d-grid gap-2">
                             <button type="submit" class="btn btn-primary btn-lg">
-                                <i class="fas fa-sign-in-alt me-2"></i>تسجيل الدخول
+                                <i class="fas fa-sign-in-alt me-2"></i>Login <!-- زر تسجيل الدخول -->
                             </button>
                         </div>
                     </form>
                     
                     <div class="text-center mt-4">
-                        <p class="mb-2">ليس لديك حساب؟ 
-                            <a href="{% url 'accounts:register' %}" class="text-primary fw-bold">سجل الآن</a>
+                        <p class="mb-2">Don't have an account? 
+                            <a href="{% url 'accounts:register' %}" class="text-primary fw-bold">Sign up now</a> <!-- ليس لديك حساب؟ سجل الآن -->
                         </p>
                         <p class="mb-0">
-                            <a href="{% url 'password_reset' %}" class="text-secondary">نسيت كلمة المرور؟</a>
+                            <a href="{% url 'password_reset' %}" class="text-secondary">Forgot password?</a> <!-- نسيت كلمة المرور؟ -->
                         </p>
                     </div>
                 </div>

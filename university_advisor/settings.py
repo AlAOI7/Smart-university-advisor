@@ -3,6 +3,7 @@
 import os
 from pathlib import Path
 
+# تحميل متغيرات البيئة من ملف .env (اختياري)
 # Load environment variables from .env file (optional)
 try:
     from dotenv import load_dotenv
@@ -11,14 +12,18 @@ except ImportError:
     # python-dotenv غير مثبت، سنستخدم متغيرات النظام فقط
     pass
 
+# تحديد المجلد الرئيسي للمشروع
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+# مفتاح الأمان (يجب تغييره عند النشر)
 SECRET_KEY = 'your-secret-key-here'
 
+# وضع التصحيح (يجب أن يكون False عند النشر)
 DEBUG = True
 
 ALLOWED_HOSTS = []
 
+# التطبيقات المثبتة
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -26,37 +31,20 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-      'django.contrib.humanize',
+    'django.contrib.humanize',
     
-    # التطبيقات المخصصة
-    'accounts',
-    'advisor',
-    'majors',
-    'tests',
+    # التطبيقات المخصصة (Custom Apps)
+    'accounts',  # إدارة الحسابات
+    'advisor',   # نظام الإرشاد
+    'majors',    # إدارة التخصصات
+    'tests',     # نظام الاختبارات
     
-    # حزم خارجية
+    # حزم خارجية (External Packages)
     # 'crispy_forms',
     # 'crispy_bootstrap5',
 ]
 
-# إعدادات اللغة والتوقيت
-LANGUAGE_CODE = 'ar'
-TIME_ZONE = 'Asia/Riyadh'
-USE_I18N = True
-USE_L10N = True
-USE_TZ = True
-
-# إعدادات الوسائط
-MEDIA_URL = '/media/'
-MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
-
-# إعدادات تسجيل الدخول
-LOGIN_REDIRECT_URL = 'home'
-LOGOUT_REDIRECT_URL = 'home'
-LOGIN_URL = 'login'
-
-# إعدادات البريد الإلكتروني (للتنمية)
-EMAIL_BACKEND = 'django.core.mail.backends.console.EmailBackend'
+# البرامج الوسيطة (Middleware)
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
@@ -67,12 +55,14 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
+# ملف إعدادات العناوين (URLs)
 ROOT_URLCONF = 'university_advisor.urls'
 
+# إعدادات القوالب (Templates)
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [os.path.join(BASE_DIR, 'templates')],
+        'DIRS': [os.path.join(BASE_DIR, 'templates')], # مجلد القوالب
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -85,10 +75,11 @@ TEMPLATES = [
     },
 ]
 
+# تطبيق WSGI
 WSGI_APPLICATION = 'university_advisor.wsgi.application'
 
-# قاعدة البيانات - SQLite مؤقتاً (حتى تثبيت pymysql/mysqlclient)
-# قاعدة MySQL جاهزة - لاستخدامها قم بتثبيت: pip install pymysql
+# قاعدة البيانات - SQLite مؤقتاً
+# Database Configuration
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.sqlite3',
@@ -96,58 +87,45 @@ DATABASES = {
     }
 }
 
-# # لتفعيل MySQL:
-# # 1. قم بتشغيل: pip install pymysql
-# # 2. قم بتنفيذ استعلامات insert_data.sql في phpMyAdmin
-# # 3. فعّل هذه الإعدادات:
-# DATABASES = {
-#     'default': {
-#         'ENGINE': 'django.db.backends.mysql',
-#         'NAME': 'university_advisor',
-#         'USER': 'root',
-#         'PASSWORD': '',
-#         'HOST': 'localhost',
-#         'PORT': '3306',
-#         'OPTIONS': {
-#             'charset': 'utf8mb4',
-#         }
-#     }
-# }
-# تبسيط متطلبات كلمة المرور
+# التحقق من كلمات المرور
 AUTH_PASSWORD_VALIDATORS = [
     {
         'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
         'OPTIONS': {
-            'min_length': 6,  # تقليل الحد الأدنى إلى 6 أحرف
+            'min_length': 6,  # الحد الأدنى 6 أحرف
         }
     },
 ]
 
-LANGUAGE_CODE = 'ar'
-TIME_ZONE = 'Asia/Riyadh'
-USE_I18N = True
-USE_TZ = True
+# إعدادات اللغة والتوقيت
+# Language and Timezone Settings
+LANGUAGE_CODE = 'en-us' # تم التغيير إلى الإنجليزية
+TIME_ZONE = 'Asia/Riyadh' # التوقيت: الرياض
+USE_I18N = True # تفعيل التدويل
+USE_L10N = True # تفعيل التوطين
+USE_TZ = True # استخدام التوقيت المنطقة
 
+# الملفات الثابتة (Static Files)
 STATIC_URL = 'static/'
 STATICFILES_DIRS = [os.path.join(BASE_DIR, 'static')]
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
+# ملفات الوسائط (Media Files)
 MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
-# CRISPY_ALLOWED_TEMPLATE_PACKS = "bootstrap5"
-# CRISPY_TEMPLATE_PACK = "bootstrap5"
+# إعدادات تسجيل الدخول والخروج
+LOGIN_REDIRECT_URL = 'home' # التوجيه بعد تسجيل الدخول
+LOGOUT_REDIRECT_URL = 'home' # التوجيه بعد تسجيل الخروج
+LOGIN_URL = 'login' # رابط صفحة تسجيل الدخول
 
-LOGIN_REDIRECT_URL = 'home'
-LOGOUT_REDIRECT_URL = 'home'
-LOGIN_URL = 'login'
-
+# الحقل التلقائي للمفاتيح الأساسية
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-# Google Gemini API Configuration
+# إعدادات Google Gemini API
 GEMINI_API_KEY = os.getenv('GEMINI_API_KEY', 'your_api_key_here')
 
-# Logging Configuration
+# إعدادات التسجيل (Logging)
 LOGGING = {
     'version': 1,
     'disable_existing_loggers': False,

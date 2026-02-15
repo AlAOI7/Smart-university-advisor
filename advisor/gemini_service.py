@@ -12,6 +12,8 @@ import json
 from typing import Dict, List, Optional
 import logging
 
+from .training_examples import format_examples_for_prompt, get_examples_for_language
+
 logger = logging.getLogger(__name__)
 
 class GeminiService:
@@ -171,29 +173,92 @@ class GeminiService:
     # === Helper Methods ===
     
     def _build_analysis_prompt(self, user_answers: Dict) -> str:
-        """بناء prompt لتحليل نتائج الاختبار"""
-        prompt = f"""
-أنت خبير في تحليل الشخصية والتوجيه المهني. قم بتحليل إجابات الطالب التالية:
+        """بناء prompt لتحليل نتائج الاختبار مع Few-Shot Examples"""
+        
+        # كشف اللغة من البيانات
+        language = self._detect_language(user_answers)
+        
+        # الحصول على الأمثلة التدريبية
+        examples = format_examples_for_prompt(language, max_examples=2)
+        
+        if language == "arabic":
+            prompt = f"""
+أنت خبير متخصص في تحليل الشخصية والتوجيه المهني للطلاب الجامعيين.
 
+**مهمتك:** تحليل إجابات الطالب وتقديم توصيات دقيقة ومخصصة.
+
+{examples}
+
+الآن، قم بتحليل إجابات الطالب التالية بنفس الأسلوب:
+
+**بيانات الطالب:**
 {json.dumps(user_answers, ensure_ascii=False, indent=2)}
 
-قدّم تحليلاً شاملاً يتضمن:
-1. نوع الشخصية (تحليلي، إبداعي، اجتماعي، تنظيمي، عملي)
-2. نقاط القوة (5 نقاط على الأقل)
-3. الاهتمامات الرئيسية
-4. أسلوب التعلم المفضل
-5. البيئة الدراسية المناسبة
+**التحليل المطلوب:**
+1. **نوع الشخصية**: حدد النوع السائد (تحليلي، إبداعي، اجتماعي، تنظيمي، عملي)
+2. **نقاط القوة**: اذكر 5 نقاط قوة محددة بناءً على الإجابات
+3. **الاهتمامات الرئيسية**: حدد أهم 3 مجالات اهتمام
+4. **أسلوب التعلم المفضل**: وصف مختصر
+5. **البيئة الدراسية المناسبة**: وصف البيئة المثالية
 
-قدم الإجابة بصيغة JSON كالتالي:
+**تنسيق الإجابة (JSON):**
 {{
   "personality_type": "نوع الشخصية",
-  "strengths": ["نقطة قوة 1", "نقطة قوة 2", ...],
-  "interests": ["اهتمام 1", "اهتمام 2", ...],
+  "strengths": ["نقطة قوة 1", "نقطة قوة 2", "نقطة قوة 3", "نقطة قوة 4", "نقطة قوة 5"],
+  "interests": ["اهتمام 1", "اهتمام 2", "اهتمام 3"],
   "learning_style": "أسلوب التعلم",
   "suitable_environment": "وصف البيئة المناسبة"
 }}
 """
+        else:  # English
+            prompt = f"""
+You are an expert in personality analysis and career guidance for university students.
+
+**Your Task:** Analyze the student's answers and provide accurate, personalized recommendations.
+
+{examples}
+
+Now, analyze the following student's answers using the same approach:
+
+**Student Data:**
+{json.dumps(user_answers, ensure_ascii=False, indent=2)}
+
+**Required Analysis:**
+1. **Personality Type**: Identify the dominant type (analytical, creative, social, organized, practical)
+2. **Strengths**: List 5 specific strengths based on the answers
+3. **Main Interests**: Identify the top 3 areas of interest
+4. **Preferred Learning Style**: Brief description
+5. **Suitable Study Environment**: Description of the ideal environment
+
+**Response Format (JSON):**
+{{
+  "personality_type": "personality type",
+  "strengths": ["strength 1", "strength 2", "strength 3", "strength 4", "strength 5"],
+  "interests": ["interest 1", "interest 2", "interest 3"],
+  "learning_style": "learning style",
+  "suitable_environment": "description of suitable environment"
+}}
+"""
+        
         return prompt
+    
+    def _detect_language(self, data: Dict) -> str:
+        """
+        كشف اللغة من البيانات
+        Detect language from data
+        """
+        # فحص المفاتيح في القاموس
+        data_str = json.dumps(data, ensure_ascii=False).lower()
+        
+        # كلمات عربية شائعة
+        arabic_keywords = ['تحليلي', 'إبداعي', 'اجتماعي', 'علوم', 'هندسة', 'طب']
+        # كلمات إنجليزية شائعة
+        english_keywords = ['analytical', 'creative', 'social', 'science', 'engineering', 'medicine']
+        
+        arabic_count = sum(1 for word in arabic_keywords if word in data_str)
+        english_count = sum(1 for word in english_keywords if word in data_str)
+        
+        return "arabic" if arabic_count > english_count else "english"
     
     def _build_chat_prompt(self, message: str, context: Optional[Dict]) -> str:
         """بناء prompt للدردشة مع السياق"""

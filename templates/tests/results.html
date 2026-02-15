@@ -1,94 +1,219 @@
 {% extends 'base.html' %}
 {% load static %}
 
+{% block title %}Test Results{% endblock %} <!-- نتائج الاختبار -->
+
 {% block content %}
-<div class="container py-5">
-    <div class="row">
-        <div class="col-lg-10 mx-auto">
-            <!-- بطاقة النتائج -->
-            <div class="card shadow mb-5">
-                <div class="card-header bg-success text-white">
-                    <h3 class="mb-0"><i class="fas fa-trophy me-2"></i> نتائج اختبارك</h3>
-                </div>
-                <div class="card-body">
-                    <div class="row">
-                        <div class="col-md-4 text-center mb-4">
-                            <div class="p-4 border rounded">
-                                <i class="fas fa-user-circle fa-4x text-primary mb-3"></i>
-                                <h4>نوع الشخصية</h4>
-                                <h3 class="text-success">{{ result.personality_type }}</h3>
-                            </div>
-                        </div>
-                        <div class="col-md-4 text-center mb-4">
-                            <div class="p-4 border rounded">
-                                <i class="fas fa-star fa-4x text-warning mb-3"></i>
-                                <h4>نقاط القوة</h4>
-                                <p>{{ result.strengths }}</p>
-                            </div>
-                        </div>
-                        <div class="col-md-4 text-center mb-4">
-                            <div class="p-4 border rounded">
-                                <i class="fas fa-heart fa-4x text-danger mb-3"></i>
-                                <h4>الاهتمامات</h4>
-                                <p>{{ result.interests }}</p>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="mt-4">
-                        <h5>تحليل النتائج:</h5>
-                        <p class="lead">
-                            بناءً على إجاباتك، يظهر أن لديك ميول نحو {{ result.personality_type }} 
-                            مع اهتمامات قوية في {{ result.interests }}. نقاط قوتك تشمل {{ result.strengths }}.
-                        </p>
-                    </div>
-                </div>
-                <div class="card-footer text-center">
-                    <small class="text-muted">
-                        <i class="fas fa-calendar me-1"></i> 
-                        تم إجراء الاختبار في {{ result.completed_at|date:"Y/m/d" }}
-                    </small>
-                </div>
+<style>
+    body {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+    }
+    
+    .results-container {
+        max-width: 900px;
+        margin: 40px auto;
+        padding: 20px;
+    }
+    
+    .result-card {
+        background: white;
+        border-radius: 20px;
+        padding: 40px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        margin-bottom: 25px;
+    }
+    
+    .success-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+    
+    .success-icon {
+        font-size: 80px;
+        margin-bottom: 15px;
+    }
+    
+    .success-header h1 {
+        color: #2c3e50;
+        font-size: 32px;
+        margin-bottom: 10px;
+    }
+    
+    .success-header p {
+        color: #6c757d;
+        font-size: 16px;
+    }
+    
+    .result-section {
+        margin-bottom: 30px;
+        padding-bottom: 30px;
+        border-bottom: 2px solid #f0f0f0;
+    }
+    
+    .result-section:last-child {
+        border-bottom: none;
+    }
+    
+    .section-title {
+        font-size: 22px;
+        font-weight: 700;
+        color: #667eea;
+        margin-bottom: 20px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .score-display {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+        padding: 25px;
+        border-radius: 15px;
+        text-align: center;
+        margin-bottom: 20px;
+    }
+    
+    .score-number {
+        font-size: 48px;
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+    
+    .score-label {
+        font-size: 16px;
+        opacity: 0.9;
+    }
+    
+    .summary-text {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 12px;
+        line-height: 1.8;
+        color: #495057;
+        white-space: pre-line;
+    }
+    
+    .majors-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 15px;
+        margin-top: 20px;
+    }
+    
+    .major-item {
+        background: #f8f9fa;
+        padding: 20px;
+        border-radius: 12px;
+        border-left: 4px solid #667eea; /* Changed from border-right to border-left for LTR */
+        transition: transform 0.2s;
+    }
+    
+    .major-item:hover {
+        transform: translateX(5px); /* Changed from -5px to 5px for LTR */
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .major-name {
+        font-weight: 600;
+        color: #2c3e50;
+        font-size: 16px;
+    }
+    
+    .action-buttons {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        margin-top: 30px;
+    }
+    
+    .btn {
+        padding: 15px 35px;
+        border: none;
+        border-radius: 50px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+    }
+    
+    .btn-primary {
+        background: linear-gradient(135deg, #667eea, #764ba2);
+        color: white;
+    }
+    
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+    }
+    
+    .btn-secondary {
+        background: #e9ecef;
+        color: #495057;
+    }
+    
+    .btn-secondary:hover {
+        background: #dee2e6;
+    }
+</style>
+
+<div class="results-container">
+    <div class="result-card">
+        <div class="success-header">
+            <div class="success-icon">🎉</div>
+            <h1>Your answers have been analyzed successfully!</h1> <!-- تم تحليل إجاباتك بنجاح! -->
+            <p>Here are your personality and aptitude test results</p> <!-- إليك نتائج اختبار الشخصية والميول -->
+        </div>
+        
+        <div class="result-section">
+            <div class="section-title">
+                📊 Total Score <!-- الدرجة الإجمالية -->
             </div>
-            
-            <!-- التخصصات المقترحة -->
-            <h3 class="mb-4">التخصصات المقترحة لك</h3>
-            <div class="row">
-                {% for major in majors %}
-                <div class="col-md-6 mb-4">
-                    <div class="card h-100">
-                        <div class="card-body">
-                            <h5 class="card-title">{{ major.name }}</h5>
-                            <h6 class="card-subtitle mb-2 text-muted">{{ major.category.name }}</h6>
-                            <p class="card-text">{{ major.description|truncatechars:150 }}</p>
-                            <ul class="list-unstyled">
-                                <li><strong>المهارات المطلوبة:</strong> {{ major.required_skills|truncatechars:100 }}</li>
-                                <li><strong>فرص العمل:</strong> {{ major.job_opportunities|truncatechars:100 }}</li>
-                            </ul>
-                            <a href="{% url 'majors:major_detail' major.id %}" class="btn btn-outline-primary">
-                                تفاصيل أكثر <i class="fas fa-arrow-left ms-2"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                {% empty %}
-                <div class="col-12">
-                    <div class="alert alert-info">
-                        <p class="mb-0">لم يتم العثور على تخصصات مقترحة حالياً.</p>
-                    </div>
+            <div class="score-display">
+                <div class="score-number">{{ result.score }}</div>
+                <div class="score-label">out of 100</div> <!-- من 100 -->
+            </div>
+        </div>
+        
+        <div class="result-section">
+            <div class="section-title">
+                📝 Results Summary <!-- ملخص النتائج -->
+            </div>
+            <div class="summary-text">
+                {{ result.result_summary }}
+            </div>
+        </div>
+        
+        <div class="result-section">
+            <div class="section-title">
+                🎓 Recommended Majors <!-- التخصصات الموصى بها -->
+            </div>
+            {% if recommended_majors %}
+            <div class="majors-grid">
+                {% for major in recommended_majors %}
+                <div class="major-item">
+                    <div class="major-name">{{ major }}</div>
                 </div>
                 {% endfor %}
             </div>
-            
-            <!-- أزرار التحكم -->
-            <div class="text-center mt-5">
-                <a href="{% url 'accounts:profile' %}" class="btn btn-primary me-3">
-                    <i class="fas fa-save me-2"></i> حفظ النتائج في الملف الشخصي
-                </a>
-                <a href="{% url 'tests:test_home' %}" class="btn btn-outline-secondary">
-                    <i class="fas fa-redo me-2"></i> إعادة الاختبار
-                </a>
-            </div>
+            {% else %}
+            <p style="color: #6c757d; text-align: center;">
+                No recommendations available at the moment <!-- لا توجد توصيات متاحة حالياً -->
+            </p>
+            {% endif %}
+        </div>
+        
+        <div class="action-buttons">
+            <a href="{% url 'tests:test_home' %}" class="btn btn-secondary">
+                🔄 Retake Test <!-- إعادة الاختبار -->
+            </a>
+            <a href="{% url 'home' %}" class="btn btn-primary">
+                🏠 Return to Home <!-- العودة للرئيسية -->
+            </a>
         </div>
     </div>
 </div>

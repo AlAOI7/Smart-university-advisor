@@ -7,7 +7,7 @@
 <div class="container py-5">
     <div class="row">
         <div class="col-12">
-            <h1 class="mb-4">التوصيات الشخصية لك</h1>
+            <h1 class="mb-4">Personal Recommendations For You</h1> <!-- التوصيات الشخصية لك -->
             
             {% if recommendations %}
             <div class="row">
@@ -17,25 +17,25 @@
                         <div class="card-header bg-primary text-white">
                             <div class="d-flex justify-content-between align-items-center">
                                 <h5 class="mb-0">{{ rec.major.name }}</h5>
-                                <span class="badge bg-light text-dark">{{ rec.match_percentage }}% تطابق</span>
+                                <span class="badge bg-light text-dark">{{ rec.match_percentage }}% Match</span> <!-- تطابق -->
                             </div>
                         </div>
                         <div class="card-body">
                             <p class="card-text">{{ rec.reason }}</p>
                             
                             <div class="mt-3">
-                                <h6>معلومات التخصص:</h6>
+                                <h6>Major Information:</h6> <!-- معلومات التخصص: -->
                                 <ul class="list-unstyled">
-                                    <li><strong>المجال:</strong> {{ rec.major.category.name }}</li>
-                                    <li><strong>مدة الدراسة:</strong> {{ rec.major.duration }}</li>
-                                    <li><strong>متوسط الراتب:</strong> {{ rec.major.average_salary }}</li>
+                                    <li><strong>Field:</strong> {{ rec.major.category.name }}</li> <!-- المجال: -->
+                                    <li><strong>Study Duration:</strong> {{ rec.major.duration }}</li> <!-- مدة الدراسة: -->
+                                    <li><strong>Average Salary:</strong> {{ rec.major.average_salary }}</li> <!-- متوسط الراتب: -->
                                 </ul>
                             </div>
                         </div>
                         <div class="card-footer bg-white">
                             <a href="{% url 'majors:major_detail' rec.major.id %}" 
                                class="btn btn-primary w-100">
-                                <i class="fas fa-eye me-2"></i>عرض تفاصيل التخصص
+                                <i class="fas fa-eye me-2"></i>View Major Details <!-- عرض تفاصيل التخصص -->
                             </a>
                         </div>
                     </div>
@@ -45,10 +45,10 @@
             {% else %}
             <div class="text-center py-5">
                 <i class="fas fa-search fa-4x text-muted mb-4"></i>
-                <h4 class="text-muted mb-3">لا توجد توصيات حالياً</h4>
-                <p class="text-muted mb-4">قم بإجراء اختبار الميول للحصول على توصيات مخصصة</p>
+                <h4 class="text-muted mb-3">No Recommendations Currently</h4> <!-- لا توجد توصيات حالياً -->
+                <p class="text-muted mb-4">Take the aptitude test to get personalized recommendations</p> <!-- قم بإجراء اختبار الميول للحصول على توصيات مخصصة -->
                 <a href="{% url 'tests:test_home' %}" class="btn btn-primary btn-lg">
-                    <i class="fas fa-clipboard-list me-2"></i>ابدأ الاختبار
+                    <i class="fas fa-clipboard-list me-2"></i>Start Test <!-- ابدأ الاختبار -->
                 </a>
             </div>
             {% endif %}

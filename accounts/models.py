@@ -3,6 +3,8 @@ from django.contrib.auth.models import User
 from django.db.models.signals import post_save
 from django.dispatch import receiver
 
+# نموذج الملف الشخصي
+# Profile Model
 class Profile(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE)
     phone_number = models.CharField(max_length=15, blank=True)
@@ -12,6 +14,7 @@ class Profile(models.Model):
     grade = models.CharField(max_length=50, blank=True)
     
     # نتائج الاختبار
+    # Test Results
     personality_type = models.CharField(max_length=50, blank=True)
     strengths = models.TextField(blank=True)
     interests = models.TextField(blank=True)
@@ -22,16 +25,21 @@ class Profile(models.Model):
     def __str__(self):
         return f"{self.user.username} Profile"
 
+# إنشاء ملف شخصي للمستخدم عند التسجيل
+# Create user profile upon registration
 @receiver(post_save, sender=User)
 def create_user_profile(sender, instance, created, **kwargs):
     if created:
         Profile.objects.create(user=instance)
 
+# حفظ ملف شخصي للمستخدم
+# Save user profile
 @receiver(post_save, sender=User)
 def save_user_profile(sender, instance, **kwargs):
     instance.profile.save()
 
-    
+# نموذج الإشعارات
+# Notification Model
 class Notification(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE)
     title = models.CharField(max_length=200)
@@ -40,7 +48,8 @@ class Notification(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
 
 
-
+# نموذج الملف الشخصي للمستخدم (إضافي/قديم)
+# UserProfile Model (Additional/Legacy)
 class UserProfile(models.Model):
     user = models.OneToOneField(User, on_delete=models.CASCADE)
     phone = models.CharField(max_length=15, blank=True, null=True)
@@ -57,6 +66,8 @@ class UserProfile(models.Model):
     def __str__(self):
         return self.user.username
 
+# إشارات (Signals) لإنشاء وحفظ UserProfile
+# Signals to create and save UserProfile
 @receiver(post_save, sender=User)
 def create_user_profile(sender, instance, created, **kwargs):
     if created:

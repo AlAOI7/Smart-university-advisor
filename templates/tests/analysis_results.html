@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 
-{% block title %}نتائج التحليل - المرشد الجامعي{% endblock %}
+{% block title %}Analysis Results - University Advisor{% endblock %} <!-- نتائج التحليل - المرشد الجامعي -->
 
 {% block content %}
 <div class="container py-5">
@@ -9,8 +9,8 @@
         <div class="analysis-icon mb-3">
             <i class="fas fa-chart-line fa-4x text-primary"></i>
         </div>
-        <h1 class="display-4 fw-bold">نتائج التحليل الشخصي</h1>
-        <p class="lead text-muted">تحليل شامل بناءً على إجاباتك في الاختبار</p>
+        <h1 class="display-4 fw-bold">Personal Analysis Results</h1> <!-- نتائج التحليل الشخصي -->
+        <p class="lead text-muted">Comprehensive analysis based on your test answers</p> <!-- تحليل شامل بناءً على إجاباتك في الاختبار -->
     </div>
 
     <!-- Personality Type Card -->
@@ -20,7 +20,7 @@
                 <div class="card-body p-5 text-center">
                     <div class="personality-badge mb-4">
                         <i class="fas fa-user-circle fa-5x text-primary mb-3"></i>
-                        <h2 class="mb-3">نمط شخصيتك</h2>
+                        <h2 class="mb-3">Your Personality Type</h2> <!-- نمط شخصيتك -->
                         <span class="badge bg-gradient-primary p-3 fs-4">{{ result.personality_type }}</span>
                     </div>
                     <p class="lead mt-4" id="personality-description">{{ result.personality_description }}</p>
@@ -35,7 +35,7 @@
         <div class="col-md-6 mb-4">
             <div class="card shadow h-100 border-0">
                 <div class="card-header bg-success text-white">
-                    <h4 class="mb-0"><i class="fas fa-star me-2"></i>نقاط القوة</h4>
+                    <h4 class="mb-0"><i class="fas fa-star me-2"></i>Strengths</h4> <!-- نقاط القوة -->
                 </div>
                 <div class="card-body">
                     <div class="strengths-list">
@@ -54,7 +54,7 @@
         <div class="col-md-6 mb-4">
             <div class="card shadow h-100 border-0">
                 <div class="card-header bg-info text-white">
-                    <h4 class="mb-0"><i class="fas fa-heart me-2"></i>الاهتمامات</h4>
+                    <h4 class="mb-0"><i class="fas fa-heart me-2"></i>Interests</h4> <!-- الاهتمامات -->
                 </div>
                 <div class="card-body">
                     <div class="interests-list">
@@ -73,26 +73,26 @@
     <!-- AI Analysis -->
     <div class="card shadow-lg border-0 mb-4">
         <div class="card-header bg-gradient-purple text-white">
-            <h4 class="mb-0"><i class="fas fa-robot me-2"></i>تحليل الذكاء الاصطناعي</h4>
+            <h4 class="mb-0"><i class="fas fa-robot me-2"></i>AI Analysis</h4> <!-- تحليل الذكاء الاصطناعي -->
         </div>
         <div class="card-body p-4">
             <div class="ai-analysis">
-                <h5 class="text-primary mb-3">التحليل المفصل:</h5>
+                <h5 class="text-primary mb-3">Detailed Analysis:</h5> <!-- التحليل المفصل: -->
                 <p class="lead">{{ ai_analysis.summary }}</p>
                 
                 <div class="analysis-sections mt-4">
                     <div class="mb-4">
-                        <h6 class="fw-bold text-success"><i class="fas fa-graduation-cap me-2"></i>الأسلوب الدراسي المناسب:</h6>
+                        <h6 class="fw-bold text-success"><i class="fas fa-graduation-cap me-2"></i>Suitable Learning Style:</h6> <!-- الأسلوب الدراسي المناسب: -->
                         <p>{{ ai_analysis.learning_style }}</p>
                     </div>
                     
                     <div class="mb-4">
-                        <h6 class="fw-bold text-info"><i class="fas fa-briefcase me-2"></i>بيئة العمل المثالية:</h6>
+                        <h6 class="fw-bold text-info"><i class="fas fa-briefcase me-2"></i>Ideal Work Environment:</h6> <!-- بيئة العمل المثالية: -->
                         <p>{{ ai_analysis.work_environment }}</p>
                     </div>
                     
                     <div class="mb-4">
-                        <h6 class="fw-bold text-warning"><i class="fas fa-exclamation-triangle me-2"></i>نقاط يجب الانتباه لها:</h6>
+                        <h6 class="fw-bold text-warning"><i class="fas fa-exclamation-triangle me-2"></i>Points to Consider:</h6> <!-- نقاط يجب الانتباه لها: -->
                         <p>{{ ai_analysis.considerations }}</p>
                     </div>
                 </div>
@@ -103,8 +103,8 @@
     <!-- Recommended Majors -->
     <div class="card shadow-lg border-0 mb-5">
         <div class="card-header bg-gradient-primary text-white">
-            <h3 class="mb-0"><i class="fas fa-university me-2"></i>التخصصات الموصى بها</h3>
-            <p class="mb-0 mt-2">اخترنا لك أفضل التخصصات بناءً على تحليلك الشخصي</p>
+            <h3 class="mb-0"><i class="fas fa-university me-2"></i>Recommended Majors</h3> <!-- التخصصات الموصى بها -->
+            <p class="mb-0 mt-2">We selected the best majors for you based on your personal analysis</p> <!-- اخترنا لك أفضل التخصصات بناءً على تحليلك الشخصي -->
         </div>
         <div class="card-body p-4">
             <div class="row">
@@ -122,18 +122,18 @@
                                 
                                 <div class="major-details">
                                     <div class="mb-2">
-                                        <small class="text-muted"><i class="fas fa-chart-line me-1"></i>مستوى الطلب:</small>
+                                        <small class="text-muted"><i class="fas fa-chart-line me-1"></i>Demand Level:</small> <!-- مستوى الطلب: -->
                                         <span class="badge bg-{{ major.demand_level }}">{{ major.get_demand_level_display }}</span>
                                     </div>
                                     <div class="mb-2">
-                                        <small class="text-muted"><i class="fas fa-dollar-sign me-1"></i>متوسط الراتب:</small>
+                                        <small class="text-muted"><i class="fas fa-dollar-sign me-1"></i>Average Salary:</small> <!-- متوسط الراتب: -->
                                         <strong>{{ major.salary_range }}</strong>
                                     </div>
                                 </div>
                                 
                                 <div class="mt-3">
                                     <a href="{% url 'majors:major_detail' major.id %}" class="btn btn-outline-primary w-100">
-                                        <i class="fas fa-info-circle me-2"></i>تفاصيل التخصص
+                                        <i class="fas fa-info-circle me-2"></i>Major Details <!-- تفاصيل التخصص -->
                                     </a>
                                 </div>
                             </div>
@@ -148,7 +148,7 @@
     <!-- Skills Development Chart -->
     <div class="card shadow-lg border-0 mb-4">
         <div class="card-header bg-dark text-white">
-            <h4 class="mb-0"><i class="fas fa-chart-bar me-2"></i>مخطط المهارات</h4>
+            <h4 class="mb-0"><i class="fas fa-chart-bar me-2"></i>Skills Chart</h4> <!-- مخطط المهارات -->
         </div>
         <div class="card-body">
             <canvas id="skillsChart" height="100"></canvas>
@@ -158,13 +158,13 @@
     <!-- Action Buttons -->
     <div class="text-center mt-5">
         <a href="{% url 'majors:majors_list' %}" class="btn btn-primary btn-lg me-3">
-            <i class="fas fa-search me-2"></i>استكشف جميع التخصصات
+            <i class="fas fa-search me-2"></i>Explore All Majors <!-- استكشف جميع التخصصات -->
         </a>
         <a href="{% url 'tests:test_home' %}" class="btn btn-outline-secondary btn-lg">
-            <i class="fas fa-redo me-2"></i>إعادة الاختبار
+            <i class="fas fa-redo me-2"></i>Retake Test <!-- إعادة الاختبار -->
         </a>
         <button onclick="window.print()" class="btn btn-outline-info btn-lg">
-            <i class="fas fa-print me-2"></i>طباعة النتائج
+            <i class="fas fa-print me-2"></i>Print Results <!-- طباعة النتائج -->
         </button>
     </div>
 </div>
@@ -241,7 +241,7 @@ const skillsChart = new Chart(ctx, {
     data: {
         labels: {{ skills_labels|safe }},
         datasets: [{
-            label: 'مستوى المهارات',
+            label: 'Skills Level', // مستوى المهارات
             data: {{ skills_values|safe }},
             fill: true,
             backgroundColor: 'rgba(102, 126, 234, 0.2)',

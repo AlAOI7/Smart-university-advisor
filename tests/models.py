@@ -48,16 +48,18 @@ class TestResult(models.Model):
 
 class UserAnswer(models.Model):
     user = models.ForeignKey(User, on_delete=models.CASCADE, related_name='answers')
-    question = models.ForeignKey(TestQuestion, on_delete=models.CASCADE, related_name='answers')
-    answer = models.CharField(max_length=1)
+    test_result = models.ForeignKey(TestResult, on_delete=models.CASCADE, related_name='detail_answers', null=True, blank=True)
+    question = models.ForeignKey(TestQuestion, on_delete=models.CASCADE, related_name='answers', null=True, blank=True)
+    question_text = models.TextField(null=True, blank=True)
+    selected_choice = models.CharField(max_length=500, null=True, blank=True)
+    answer = models.CharField(max_length=1, null=True, blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
     
     class Meta:
         db_table = 'tests_useranswer'
-        unique_together = ['user', 'question']
     
     def __str__(self):
-        return f"{self.user.username} - {self.question.id}"
+        return f"{self.user.username} - {self.question_text[:30] if self.question_text else self.question_id}"
 
 # ====== هذا القسم الثاني يجب إزالته أو دمجه ======
 

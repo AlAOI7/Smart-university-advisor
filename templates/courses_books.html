@@ -1,13 +1,15 @@
 {% extends 'base.html' %}
 {% load static %}
 
+{% block title %}Suggested Courses & Books - University Advisor{% endblock %} <!-- العنوان: الدورات والكتب المقترحة - المرشد الجامعي -->
+
 {% block content %}
 <div class="container py-5">
     <div class="row">
         <div class="col-lg-6">
             <div class="card shadow mb-4">
                 <div class="card-header bg-primary text-white">
-                    <h4 class="mb-0"><i class="fas fa-video me-2"></i> الدورات المقترحة</h4>
+                    <h4 class="mb-0"><i class="fas fa-video me-2"></i> Suggested Courses</h4> <!-- الدورات المقترحة -->
                 </div>
                 <div class="card-body">
                     <div class="list-group">
@@ -20,7 +22,7 @@
                             <p class="mb-1">{{ course.description }}</p>
                         </a>
                         {% empty %}
-                        <div class="list-group-item">لا توجد دورات متاحة حاليًا.</div>
+                        <div class="list-group-item">No courses available at the moment.</div> <!-- لا توجد دورات متاحة حاليًا -->
                         {% endfor %}
                     </div>
                 </div>
@@ -30,7 +32,7 @@
         <div class="col-lg-6">
             <div class="card shadow">
                 <div class="card-header bg-success text-white">
-                    <h4 class="mb-0"><i class="fas fa-book me-2"></i> الكتب المقترحة</h4>
+                    <h4 class="mb-0"><i class="fas fa-book me-2"></i> Suggested Books</h4> <!-- الكتب المقترحة -->
                 </div>
                 <div class="card-body">
                     <div class="list-group">
@@ -44,7 +46,7 @@
                             <p class="mb-1">{{ book.description }}</p>
                         </div>
                         {% empty %}
-                        <div class="list-group-item">لا توجد كتب متاحة حاليًا.</div>
+                        <div class="list-group-item">No books available at the moment.</div> <!-- لا توجد كتب متاحة حاليًا -->
                         {% endfor %}
                     </div>
                 </div>
