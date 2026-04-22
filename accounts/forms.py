@@ -8,28 +8,28 @@ from .models import Profile
 class UserRegisterForm(UserCreationForm):
     email = forms.EmailField(
         required=True,
-        label='البريد الإلكتروني',
-        help_text='مطلوب - استخدم بريد صحيح'
+        label='Email Address',
+        help_text='Required - use a valid email address'
     )
     first_name = forms.CharField(
         max_length=100, 
-        required=False,  # اختياري
-        label='الاسم الأول'
+        required=False,  # optional
+        label='First Name'
     )
     last_name = forms.CharField(
         max_length=100, 
-        required=False,  # اختياري
-        label='اسم العائلة'
+        required=False,  # optional
+        label='Last Name'
     )
     
     class Meta:
         model = User
         fields = ['username', 'first_name', 'last_name', 'email', 'password1', 'password2']
         labels = {
-            'username': 'اسم المستخدم',
+            'username': 'Username',
         }
         help_texts = {
-            'username': 'مطلوب. 150 حرف أو أقل. حروف، أرقام و @/./+/-/_ فقط.',
+            'username': 'Required. 150 characters or fewer. Letters, digits and @/./+/-/_ only.',
         }
 
 class UserUpdateForm(forms.ModelForm):

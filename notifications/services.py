@@ -60,7 +60,6 @@ class NotificationService:
         """إنشاء ملخص أسبوعي"""
         last_week = timezone.now() - timezone.timedelta(days=7)
         
-        # إحصائيات الأسبوع
         tests_taken = TestResult.objects.filter(
             user=user,
             completed_at__gte=last_week

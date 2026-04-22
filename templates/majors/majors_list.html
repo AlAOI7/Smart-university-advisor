@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 
-{% block title %}Majors - University Advisor{% endblock %} <!-- التخصصات الجامعية - المرشد الجامعي -->
+{% block title %}Majors - University Advisor{% endblock %} 
 
 {% block content %}
 <div class="container-fluid py-5">
@@ -8,8 +8,8 @@
     <div class="row mb-5">
         <div class="col-12">
             <div class="hero-section text-center p-5 rounded-4">
-                <h1 class="display-3 fw-bold text-white mb-3">Discover Your University Major</h1> <!-- اكتشف تخصصك الجامعي -->
-                <p class="lead text-white-50 mb-4">Explore over 50 university majors with comprehensive information about each major</p> <!-- استكشف أكثر من 50 تخصص جامعي مع معلومات شاملة عن كل تخصص -->
+                <h1 class="display-3 fw-bold text-white mb-3">Discover Your University Major</h1> 
+                <p class="lead text-white-50 mb-4">Explore over 50 university majors with comprehensive information about each major</p> 
                 
                 <!-- Search Bar -->
                 <div class="search-container mx-auto" style="max-width: 600px;">
@@ -18,7 +18,7 @@
                             <i class="fas fa-search"></i>
                         </span>
                         <input type="text" class="form-control border-0" id="search-input" 
-                               placeholder="Search for a major..."> <!-- ابحث عن تخصص... -->
+                               placeholder="Search for a major..."> 
                     </div>
                 </div>
             </div>
@@ -30,38 +30,38 @@
         <div class="col-12">
             <div class="card shadow-sm border-0">
                 <div class="card-body">
-                    <h5 class="mb-3"><i class="fas fa-filter me-2"></i>Filter Majors</h5> <!-- تصفية التخصصات -->
+                    <h5 class="mb-3"><i class="fas fa-filter me-2"></i>Filter Majors</h5> 
                     <div class="row g-3">
                         <div class="col-md-3">
                             <select class="form-select" id="difficulty-filter">
-                                <option value="">Difficulty Level</option> <!-- مستوى الصعوبة -->
-                                <option value="low">Low</option> <!-- منخفض -->
-                                <option value="medium">Medium</option> <!-- متوسط -->
-                                <option value="high">High</option> <!-- عالي -->
+                                <option value="">Difficulty Level</option> 
+                                <option value="low">Low</option> 
+                                <option value="medium">Medium</option> 
+                                <option value="high">High</option> 
                             </select>
                         </div>
                         <div class="col-md-3">
                             <select class="form-select" id="demand-filter">
-                                <option value="">Demand Level</option> <!-- مستوى الطلب -->
-                                <option value="low">Low</option> <!-- منخفض -->
-                                <option value="medium">Medium</option> <!-- متوسط -->
-                                <option value="high">High</option> <!-- عالي -->
+                                <option value="">Demand Level</option> 
+                                <option value="low">Low</option> 
+                                <option value="medium">Medium</option> 
+                                <option value="high">High</option> 
                             </select>
                         </div>
                         <div class="col-md-3">
                             <select class="form-select" id="category-filter">
-                                <option value="">Category</option> <!-- الفئة -->
-                                <option value="engineering">Engineering</option> <!-- هندسة -->
-                                <option value="medical">Medicine & Health</option> <!-- طب وصحة -->
-                                <option value="science">Science</option> <!-- علوم -->
-                                <option value="business">Business & Management</option> <!-- إدارة وأعمال -->
-                                <option value="arts">Arts & Design</option> <!-- فنون وتصميم -->
-                                <option value="social">Social Sciences</option> <!-- علوم اجتماعية -->
+                                <option value="">Category</option> 
+                                <option value="engineering">Engineering</option> 
+                                <option value="medical">Medicine & Health</option> 
+                                <option value="science">Science</option> 
+                                <option value="business">Business & Management</option> 
+                                <option value="arts">Arts & Design</option> 
+                                <option value="social">Social Sciences</option> 
                             </select>
                         </div>
                         <div class="col-md-3">
                             <button class="btn btn-outline-danger w-100" id="clear-filters">
-                                <i class="fas fa-times me-2"></i>Clear Filters <!-- مسح الفلاتر -->
+                                <i class="fas fa-times me-2"></i>Clear Filters 
                             </button>
                         </div>
                     </div>
@@ -103,15 +103,15 @@
                     <div class="stats-section mb-3">
                         <div class="d-flex justify-content-between align-items-center mb-2">
                             <small class="text-muted">
-                                <i class="fas fa-dollar-sign me-1"></i>Avg Salary <!-- متوسط الراتب -->
+                                <i class="fas fa-dollar-sign me-1"></i>Avg Salary 
                             </small>
                             <strong class="text-success">{{ major.salary_range }}</strong>
                         </div>
                         <div class="d-flex justify-content-between align-items-center">
                             <small class="text-muted">
-                                <i class="fas fa-clock me-1"></i>Duration <!-- المدة الدراسية -->
+                                <i class="fas fa-clock me-1"></i>Duration 
                             </small>
-                            <strong>{{ major.duration|default:'4 Years' }}</strong> <!-- 4 سنوات -->
+                            <strong>{{ major.duration|default:'4 Years' }}</strong> 
                         </div>
                     </div>
                 </div>
@@ -119,7 +119,7 @@
                 <div class="card-footer bg-transparent border-0 p-3">
                     <a href="{% url 'majors:major_detail' major.id %}" 
                        class="btn btn-primary w-100">
-                        <i class="fas fa-arrow-left me-2"></i>Full Details <!-- التفاصيل الكاملة -->
+                        <i class="fas fa-arrow-left me-2"></i>Full Details 
                     </a>
                 </div>
             </div>
@@ -127,8 +127,8 @@
         {% empty %}
         <div class="col-12 text-center py-5">
             <i class="fas fa-inbox fa-4x text-muted mb-3"></i>
-            <h4 class="text-muted">No majors available at the moment</h4> <!-- لا توجد تخصصات متاحة حالياً -->
-            <p class="text-muted">Try changing filters or check back later</p> <!-- جرب تغيير الفلاتر أو العودة لاحقاً -->
+            <h4 class="text-muted">No majors available at the moment</h4> 
+            <p class="text-muted">Try changing filters or check back later</p> 
         </div>
         {% endfor %}
     </div>
@@ -141,7 +141,7 @@
                 <ul class="pagination justify-content-center">
                     {% if majors.has_previous %}
                     <li class="page-item">
-                        <a class="page-link" href="?page={{ majors.previous_page_number }}">Previous</a> <!-- السابق -->
+                        <a class="page-link" href="?page={{ majors.previous_page_number }}">Previous</a> 
                     </li>
                     {% endif %}
                     
@@ -153,7 +153,7 @@
                     
                     {% if majors.has_next %}
                     <li class="page-item">
-                        <a class="page-link" href="?page={{ majors.next_page_number }}">Next</a> <!-- التالي -->
+                        <a class="page-link" href="?page={{ majors.next_page_number }}">Next</a> 
                     </li>
                     {% endif %}
                 </ul>

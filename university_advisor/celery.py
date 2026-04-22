@@ -10,7 +10,6 @@ app = Celery('university_advisor')
 app.config_from_object('django.conf:settings', namespace='CELERY')
 app.autodiscover_tasks()
 
-# مهام مجدولة
 app.conf.beat_schedule = {
     'send-weekly-summaries': {
         'task': 'notifications.tasks.send_weekly_summaries',

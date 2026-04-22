@@ -10,7 +10,6 @@ from majors.models import MajorCategory, Major, Course, Book
 from tests.models import QuestionCategory, Question, Choice
 
 def create_initial_data():
-    # إنشاء فئات التخصصات
     categories = [
         {'name': 'الهندسة والتكنولوجيا', 'description': 'تخصصات في المجالات الهندسية والتقنية'},
         {'name': 'العلوم الطبية', 'description': 'تخصصات في المجال الطبي والصحي'},
@@ -22,7 +21,6 @@ def create_initial_data():
     for cat_data in categories:
         MajorCategory.objects.get_or_create(**cat_data)
     
-    # إنشاء أسئلة الاختبار
     question_categories = [
         {'name': 'الميول الأكاديمية', 'description': 'المواد الدراسية المفضلة'},
         {'name': 'المهارات الشخصية', 'description': 'نقاط القوة والمهارات'},

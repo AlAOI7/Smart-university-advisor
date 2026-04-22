@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}Personality Test{% endblock %} <!-- اختبار الشخصية -->
+{% block title %}Personality Test{% endblock %} 
 
 {% block content %}
 <style>
@@ -472,14 +472,14 @@
 
 <div class="test-container">
     <div class="test-header">
-        <h1>🎯 Personality and Career Aptitude Test</h1> <!-- اختبار الشخصية والميول المهنية -->
-        <p>Answer all questions honestly to get an accurate analysis of your personality and interests</p> <!-- أجب عن جميع الأسئلة بصدق للحصول على تحليل دقيق لشخصيتك وميولك -->
+        <h1>🎯 Personality and Career Aptitude Test</h1> 
+        <p>Answer all questions honestly to get an accurate analysis of your personality and interests</p> 
     </div>
     
     <div class="progress-section">
         <div class="progress-info">
             <div class="progress-stats" id="progressStats">
-                Answered <span id="answeredCount">0</span> of {{ questions|length }} questions <!-- أجبت على ... من ... سؤال -->
+                Answered <span id="answeredCount">0</span> of {{ questions|length }} questions 
             </div>
             <div class="progress-percentage" id="progressPercentage">0%</div>
         </div>
@@ -519,11 +519,11 @@
         
         <div class="submit-section">
             <div class="submit-content">
-                <h3>Have you finished all answers?</h3> <!-- هل انتهيت من جميع الإجابات؟ -->
-                <p>Make sure you have answered all questions before submitting to get the best results</p> <!-- تأكد من إجابتك على جميع الأسئلة قبل الإرسال للحصول على أفضل النتائج -->
+                <h3>Have you finished all answers?</h3> 
+                <p>Make sure you have answered all questions before submitting to get the best results</p> 
                 <button type="button" class="submit-btn" id="submitBtn" onclick="showSubmitConfirmation()" disabled>
                     <i>✓</i>
-                    <span>Submit Answers and Analyze Results</span> <!-- إرسال الإجابات وتحليل النتائج -->
+                    <span>Submit Answers and Analyze Results</span> 
                 </button>
             </div>
         </div>
@@ -534,11 +534,11 @@
 <div class="success-modal" id="successModal">
     <div class="success-card">
         <div class="success-icon">✓</div>
-        <h2>Analyzing Your Answers</h2> <!-- جارٍ تحليل إجاباتك -->
-        <p>We are analyzing your answers to provide a detailed report on your personality and career interests</p> <!-- نحن نقوم بتحليل إجاباتك لتقديم تقرير مفصل عن شخصيتك وميولك المهنية -->
+        <h2>Analyzing Your Answers</h2> 
+        <p>We are analyzing your answers to provide a detailed report on your personality and career interests</p> 
         <div class="spinner"></div>
         <p style="font-size: 14px; margin-top: 20px; color: #999;">
-            This process may take a few seconds... <!-- قد تستغرق العملية بضع ثوانٍ... -->
+            This process may take a few seconds... 
         </p>
     </div>
 </div>
@@ -601,9 +601,7 @@ function updateProgress() {
 
 // Show confirmation and submit
 function showSubmitConfirmation() {
-    if (answeredQuestions.size < totalQuestions) {
-        alert('Please answer all questions before submitting'); // يرجى الإجابة على جميع الأسئلة قبل الإرسال
-        return;
+        alert('Please answer all questions before submitting'); 
     }
     
     // Show success modal

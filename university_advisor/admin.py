@@ -3,15 +3,15 @@ from django.contrib import admin
 from django.contrib.admin import AdminSite
 
 class UniversityAdminSite(AdminSite):
-    site_header = "لوحة تحكم المرشد الجامعي"
-    site_title = "إدارة المرشد الجامعي"
-    index_title = "مرحباً بك في لوحة التحكم"
+    site_header = "University Advisor Admin"
+    site_title = "University Advisor Management"
+    index_title = "Welcome to the Admin Dashboard"
     
     def has_permission(self, request):
         """
-        فقط المستخدمين الذين لديهم صلاحية is_staff يمكنهم الدخول
+        Only users with is_staff permission can access the admin panel.
         """
         return request.user.is_active and request.user.is_staff
 
-# استبدال الموقع الافتراضي
+# Replace the default site
 admin_site = UniversityAdminSite(name='admin')

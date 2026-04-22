@@ -17,7 +17,6 @@ def is_admin_user(user):
 def admin_dashboard(request):
     """لوحة تحكم إدارية متقدمة"""
     
-    # إحصائيات المستخدمين
     total_users = User.objects.count()
     new_users_week = User.objects.filter(
         date_joined__gte=timezone.now() - timedelta(days=7)
@@ -26,27 +25,22 @@ def admin_dashboard(request):
         last_login__gte=timezone.now() - timedelta(days=30)
     ).count()
     
-    # إحصائيات الاختبارات
     total_tests = TestResult.objects.count()
     tests_today = TestResult.objects.filter(
         completed_at__date=timezone.now().date()
     ).count()
     
-    # إحصائيات التخصصات
     total_majors = Major.objects.count()
     top_rated_majors = Major.objects.annotate(
         avg_rating=Avg('reviews__rating')
     ).filter(avg_rating__isnull=False).order_by('-avg_rating')[:5]
     
-    # تحليل أنواع الشخصيات
     personality_stats = TestResult.objects.values('personality_type').annotate(
         count=Count('id')
     ).order_by('-count')[:5]
     
-    # نشاط المستخدمين
     recent_activity = TestResult.objects.select_related('user').order_by('-completed_at')[:10]
     
-    # التخصصات الأكثر تقييماً
     most_reviewed_majors = Major.objects.annotate(
         review_count=Count('reviews')
     ).filter(review_count__gt=0).order_by('-review_count')[:5]
@@ -77,7 +71,6 @@ def admin_dashboard(request):
 def user_analytics(request):
     """تحليلات المستخدمين"""
     
-    # توزيع المستخدمين حسب المدينة
     city_distribution = Profile.objects.exclude(
         city__isnull=True
     ).exclude(
@@ -86,7 +79,6 @@ def user_analytics(request):
         count=Count('id')
     ).order_by('-count')[:10]
     
-    # توزيع المستخدمين حسب المرحلة الدراسية
     grade_distribution = Profile.objects.exclude(
         grade__isnull=True
     ).exclude(
@@ -95,7 +87,6 @@ def user_analytics(request):
         count=Count('id')
     ).order_by('-count')
     
-    # عدد الاختبارات لكل مستخدم
     user_test_counts = TestResult.objects.values(
         'user__username'
     ).annotate(
@@ -114,7 +105,6 @@ def user_analytics(request):
 def major_analytics(request):
     """تحليلات التخصصات"""
     
-    # عدد المراجعات لكل تخصص
     major_review_stats = Major.objects.annotate(
         review_count=Count('reviews'),
         avg_rating=Avg('reviews__rating')
@@ -122,7 +112,6 @@ def major_analytics(request):
         review_count__gt=0
     ).order_by('-review_count')[:10]
     
-    # التخصصات الأكثر توصية
     major_recommendation_stats = []
     majors = Major.objects.all()
     for major in majors:
@@ -140,7 +129,6 @@ def major_analytics(request):
         reverse=True
     )[:10]
     
-    # توزيع التخصصات حسب الفئة
     category_distribution = Major.objects.values(
         'category__name'
     ).annotate(

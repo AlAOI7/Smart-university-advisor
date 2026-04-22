@@ -6,11 +6,9 @@ django.setup()
 
 from tests.models import Question, Choice, QuestionCategory
 
-# حذف البيانات القديمة
 Question.objects.all().delete()
 QuestionCategory.objects.all().delete()
 
-# إنشاء الفئات
 categories = {
     'math': QuestionCategory.objects.create(
         name='الرياضيات والمنطق',
@@ -38,7 +36,6 @@ categories = {
     ),
 }
 
-# إنشاء الأسئلة
 questions_data = [
     {
         'text': 'ما هو مستوى اهتمامك بالرياضيات والأرقام؟',

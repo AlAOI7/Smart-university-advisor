@@ -31,7 +31,6 @@ class MajorViewSet(viewsets.ModelViewSet):
             rating = serializer.validated_data['rating']
             comment = serializer.validated_data.get('comment', '')
             
-            # تحديث أو إنشاء تقييم
             review, created = MajorReview.objects.update_or_create(
                 user=request.user,
                 major=major,
@@ -116,7 +115,6 @@ class AIChatAPI(APIView):
         if serializer.is_valid():
             message = serializer.validated_data['message']
             
-            # محاكاة رد الذكاء الاصطناعي
             ai_service = AIChatService()
             response = ai_service.get_response(message)
             
@@ -152,7 +150,6 @@ class MajorComparisonAPI(APIView):
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
     
     def compare_majors(self, major1, major2):
-        # تنفيذ مقارنة مفصلة
         comparison = {
             'study_duration': self.compare_study_duration(major1, major2),
             'difficulty_level': self.compare_difficulty(major1, major2),

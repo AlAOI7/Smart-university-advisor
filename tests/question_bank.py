@@ -5,7 +5,6 @@ Comprehensive Question Bank - 40+ questions
 """
 
 COMPREHENSIVE_QUESTIONS = [
-    # ===== فئة الشخصية العميقة (10 أسئلة) =====
     {
         'category': 'personality',
         'text': 'كيف تتعامل مع المواقف الضاغطة؟',
@@ -107,7 +106,6 @@ COMPREHENSIVE_QUESTIONS = [
         ]
     },
     
-    # ===== فئة المهارات العملية (10 أسئلة) =====
     {
         'category': 'skills',
         'text': 'هل تفضل العمل الفردي أم الجماعي؟',
@@ -209,7 +207,6 @@ COMPREHENSIVE_QUESTIONS = [
         ]
     },
     
-    # ===== فئة الميول الأكاديمية (10 أسئلة) =====
     {
         'category': 'academic',
         'text': 'ما المواد الدراسية التي تتفوق فيها؟',
@@ -311,7 +308,6 @@ COMPREHENSIVE_QUESTIONS = [
         ]
     },
     
-    # ===== فئة الأهداف المستقبلية (10 أسئلة) =====
     {
         'category': 'goals',
         'text': 'ما بيئة العمل المفضلة لك؟',

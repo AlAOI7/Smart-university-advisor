@@ -4,6 +4,7 @@ from django.urls import path
 from django.contrib.auth import views as auth_views
 from . import views
 
+# No app_name so 'login', 'logout' etc. are globally accessible
 app_name = 'accounts'
 
 urlpatterns = [

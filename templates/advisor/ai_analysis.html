@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 
-{% block title %}AI Analysis - Smart University Advisor{% endblock %} <!-- تحليل الذكاء الاصطناعي - المرشد الجامعي الذكي -->
+{% block title %}AI Analysis - Smart University Advisor{% endblock %} 
 
 {% block content %}
 <!-- Page Header -->
@@ -9,9 +9,9 @@
         <div class="row">
             <div class="col-12 text-center">
                 <h1 class="display-4 mb-3">
-                    <i class="fas fa-robot me-3"></i>AI Analysis <!-- تحليل الذكاء الاصطناعي -->
+                    <i class="fas fa-robot me-3"></i>AI Analysis 
                 </h1>
-                <p class="lead mb-0">Intelligent system that analyzes your results and provides personalized recommendations based on your interests and abilities</p> <!-- نظام ذكي يحلل نتائجك ويقدم توصيات مخصصة بناءً على ميولك وقدراتك -->
+                <p class="lead mb-0">Intelligent system that analyzes your results and provides personalized recommendations based on your interests and abilities</p> 
             </div>
         </div>
     </div>
@@ -21,8 +21,8 @@
 <div class="container py-5">
     <div class="row mb-5">
         <div class="col-12 text-center">
-            <h2 class="mb-3">AI Analysis Results</h2> <!-- نتائج تحليل الذكاء الاصطناعي -->
-            <p class="lead text-muted">Based on your previous tests, here is a detailed analysis of your academic personality</p> <!-- بناءً على اختباراتك السابقة، إليك تحليل مفصل لشخصيتك الأكاديمية -->
+            <h2 class="mb-3">AI Analysis Results</h2> 
+            <p class="lead text-muted">Based on your previous tests, here is a detailed analysis of your academic personality</p> 
         </div>
     </div>
     
@@ -31,7 +31,7 @@
         <div class="col-lg-6 mb-4">
             <div class="card shadow-sm h-100">
                 <div class="card-header bg-primary text-white">
-                    <h5 class="mb-0">Key Strengths</h5> <!-- نقاط القوة الرئيسية -->
+                    <h5 class="mb-0">Key Strengths</h5> 
                 </div>
                 <div class="card-body">
                     {% for strength in strengths %}
@@ -53,7 +53,7 @@
         <div class="col-lg-6 mb-4">
             <div class="card shadow-sm h-100">
                 <div class="card-header bg-info text-white">
-                    <h5 class="mb-0">Career Interests</h5> <!-- الميول المهنية -->
+                    <h5 class="mb-0">Career Interests</h5> 
                 </div>
                 <div class="card-body">
                     <div class="text-center mb-4">
@@ -80,7 +80,7 @@
             <div class="card shadow-sm">
                 <div class="card-header bg-success text-white">
                     <h5 class="mb-0">
-                        <i class="fas fa-lightbulb me-2"></i>Smart Recommendations <!-- التوصيات الذكية -->
+                        <i class="fas fa-lightbulb me-2"></i>Smart Recommendations 
                     </h5>
                 </div>
                 <div class="card-body">
@@ -93,7 +93,7 @@
                                 </div>
                                 <h5 class="mb-3">{{ recommendation.title }}</h5>
                                 <p class="text-muted mb-3">{{ recommendation.description }}</p>
-                                <span class="badge bg-primary">{{ recommendation.match }}% Match</span> <!-- تطابق -->
+                                <span class="badge bg-primary">{{ recommendation.match }}% Match</span> 
                             </div>
                         </div>
                         {% endfor %}
@@ -109,7 +109,7 @@
             <div class="card shadow-sm">
                 <div class="card-header bg-warning text-white">
                     <h5 class="mb-0">
-                        <i class="fas fa-graduation-cap me-2"></i>Suggested Majors For You <!-- التخصصات المقترحة لك -->
+                        <i class="fas fa-graduation-cap me-2"></i>Suggested Majors For You 
                     </h5>
                 </div>
                 <div class="card-body">
@@ -117,11 +117,11 @@
                         <table class="table table-hover">
                             <thead class="table-light">
                                 <tr>
-                                    <th>Major</th> <!-- التخصص -->
-                                    <th>Match</th> <!-- التطابق -->
-                                    <th>Duration</th> <!-- مدة الدراسة -->
-                                    <th>Fields</th> <!-- مجالات العمل -->
-                                    <th>Action</th> <!-- الإجراء -->
+                                    <th>Major</th> 
+                                    <th>Match</th> 
+                                    <th>Duration</th> 
+                                    <th>Fields</th> 
+                                    <th>Action</th> 
                                 </tr>
                             </thead>
                             <tbody>
@@ -148,7 +148,7 @@
                                     <td>
                                         <a href="{% url 'majors:major_detail' major.id %}" 
                                            class="btn btn-sm btn-outline-primary">
-                                            <i class="fas fa-eye me-1"></i>Details <!-- تفاصيل -->
+                                            <i class="fas fa-eye me-1"></i>Details 
                                         </a>
                                     </td>
                                 </tr>
@@ -167,8 +167,8 @@
     <div class="container">
         <div class="row mb-5">
             <div class="col-12 text-center">
-                <h2 class="mb-3">Proposed Development Plan</h2> <!-- خطة التطوير المقترحة -->
-                <p class="lead text-muted">Practical steps to develop your skills and increase your acceptance chances</p> <!-- خطوات عملية لتنمية مهاراتك وزيادة فرص قبولك -->
+                <h2 class="mb-3">Proposed Development Plan</h2> 
+                <p class="lead text-muted">Practical steps to develop your skills and increase your acceptance chances</p> 
             </div>
         </div>
         
@@ -176,7 +176,7 @@
             <div class="col-md-3 mb-4">
                 <div class="plan-step text-center p-4">
                     <div class="step-number bg-primary">1</div>
-                    <h5 class="my-3">Skills Development</h5> <!-- تنمية المهارات -->
+                    <h5 class="my-3">Skills Development</h5> 
                     <ul class="list-unstyled text-start">
                         {% for skill in development_plan.skills %}
                         <li class="mb-2">
@@ -191,7 +191,7 @@
             <div class="col-md-3 mb-4">
                 <div class="plan-step text-center p-4">
                     <div class="step-number bg-success">2</div>
-                    <h5 class="my-3">Suggested Courses</h5> <!-- الدورات المقترحة -->
+                    <h5 class="my-3">Suggested Courses</h5> 
                     <ul class="list-unstyled text-start">
                         {% for course in development_plan.courses %}
                         <li class="mb-2">
@@ -206,7 +206,7 @@
             <div class="col-md-3 mb-4">
                 <div class="plan-step text-center p-4">
                     <div class="step-number bg-warning">3</div>
-                    <h5 class="my-3">Recommended Books</h5> <!-- الكتب الموصى بها -->
+                    <h5 class="my-3">Recommended Books</h5> 
                     <ul class="list-unstyled text-start">
                         {% for book in development_plan.books %}
                         <li class="mb-2">
@@ -221,7 +221,7 @@
             <div class="col-md-3 mb-4">
                 <div class="plan-step text-center p-4">
                     <div class="step-number bg-info">4</div>
-                    <h5 class="my-3">Suitable Universities</h5> <!-- الجامعات المناسبة -->
+                    <h5 class="my-3">Suitable Universities</h5> 
                     <ul class="list-unstyled text-start">
                         {% for university in development_plan.universities %}
                         <li class="mb-2">
@@ -243,19 +243,19 @@
             <div class="card shadow-sm border-0">
                 <div class="card-body py-5">
                     <i class="fas fa-file-download fa-4x text-primary mb-4"></i>
-                    <h3 class="mb-4">Save Your Personal Analysis</h3> <!-- احفظ تحليلك الشخصي -->
+                    <h3 class="mb-4">Save Your Personal Analysis</h3> 
                     <p class="lead text-muted mb-4">
-                        You can download this full report with all results and recommendations for later review <!-- يمكنك تحميل هذا التقرير كاملًا بجميع النتائج والتوصيات لمراجعته لاحقًا -->
+                        You can download this full report with all results and recommendations for later review 
                     </p>
                     <div class="d-flex justify-content-center gap-3 flex-wrap">
                         <button class="btn btn-primary btn-lg px-4">
-                            <i class="fas fa-download me-2"></i>Download PDF <!-- تحميل PDF -->
+                            <i class="fas fa-download me-2"></i>Download PDF 
                         </button>
                         <button class="btn btn-success btn-lg px-4">
-                            <i class="fas fa-print me-2"></i>Print Report <!-- طباعة التقرير -->
+                            <i class="fas fa-print me-2"></i>Print Report 
                         </button>
                         <button class="btn btn-outline-primary btn-lg px-4">
-                            <i class="fas fa-share-alt me-2"></i>Share Results <!-- مشاركة النتائج -->
+                            <i class="fas fa-share-alt me-2"></i>Share Results 
                         </button>
                     </div>
                 </div>
@@ -331,9 +331,9 @@
         const interestsChart = new Chart(ctx, {
             type: 'radar',
             data: {
-                labels: ['Scientific', 'Humanities', 'Artistic', 'Technical', 'Social', 'Sports'], // ['علمي', 'إنساني', 'فني', 'تقني', 'اجتماعي', 'رياضي']
+                labels: ['Scientific', 'Humanities', 'Artistic', 'Technical', 'Social', 'Sports'], 
                 datasets: [{
-                    label: 'Interest Level', // مستوى الميول
+                    label: 'Interest Level', 
                     data: [85, 60, 45, 90, 70, 55],
                     backgroundColor: 'rgba(102, 126, 234, 0.2)',
                     borderColor: 'rgba(102, 126, 234, 1)',

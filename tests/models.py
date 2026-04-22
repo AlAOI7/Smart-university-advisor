@@ -1,4 +1,4 @@
-# tests/models.py - الإصدار المصحح
+# tests/models.py
 from django.db import models
 from django.contrib.auth.models import User
 
@@ -61,7 +61,7 @@ class UserAnswer(models.Model):
     def __str__(self):
         return f"{self.user.username} - {self.question_text[:30] if self.question_text else self.question_id}"
 
-# ====== هذا القسم الثاني يجب إزالته أو دمجه ======
+# ====== This second section should be removed or merged ======
 
 class QuestionCategory(models.Model):
     name = models.CharField(max_length=100)
@@ -85,12 +85,10 @@ class Choice(models.Model):
     question = models.ForeignKey(Question, on_delete=models.CASCADE, related_name='choices')
     text = models.CharField(max_length=300)
     value = models.IntegerField()
-    personality_traits = models.CharField(max_length=300, help_text="سمات الشخصية (مفصولة بفواصل)")
+    personality_traits = models.CharField(max_length=300, help_text="Personality traits (comma-separated)")
     
     class Meta:
         ordering = ['-value']
     
     def __str__(self):
         return self.text
-
-

@@ -1,58 +1,58 @@
 {% extends 'base.html' %}
-
-{% block title %}من نحن - المرشد الجامعي الذكي{% endblock %}
+{% load static %}
+{% block title %}About Us - Smart University Advisor{% endblock %}
 
 {% block content %}
-<!-- قسم العنوان -->
+
 <div class="py-5 bg-light">
     <div class="container">
         <div class="row">
             <div class="col-12 text-center">
-                <h1 class="display-4 mb-4">من نحن</h1>
-                <p class="lead text-muted">نحن فريق من الخبراء الملتزمين بمساعدة الطلاب في اختيار مسارهم الأكاديمي والمهني</p>
+                <h1 class="display-4 mb-4">About Us</h1>
+                <p class="lead text-muted">We are a team of experts committed to helping students choose their academic and professional path</p>
             </div>
         </div>
     </div>
 </div>
 
-<!-- رؤيتنا ورسالتنا -->
+
 <div class="container py-5">
     <div class="row align-items-center">
-        <div class="col-lg-6 mb-5 mb-lg-0">
-            <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80" 
-                 class="img-fluid rounded shadow" 
-                 alt="فريق العمل">
-        </div>
+            <div class="col-lg-6 mb-5 mb-lg-0">
+                <img src="{% static 'images/12.jfif' %}" 
+                    class="img-fluid rounded shadow" 
+                    alt="Our Team">
+            </div>
         <div class="col-lg-6">
             <div class="ps-lg-5">
-                <h2 class="mb-4">رؤيتنا</h2>
+                <h2 class="mb-4">Our Vision</h2>
                 <p class="lead text-muted mb-4">
-                    أن نكون المنصة الرائدة عربياً في توجيه الطلاب نحو التخصصات الجامعية المناسبة، 
-                    مما يسهم في بناء جيل واعٍ ومتميز أكاديمياً ومهنياً.
+                    To be the leading platform in guiding students towards suitable university majors,
+                    contributing to building a generation that is academically and professionally aware and distinguished.
                 </p>
                 
-                <h2 class="mb-4">رسالتنا</h2>
+                <h2 class="mb-4">Our Mission</h2>
                 <p class="text-muted">
-                    تقديم حلول مبتكرة تعتمد على الذكاء الاصطناعي والتحليل العلمي لمساعدة الطلاب في:
+                    Providing innovative solutions based on artificial intelligence and scientific analysis to help students:
                 </p>
                 <ul class="list-unstyled text-muted">
-                    <li class="mb-2"><i class="fas fa-check text-primary me-2"></i>اكتشاف ميولهم وقدراتهم الحقيقية</li>
-                    <li class="mb-2"><i class="fas fa-check text-primary me-2"></i>اختيار التخصص الجامعي المناسب</li>
-                    <li class="mb-2"><i class="fas fa-check text-primary me-2"></i>التخطيط للمسار الأكاديمي والمهني</li>
-                    <li><i class="fas fa-check text-primary me-2"></i>تطوير المهارات اللازمة لسوق العمل</li>
+                    <li class="mb-2"><i class="fas fa-check text-primary me-2"></i>Discover their true interests and abilities</li>
+                    <li class="mb-2"><i class="fas fa-check text-primary me-2"></i>Choose the right university major</li>
+                    <li class="mb-2"><i class="fas fa-check text-primary me-2"></i>Plan their academic and professional path</li>
+                    <li><i class="fas fa-check text-primary me-2"></i>Develop the skills needed for the job market</li>
                 </ul>
             </div>
         </div>
     </div>
 </div>
 
-<!-- قيمنا -->
+
 <div class="bg-light py-5">
     <div class="container">
         <div class="row mb-5">
             <div class="col-12 text-center">
-                <h2 class="mb-3">قيمنا</h2>
-                <p class="lead text-muted">المبادئ التي نؤمن بها ونعمل من أجلها</p>
+                <h2 class="mb-3">Our Values</h2>
+                <p class="lead text-muted">The principles we believe in and work for</p>
             </div>
         </div>
         
@@ -62,8 +62,8 @@
                     <div class="value-icon mb-3">
                         <i class="fas fa-bullseye fa-2x text-primary"></i>
                     </div>
-                    <h5>الدقة</h5>
-                    <p class="text-muted small">نتائج تحليل دقيقة تعتمد على بيانات علمية</p>
+                    <h5>Accuracy</h5>
+                    <p class="text-muted small">Precise analysis results based on scientific data</p>
                 </div>
             </div>
             <div class="col-md-3 col-6 mb-4">
@@ -71,8 +71,8 @@
                     <div class="value-icon mb-3">
                         <i class="fas fa-shield-alt fa-2x text-success"></i>
                     </div>
-                    <h5>الموثوقية</h5>
-                    <p class="text-muted small">معلومات موثوقة من مصادر أكاديمية معتمدة</p>
+                    <h5>Reliability</h5>
+                    <p class="text-muted small">Trustworthy information from accredited academic sources</p>
                 </div>
             </div>
             <div class="col-md-3 col-6 mb-4">
@@ -80,8 +80,8 @@
                     <div class="value-icon mb-3">
                         <i class="fas fa-heart fa-2x text-danger"></i>
                     </div>
-                    <h5>التفاني</h5>
-                    <p class="text-muted small">نهتم بكل طالب كأنه فرد من أفراد عائلتنا</p>
+                    <h5>Dedication</h5>
+                    <p class="text-muted small">We care for every student as if they were family</p>
                 </div>
             </div>
             <div class="col-md-3 col-6 mb-4">
@@ -89,67 +89,80 @@
                     <div class="value-icon mb-3">
                         <i class="fas fa-lightbulb fa-2x text-warning"></i>
                     </div>
-                    <h5>الابتكار</h5>
-                    <p class="text-muted small">نطور أدوات مبتكرة لتقديم أفضل خدمة</p>
+                    <h5>Innovation</h5>
+                    <p class="text-muted small">We develop innovative tools to deliver the best service</p>
                 </div>
             </div>
         </div>
     </div>
 </div>
-
-<!-- فريق العمل -->
 <div class="container py-5">
     <div class="row mb-5">
         <div class="col-12 text-center">
-            <h2 class="mb-3">فريق العمل</h2>
-            <p class="lead text-muted">الخبراء الذين يقفون وراء نجاح المنصة</p>
+            <h2 class="mb-3">Our Team</h2>
+            <p class="lead text-muted">The experts behind the platform's success</p>
         </div>
     </div>
     
     <div class="row">
+
+        <!-- Member 1 -->
         <div class="col-md-4 mb-4">
-            <div class="team-card text-center">
-                <img src="https://randomuser.me/api/portraits/men/32.jpg" 
-                     class="rounded-circle mb-3" 
-                     alt="عمر أحمد"
-                     width="150" height="150">
-                <h5>د. عمر أحمد</h5>
-                <p class="text-muted">خبير توجيه أكاديمي</p>
-                <p class="small">دكتوراه في الإرشاد الأكاديمي، خبرة 15 سنة في مجال التوجيه الجامعي</p>
+            <div class="team-card text-center p-3" style="background-color: #e0f2fe; border-radius: 16px;">
+                <h5>Jouri Al-Mutairi</h5>
+                <p class="text-muted">Academic Guidance Expert</p>
             </div>
         </div>
+
+        <!-- Member 2 -->
         <div class="col-md-4 mb-4">
-            <div class="team-card text-center">
-                <img src="https://randomuser.me/api/portraits/women/44.jpg" 
-                     class="rounded-circle mb-3" 
-                     alt="سارة محمد"
-                     width="150" height="150">
-                <h5>د. سارة محمد</h5>
-                <p class="text-muted">خبيرة تحليل بيانات</p>
-                <p class="small">ماجستير في علوم البيانات، متخصصة في تحليل الميول المهنية</p>
+            <div class="team-card text-center p-3" style="background-color: #e0f2fe; border-radius: 16px;">
+                <h5>Hessa Al-Harabi</h5>
+                <p class="text-muted">Academic Guidance Expert</p>
             </div>
         </div>
+
+        <!-- Member 3 -->
         <div class="col-md-4 mb-4">
-            <div class="team-card text-center">
-                <img src="https://randomuser.me/api/portraits/men/67.jpg" 
-                     class="rounded-circle mb-3" 
-                     alt="خالد حسين"
-                     width="150" height="150">
-                <h5>م. خالد حسين</h5>
-                <p class="text-muted">مطور أنظمة الذكاء الاصطناعي</p>
-                <p class="small">مهندس برمجيات، متخصص في تطوير أنظمة التوصية الذكية</p>
+            <div class="team-card text-center p-3" style="background-color: #e0f2fe; border-radius: 16px;">
+                <h5>Dana Al-Suwaidani</h5>
+                <p class="text-muted">Academic Guidance Expert</p>
             </div>
         </div>
+
+        <!-- Member 4 -->
+        <div class="col-md-4 mb-4">
+            <div class="team-card text-center p-3" style="background-color: #e0f2fe; border-radius: 16px;">
+                <h5>Munira Al-Sidrani</h5>
+                <p class="text-muted">Academic Guidance Expert</p>
+            </div>
+        </div>
+
+        <!-- Member 5 -->
+        <div class="col-md-4 mb-4">
+            <div class="team-card text-center p-3" style="background-color: #e0f2fe; border-radius: 16px;">
+                <h5>Fajr Al-Mutairi</h5>
+                <p class="text-muted">Academic Guidance Expert</p>
+            </div>
+        </div>
+
+        <!-- Member 6 -->
+        <div class="col-md-4 mb-4">
+            <div class="team-card text-center p-3" style="background-color: #e0f2fe; border-radius: 16px;">
+                <h5>Fawz Al-Otaibi</h5>
+                <p class="text-muted">Academic Guidance Expert</p>
+            </div>
+        </div>
+
     </div>
 </div>
 
-<!-- شهادات -->
 <div class="bg-light py-5">
     <div class="container">
         <div class="row mb-5">
             <div class="col-12 text-center">
-                <h2 class="mb-3">شهادات المستخدمين</h2>
-                <p class="lead text-muted">ماذا يقول طلابنا عنا</p>
+                <h2 class="mb-3">User Testimonials</h2>
+                <p class="lead text-muted">What our students say about us</p>
             </div>
         </div>
         
@@ -159,15 +172,15 @@
                     <div class="mb-3">
                         <i class="fas fa-quote-left fa-2x text-primary opacity-25"></i>
                     </div>
-                    <p class="mb-4">"المنصة ساعدتني في اكتشاف ميولي الحقيقية واختيار تخصص الطب الذي كنت أحلم به"</p>
+                    <p class="mb-4">"The platform helped me discover my true interests and choose the medicine major I had always dreamed of"</p>
                     <div class="d-flex align-items-center">
                         <img src="https://randomuser.me/api/portraits/women/65.jpg" 
                              class="rounded-circle me-3" 
                              width="50" height="50"
-                             alt="فاطمة">
+                             alt="Fatima">
                         <div>
-                            <h6 class="mb-0">فاطمة العلي</h6>
-                            <small class="text-muted">طالبة طب، جامعة الملك سعود</small>
+                            <h6 class="mb-0">Fatima Al-Ali</h6>
+                            <small class="text-muted">Medical Student, King Saud University</small>
                         </div>
                     </div>
                 </div>
@@ -177,15 +190,15 @@
                     <div class="mb-3">
                         <i class="fas fa-quote-left fa-2x text-primary opacity-25"></i>
                     </div>
-                    <p class="mb-4">"بفضل الاختبارات والتحليل الدقيق، اخترت تخصص هندسة البرمجيات وهو الأنسب لمهاراتي"</p>
+                    <p class="mb-4">"Thanks to the tests and accurate analysis, I chose the Software Engineering major which best suits my skills"</p>
                     <div class="d-flex align-items-center">
                         <img src="https://randomuser.me/api/portraits/men/75.jpg" 
                              class="rounded-circle me-3" 
                              width="50" height="50"
-                             alt="أحمد">
+                             alt="Ahmed">
                         <div>
-                            <h6 class="mb-0">أحمد السعد</h6>
-                            <small class="text-muted">طالب هندسة، جامعة الملك فهد</small>
+                            <h6 class="mb-0">Ahmed Al-Saad</h6>
+                            <small class="text-muted">Engineering Student, King Fahd University</small>
                         </div>
                     </div>
                 </div>
@@ -195,15 +208,15 @@
                     <div class="mb-3">
                         <i class="fas fa-quote-left fa-2x text-primary opacity-25"></i>
                     </div>
-                    <p class="mb-4">"المعلومات المقدمة عن التخصصات كانت دقيقة وشاملة، ساعدتني في اتخاذ القرار الصحيح"</p>
+                    <p class="mb-4">"The information provided about majors was accurate and comprehensive, helping me make the right decision"</p>
                     <div class="d-flex align-items-center">
                         <img src="https://randomuser.me/api/portraits/women/32.jpg" 
                              class="rounded-circle me-3" 
                              width="50" height="50"
-                             alt="نورة">
+                             alt="Noura">
                         <div>
-                            <h6 class="mb-0">نورة القحطاني</h6>
-                            <small class="text-muted">طالبة إعلام، جامعة الإمام</small>
+                            <h6 class="mb-0">Noura Al-Qahtani</h6>
+                            <small class="text-muted">Media Student, Imam University</small>
                         </div>
                     </div>
                 </div>

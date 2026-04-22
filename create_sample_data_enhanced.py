@@ -11,7 +11,6 @@ from majors.models import MajorCategory, Major, Course, Book
 def create_sample_data():
     print("🔄 جاري إنشاء البيانات...")
     
-    # إنشاء فئات التخصصات
     engineering = MajorCategory.objects.get_or_create(
         name='الهندسة والتكنولوجيا',
         defaults={'description': 'تخصصات في المجالات الهندسية والتقنية', 'icon': 'fas fa-cogs'}
@@ -37,7 +36,6 @@ def create_sample_data():
         defaults={'description': 'تخصصات في الفيزياء والكيمياء والرياضيات', 'icon': 'fas fa-flask'}
     )[0]
     
-    # إنشاء تخصصات - الهندسة
     cs = Major.objects.get_or_create(
         name='علوم الحاسب',
         category=engineering,
@@ -68,7 +66,6 @@ def create_sample_data():
         }
     )[0]
     
-    # تخصصات طبية
     medicine = Major.objects.get_or_create(
         name='الطب البشري',
         category=medical,
@@ -84,7 +81,6 @@ def create_sample_data():
         }
     )[0]
     
-    # تخصصات الأعمال
     management = Major.objects.get_or_create(
         name='إدارة الأعمال',
         category=business,
@@ -102,7 +98,6 @@ def create_sample_data():
     
     print("✅ تم إنشاء التخصصات")
     
-    # إضافة دورات لعلوم الحاسب
     Course.objects.get_or_create(
         title='مقدمة في البرمجة - Python',
         major=cs,
@@ -148,7 +143,6 @@ def create_sample_data():
         }
     )
     
-    # دورات تقنية المعلومات
     Course.objects.get_or_create(
         title='أساسيات الأمن السيبراني',
         major=it,
@@ -166,7 +160,6 @@ def create_sample_data():
     
     print("✅ تم إضافة الدورات")
     
-    # إضافة كتب لعلوم الحاسب
     Book.objects.get_or_create(
         title='Python Crash Course',
         major=cs,
@@ -203,7 +196,6 @@ def create_sample_data():
         }
     )
     
-    # كتب إدارة الأعمال
     Book.objects.get_or_create(
         title='The Lean Startup',
         major=management,
@@ -218,7 +210,6 @@ def create_sample_data():
     
     print("✅ تم إضافة الكتب")
     
-    # عرض إحصائيات
     print("\n📊 الإحصائيات:")
     print(f"   - عدد فئات التخصصات: {MajorCategory.objects.count()}")
     print(f"   - عدد التخصصات: {Major.objects.count()}")

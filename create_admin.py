@@ -6,7 +6,6 @@ django.setup()
 
 from django.contrib.auth.models import User
 
-# التحقق من وجود مستخدم مدير
 if not User.objects.filter(is_superuser=True).exists():
     print("📝 إنشاء حساب مدير...")
     admin_user = User.objects.create_superuser(

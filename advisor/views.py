@@ -3,35 +3,35 @@ from django.contrib.auth.decorators import login_required
 
 def home(request):
     context = {
-        'title': 'المرشد الجامعي الذكي',
+        'title': 'Smart University Advisor',
         'features': [
-            {'title': 'اختبار الميول', 'desc': 'اكتشف ميولك المهنية'},
-            {'title': 'دليل التخصصات', 'desc': 'استعرض جميع التخصصات الجامعية'},
-            {'title': 'دورات و كتب', 'desc': 'موارد تعليمية مجانية'},
-            {'title': 'المرشد الذكي', 'desc': 'دردشة مع مرشد ذكي مدعوم بالـ AI'}
+            {'title': 'Personality Test', 'desc': 'Discover your career interests'},
+            {'title': 'Majors ', 'desc': 'Browse all university majors'},
+            {'title': 'Courses & Books', 'desc': 'Free learning resources'},
+            {'title': 'Smart Advisor', 'desc': 'Chat with an AI-powered smart advisor'}
         ]
     }
     return render(request, 'advisor/home.html', context)
 
 def about(request):
-    return render(request, 'advisor/about.html', {'title': 'من نحن'})
+    return render(request, 'advisor/about.html', {'title': 'About Us'})
 
 @login_required
 def chat_page(request):
-    """صفحة الدردشة مع المرشد الذكي"""
+    """Chat page with the Smart Advisor"""
     return render(request, 'advisor/chat.html', {
-        'title': 'الدردشة مع المرشد الذكي'
+        'title': 'Chat with Smart Advisor'
     })
 
 @login_required
 def ai_analysis_info(request):
-    """صفحة معلومات عن التحليل بالذكاء الاصطناعي"""
+    """AI Analysis information page"""
     return render(request, 'advisor/ai_info.html', {
-        'title': 'التحليل الذكي'
+        'title': 'AI Analysis'
     })
 
 def contact(request):
-    """صفحة التواصل"""
+    """Contact page"""
     return render(request, 'advisor/contact.html', {
-        'title': 'تواصل معنا'
+        'title': 'Contact Us'
     })

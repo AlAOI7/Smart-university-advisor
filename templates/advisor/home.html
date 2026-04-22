@@ -1,19 +1,19 @@
 {% extends 'base.html' %}
 
-{% block title %}Smart University Advisor - Home Page{% endblock %} <!-- المرشد الجامعي الذكي - الصفحة الرئيسية -->
+{% block title %}Smart University Advisor - Home Page{% endblock %} 
 
 {% block content %}
 <!-- Hero Section -->
 <div class="hero-section">
     <div class="container text-center">
-        <h1 class="display-4 mb-4">Smart University Advisor</h1> <!-- المرشد الجامعي الذكي -->
-        <p class="lead mb-4">A platform that helps you choose the right university major based on your skills and personal interests</p> <!-- منصة تساعدك على اختيار التخصص الجامعي المناسب بناءً على مهاراتك وميولك الشخصية -->
+        <h1 class="display-4 mb-4">Smart University Advisor</h1> 
+        <p class="lead mb-4">A platform that helps you choose the right university major based on your skills and personal interests</p> 
         <div class="d-flex justify-content-center gap-3 flex-wrap">
             <a href="{% url 'tests:test_home' %}" class="btn btn-light btn-lg px-4 py-3">
-                <i class="fas fa-play-circle me-2"></i>Start Test Now <!-- ابدأ الاختبار الآن -->
+                <i class="fas fa-play-circle me-2"></i>Start Test Now 
             </a>
             <a href="{% url 'majors:catalog' %}" class="btn btn-outline-light btn-lg px-4 py-3">
-                <i class="fas fa-book me-2"></i>Browse Majors <!-- استعرض التخصصات -->
+                <i class="fas fa-book me-2"></i>Browse Majors 
             </a>
         </div>
     </div>
@@ -23,8 +23,8 @@
 <div class="container py-5">
     <div class="row mb-5">
         <div class="col-12 text-center">
-            <h2 class="mb-3">How do we help you choose your major?</h2> <!-- كيف نساعدك في اختيار تخصصك؟ -->
-            <p class="lead text-muted">We provide comprehensive tools and resources to help you make the right decision</p> <!-- نوفر لك أدوات وموارد شاملة تساعدك في اتخاذ القرار الصحيح -->
+            <h2 class="mb-3">How do we help you choose your major?</h2> 
+            <p class="lead text-muted">We provide comprehensive tools and resources to help you make the right decision</p> 
         </div>
     </div>
     
@@ -40,16 +40,20 @@
                         <i class="fas fa-graduation-cap fa-3x text-success"></i>
                         {% elif forloop.counter == 3 %}
                         <i class="fas fa-book-open fa-3x text-warning"></i>
+                        {% elif forloop.counter == 4 %}
+                        <i class="fas fa-robot fa-3x text-info"></i>
                         {% endif %}
                     </div>
                     <h4 class="card-title mb-3">{{ feature.title }}</h4>
                     <p class="card-text text-muted">{{ feature.desc }}</p>
                     {% if forloop.counter == 1 %}
-                    <a href="{% url 'tests:test_home' %}" class="btn btn-outline-primary mt-2">Start Test</a> <!-- ابدأ الاختبار -->
+                    <a href="{% url 'tests:test_home' %}" class="btn btn-outline-primary mt-2">Start Test</a> 
                     {% elif forloop.counter == 2 %}
-                    <a href="{% url 'majors:catalog' %}" class="btn btn-outline-success mt-2">Browse Now</a> <!-- استعرض الآن -->
+                    <a href="{% url 'majors:catalog' %}" class="btn btn-outline-success mt-2">Browse Now</a> 
                     {% elif forloop.counter == 3 %}
-                    <a href="{% url 'majors:courses_books' %}" class="btn btn-outline-warning mt-2">Browse Resources</a> <!-- تصفح الموارد -->
+                    <a href="{% url 'majors:courses_books' %}" class="btn btn-outline-warning mt-2">Browse Resources</a> 
+                    {% elif forloop.counter == 4 %}
+                    <a href="{% url 'advisor:chat' %}" class="btn btn-outline-info mt-2">Start Chat</a> 
                     {% endif %}
                 </div>
             </div>
@@ -65,25 +69,25 @@
             <div class="col-md-3 col-6 mb-4">
                 <div class="stat-item">
                     <h3 class="display-6 text-primary">500+</h3>
-                    <p class="text-muted">University Major</p> <!-- تخصص جامعي -->
+                    <p class="text-muted">University Major</p> 
                 </div>
             </div>
             <div class="col-md-3 col-6 mb-4">
                 <div class="stat-item">
                     <h3 class="display-6 text-success">10,000+</h3>
-                    <p class="text-muted">Student Benefited</p> <!-- طالب مستفيد -->
+                    <p class="text-muted">Student Benefited</p> 
                 </div>
             </div>
             <div class="col-md-3 col-6 mb-4">
                 <div class="stat-item">
                     <h3 class="display-6 text-warning">95%</h3>
-                    <p class="text-muted">User Satisfaction</p> <!-- رضا المستخدمين -->
+                    <p class="text-muted">User Satisfaction</p> 
                 </div>
             </div>
             <div class="col-md-3 col-6 mb-4">
                 <div class="stat-item">
                     <h3 class="display-6 text-info">50+</h3>
-                    <p class="text-muted">Partner University</p> <!-- جامعة شريكة -->
+                    <p class="text-muted">Partner University</p> 
                 </div>
             </div>
         </div>
@@ -94,8 +98,8 @@
 <div class="container py-5">
     <div class="row mb-5">
         <div class="col-12 text-center">
-            <h2 class="mb-3">How does the platform work?</h2> <!-- كيف تعمل المنصة؟ -->
-            <p class="lead text-muted">4 simple steps to determine the right major for you</p> <!-- 4 خطوات بسيطة لتحديد التخصص المناسب لك -->
+            <h2 class="mb-3">How does the platform work?</h2> 
+            <p class="lead text-muted">4 simple steps to determine the right major for you</p> 
         </div>
     </div>
     
@@ -104,32 +108,32 @@
             <div class="step-card text-center p-4">
                 <div class="step-number">1</div>
                 <i class="fas fa-clipboard-list fa-2x text-primary mb-3"></i>
-                <h5>Tests</h5> <!-- الاختبارات -->
-                <p class="text-muted">Complete aptitude and personal skills tests</p> <!-- أكمل اختبارات الميول والمهارات الشخصية -->
+                <h5>Tests</h5> 
+                <p class="text-muted">Complete aptitude and personal skills tests</p> 
             </div>
         </div>
         <div class="col-lg-3 col-md-6 mb-4">
             <div class="step-card text-center p-4">
                 <div class="step-number">2</div>
                 <i class="fas fa-chart-line fa-2x text-success mb-3"></i>
-                <h5>Analysis</h5> <!-- التحليل -->
-                <p class="text-muted">We analyze your results using AI</p> <!-- نحلل نتائجك باستخدام الذكاء الاصطناعي -->
+                <h5>Analysis</h5> 
+                <p class="text-muted">We analyze your results using AI</p> 
             </div>
         </div>
         <div class="col-lg-3 col-md-6 mb-4">
             <div class="step-card text-center p-4">
                 <div class="step-number">3</div>
                 <i class="fas fa-list-alt fa-2x text-warning mb-3"></i>
-                <h5>Recommendations</h5> <!-- التوصيات -->
-                <p class="text-muted">We provide you a list of suitable majors</p> <!-- نقدم لك قائمة بالتخصصات المناسبة -->
+                <h5>Recommendations</h5> 
+                <p class="text-muted">We provide you a list of suitable majors</p> 
             </div>
         </div>
         <div class="col-lg-3 col-md-6 mb-4">
             <div class="step-card text-center p-4">
                 <div class="step-number">4</div>
                 <i class="fas fa-road fa-2x text-info mb-3"></i>
-                <h5>The Path</h5> <!-- المسار -->
-                <p class="text-muted">We draw a study plan for the selected major</p> <!-- نرسم لك خطة دراسية للتخصص المختار -->
+                <h5>The Path</h5> 
+                <p class="text-muted">We draw a study plan for the selected major</p> 
             </div>
         </div>
     </div>
@@ -138,10 +142,10 @@
 <!-- Call to Action -->
 <div class="bg-primary text-white py-5">
     <div class="container text-center">
-        <h2 class="mb-4">Are you ready to discover your university major?</h2> <!-- هل أنت مستعد لاكتشاف تخصصك الجامعي؟ -->
-        <p class="lead mb-4">Start your journey now with the Smart University Advisor</p> <!-- ابدأ رحلتك الآن مع المرشد الجامعي الذكي -->
+        <h2 class="mb-4">Are you ready to discover your university major?</h2> 
+        <p class="lead mb-4">Start your journey now with the Smart University Advisor</p> 
         <a href="{% url 'accounts:register' %}" class="btn btn-light btn-lg px-5">
-            <i class="fas fa-user-plus me-2"></i>Register for Free <!-- سجل مجاناً -->
+            <i class="fas fa-user-plus me-2"></i>Register for Free 
         </a>
     </div>
 </div>

@@ -16,14 +16,12 @@ class WebsiteUser(HttpUser):
     
     @task(3)
     def take_test(self):
-        # تسجيل الدخول أولاً
         login_data = {
             "username": "testuser",
             "password": "testpass123"
         }
         self.client.post("/accounts/login/", login_data)
         
-        # عرض صفحة الاختبار
         self.client.get("/tests/")
     
     @task(1)
@@ -33,10 +31,8 @@ class WebsiteUser(HttpUser):
             "Content-Type": "application/json"
         }
         
-        # الحصول على التخصصات عبر API
         self.client.get("/api/majors/", headers=headers)
         
-        # إرسال رسالة للذكاء الاصطناعي
         chat_data = {
             "message": "اختبار الأداء"
         }

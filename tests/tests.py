@@ -90,7 +90,6 @@ class TestViews(TestCase):
     def test_test_page_unauthenticated(self):
         self.client.logout()
         response = self.client.get('/tests/')
-        # يجب أن يتم إعادة التوجيه إلى صفحة تسجيل الدخول
         self.assertEqual(response.status_code, 302)
 
 class TestAPIEndpoints(TestCase):

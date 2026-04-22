@@ -5,7 +5,6 @@ print("=" * 70)
 print("مولد كلمات المرور المشفرة - لجدول users المخصص")
 print("=" * 70)
 
-# قائمة المستخدمين المطلوبين
 users = {
     'student': '123456',
     'admin': 'admin123',
@@ -27,7 +26,6 @@ for username, password in users.items():
     print(f"{username:10} / {password:12}")
     print(f"           => {sha256_hash}")
 
-# مثال على بيانات JSON للـ ai_analysis
 print("\n3️⃣  مثال على JSON للـ ai_analysis:")
 print("-" * 70)
 ai_analysis = {

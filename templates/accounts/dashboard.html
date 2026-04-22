@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 
-{% block title %}Dashboard - University Advisor{% endblock %} <!-- العنوان: لوحة التحكم - المرشد الجامعي -->
+{% block title %}Dashboard - University Advisor{% endblock %} 
 
 {% block content %}
 <div class="container py-5">
@@ -9,9 +9,9 @@
         <div class="row align-items-center">
             <div class="col-md-8">
                 <h1 class="display-4 fw-bold mb-3">
-                    Welcome, {{ user.get_full_name|default:user.username }}! 👋 <!-- مرحباً -->
+                    Welcome, {{ user.get_full_name|default:user.username }}! 👋 
                 </h1>
-                <p class="lead">Your journey to choosing the perfect major starts here</p> <!-- رحلتك نحو اختيار التخصص المثالي تبدأ من هنا -->
+                <p class="lead">Your journey to choosing the perfect major starts here</p> 
             </div>
             <div class="col-md-4 text-center">
                 <div class="user-avatar">
@@ -22,47 +22,47 @@
     </div>
 
     <!-- Quick Stats -->
-    <!-- إحصائيات سريعة -->
+    
     <div class="row g-4 mb-5">
         <div class="col-md-3">
             <div class="stats-card text-center p-4">
                 <i class="fas fa-clipboard-check fa-3x text-primary mb-3"></i>
                 <h3 class="fw-bold">{{ tests_completed }}</h3>
-                <p class="text-muted mb-0">Completed Tests</p> <!-- اختبار مكتمل -->
+                <p class="text-muted mb-0">Completed Tests</p> 
             </div>
         </div>
         <div class="col-md-3">
             <div class="stats-card text-center p-4">
                 <i class="fas fa-heart fa-3x text-danger mb-3"></i>
                 <h3 class="fw-bold">{{ favorite_majors_count }}</h3>
-                <p class="text-muted mb-0">Favorite Majors</p> <!-- تخصص مفضل -->
+                <p class="text-muted mb-0">Favorite Majors</p> 
             </div>
         </div>
         <div class="col-md-3">
             <div class="stats-card text-center p-4">
                 <i class="fas fa-book fa-3x text-success mb-3"></i>
                 <h3 class="fw-bold">{{ courses_started }}</h3>
-                <p class="text-muted mb-0">Courses Started</p> <!-- دورة بدأت -->
+                <p class="text-muted mb-0">Courses Started</p> 
             </div>
         </div>
         <div class="col-md-3">
             <div class="stats-card text-center p-4">
                 <i class="fas fa-star fa-3x text-warning mb-3"></i>
                 <h3 class="fw-bold">{{ profile_completion }}%</h3>
-                <p class="text-muted mb-0">Profile Completion</p> <!-- اكتمال الملف -->
+                <p class="text-muted mb-0">Profile Completion</p> 
             </div>
         </div>
     </div>
 
     <div class="row">
         <!-- Main Content -->
-        <!-- المحتوى الرئيسي -->
+        
         <div class="col-lg-8">
             <!-- Latest Test Results -->
-            <!-- نتائج الاختبارات الأخيرة -->
+            
             <div class="card shadow-sm border-0 mb-4">
                 <div class="card-header bg-primary text-white">
-                    <h5 class="mb-0"><i class="fas fa-chart-line me-2"></i>Your Test Results</h5> <!-- نتائج اختباراتك -->
+                    <h5 class="mb-0"><i class="fas fa-chart-line me-2"></i>Your Test Results</h5> 
                 </div>
                 <div class="card-body">
                     {% if test_results %}
@@ -80,7 +80,7 @@
                                 <div>
                                     <span class="badge bg-success">{{ result.test_score }}%</span>
                                     <a href="{% url 'tests:analysis_results' result.id %}" class="btn btn-sm btn-outline-primary ms-2">
-                                        <i class="fas fa-eye me-1"></i>View <!-- عرض -->
+                                        <i class="fas fa-eye me-1"></i>View 
                                     </a>
                                 </div>
                             </div>
@@ -90,9 +90,9 @@
                     {% else %}
                     <div class="text-center py-5">
                         <i class="fas fa-clipboard-list fa-4x text-muted mb-3"></i>
-                        <h5 class="text-muted">You haven't completed any tests yet</h5> <!-- لم تكمل أي اختبار بعد -->
+                        <h5 class="text-muted">You haven't completed any tests yet</h5> 
                         <a href="{% url 'tests:test_home' %}" class="btn btn-primary mt-3">
-                            <i class="fas fa-play me-2"></i>Start Test Now <!-- ابدأ الاختبار الآن -->
+                            <i class="fas fa-play me-2"></i>Start Test Now 
                         </a>
                     </div>
                     {% endif %}
@@ -100,10 +100,10 @@
             </div>
 
             <!-- Recommended Majors -->
-            <!-- التخصصات الموصى بها -->
+            
             <div class="card shadow-sm border-0 mb-4">
                 <div class="card-header bg-success text-white">
-                    <h5 class="mb-0"><i class="fas fa-graduation-cap me-2"></i>Recommended Majors</h5> <!-- التخصصات الموصى بها -->
+                    <h5 class="mb-0"><i class="fas fa-graduation-cap me-2"></i>Recommended Majors</h5> 
                 </div>
                 <div class="card-body">
                     {% if recommended_majors %}
@@ -113,12 +113,12 @@
                             <div class="major-rec-card p-3 rounded border">
                                 <div class="d-flex justify-content-between align-items-start">
                                     <div>
-                                        <h6 class="fw-bold text-primary">{{ rec.major.name_ar }}</h6> <!-- قد يحتاج هذا لتعديل لعرض الاسم بالإنجليزية إذا توفر -->
+                                        <h6 class="fw-bold text-primary">{{ rec.major.name_ar }}</h6> 
                                         <p class="text-muted small mb-2">{{ rec.major.description|truncatewords:12 }}</p>
-                                        <span class="badge bg-success">{{ rec.match_percentage }}% Match</span> <!-- توافق -->
+                                        <span class="badge bg-success">{{ rec.match_percentage }}% Match</span> 
                                     </div>
                                     <a href="{% url 'majors:major_detail' rec.major.id %}" class="btn btn-sm btn-outline-primary">
-                                        Details <!-- تفاصيل -->
+                                        Details 
                                     </a>
                                 </div>
                             </div>
@@ -127,17 +127,17 @@
                     </div>
                     {% else %}
                     <div class="text-center py-4">
-                        <p class="text-muted">Complete the test to get personalized recommendations</p> <!-- أكمل الاختبار للحصول على توصيات مخصصة -->
+                        <p class="text-muted">Complete the test to get personalized recommendations</p> 
                     </div>
                     {% endif %}
                 </div>
            </div>
 
             <!-- Activity Timeline -->
-            <!-- الجدول الزمني للنشاط -->
+            
             <div class="card shadow-sm border-0">
                 <div class="card-header bg-info text-white">
-                    <h5 class="mb-0"><i class="fas fa-history me-2"></i>Recent Activity</h5> <!-- النشاط الأخير -->
+                    <h5 class="mb-0"><i class="fas fa-history me-2"></i>Recent Activity</h5> 
                 </div>
                 <div class="card-body">
                     <div class="timeline">
@@ -155,7 +155,7 @@
                         </div>
                         {% endfor %}
                         {% else %}
-                        <p class="text-muted text-center">No activity yet</p> <!-- لا يوجد نشاط حتى الآن -->
+                        <p class="text-muted text-center">No activity yet</p> 
                         {% endif %}
                     </div>
                 </div>
@@ -165,72 +165,72 @@
         <!-- Sidebar -->
         <div class="col-lg-4">
             <!-- Profile Card -->
-            <!-- بطاقة الملف الشخصي -->
+            
             <div class="card shadow-sm border-0 mb-4">
                 <div class="card-header bg-dark text-white">
-                    <h5 class="mb-0"><i class="fas fa-user me-2"></i>Profile</h5> <!-- الملف الشخصي -->
+                    <h5 class="mb-0"><i class="fas fa-user me-2"></i>Profile</h5> 
                 </div>
                 <div class="card-body">
                     <div class="profile-info">
                         <div class="mb-3">
-                            <small class="text-muted">Name</small> <!-- الاسم -->
+                            <small class="text-muted">Name</small> 
                             <p class="mb-0 fw-bold">{{ user.get_full_name|default:user.username }}</p>
                         </div>
                         <div class="mb-3">
-                            <small class="text-muted">Email</small> <!-- البريد الإلكتروني -->
+                            <small class="text-muted">Email</small> 
                             <p class="mb-0">{{ user.email }}</p>
                         </div>
                         {% if user.date_of_birth %}
                         <div class="mb-3">
-                            <small class="text-muted">Date of Birth</small> <!-- تاريخ الميلاد -->
+                            <small class="text-muted">Date of Birth</small> 
                             <p class="mb-0">{{ user.date_of_birth|date:"d/m/Y" }}</p>
                         </div>
                         {% endif %}
                         <div class="mb-3">
-                            <small class="text-muted">Member Since</small> <!-- عضو منذ -->
+                            <small class="text-muted">Member Since</small> 
                             <p class="mb-0">{{ user.date_joined|date:"F Y" }}</p>
                         </div>
                     </div>
                     <a href="{% url 'accounts:profile' %}" class="btn btn-outline-primary w-100">
-                        <i class="fas fa-edit me-2"></i>Edit Profile <!-- تعديل الملف -->
+                        <i class="fas fa-edit me-2"></i>Edit Profile 
                     </a>
                 </div>
             </div>
 
             <!-- Quick Actions -->
-            <!-- إجراءات سريعة -->
+            
             <div class="card shadow-sm border-0 mb-4">
                 <div class="card-header bg-warning text-dark">
-                    <h5 class="mb-0"><i class="fas fa-bolt me-2"></i>Quick Actions</h5> <!-- إجراءات سريعة -->
+                    <h5 class="mb-0"><i class="fas fa-bolt me-2"></i>Quick Actions</h5> 
                 </div>
                 <div class="card-body">
                     <div class="d-grid gap-2">
                         <a href="{% url 'tests:test_home' %}" class="btn btn-primary">
-                            <i class="fas fa-clipboard-list me-2"></i>New Test <!-- اختبار جديد -->
+                            <i class="fas fa-clipboard-list me-2"></i>New Test 
                         </a>
                         <a href="{% url 'majors:majors_list' %}" class="btn btn-success">
-                            <i class="fas fa-university me-2"></i>Majors <!-- التخصصات -->
+                            <i class="fas fa-university me-2"></i>Majors 
                         </a>
                         <a href="{% url 'majors:courses_books' %}" class="btn btn-info">
-                            <i class="fas fa-book me-2"></i>Courses & Books <!-- الدورات والكتب -->
+                            <i class="fas fa-book me-2"></i>Courses & Books 
                         </a>
                         <a href="{% url 'accounts:settings' %}" class="btn btn-secondary">
-                            <i class="fas fa-cog me-2"></i>Settings <!-- الإعدادات -->
+                            <i class="fas fa-cog me-2"></i>Settings 
                         </a>
                     </div>
                 </div>
             </div>
 
             <!-- Progress -->
-            <!-- التقدم -->
+            
             <div class="card shadow-sm border-0">
                 <div class="card-header bg-secondary text-white">
-                    <h5 class="mb-0"><i class="fas fa-tasks me-2"></i>Progress</h5> <!-- التقدم -->
+                    <h5 class="mb-0"><i class="fas fa-tasks me-2"></i>Progress</h5> 
                 </div>
                 <div class="card-body">
                     <div class="mb-3">
                         <div class="d-flex justify-content-between mb-2">
-                            <span class="small">Profile Completion</span> <!-- اكتمال الملف -->
+                            <span class="small">Profile Completion</span> 
                             <span class="small fw-bold">{{ profile_completion }}%</span>
                         </div>
                         <div class="progress">
@@ -239,7 +239,7 @@
                     </div>
                     <div class="mb-3">
                         <div class="d-flex justify-content-between mb-2">
-                            <span class="small">Tests</span> <!-- الاختبارات -->
+                            <span class="small">Tests</span> 
                             <span class="small fw-bold">{{ tests_completed }}/5</span>
                         </div>
                         <div class="progress">

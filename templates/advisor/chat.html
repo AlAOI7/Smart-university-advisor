@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}Chat with Smart Advisor{% endblock %} <!-- الدردشة مع المرشد الذكي -->
+{% block title %}Chat with Smart Advisor{% endblock %} 
 
 {% block extra_css %}
 <style>
@@ -199,16 +199,16 @@
 <div class="container">
     <div class="chat-container">
         <div class="chat-header">
-            <h3><i class="fas fa-robot"></i> Smart Advisor</h3> <!-- المرشد الذكي -->
-            <p class="mb-0">Your AI-powered Academic Advisor</p> <!-- مستشارك الأكاديمي المدعوم بالذكاء الاصطناعي -->
+            <h3><i class="fas fa-robot"></i> Smart Advisor</h3> 
+            <p class="mb-0">Your AI-powered Academic Advisor</p> 
         </div>
         
         <div class="chat-messages" id="chatMessages">
             <div class="message message-ai">
                 <div class="message-bubble">
-                    Hello! I am the Smart Advisor 🎓<br> <!-- مرحباً! أنا المرشد الذكي -->
-                    I will help you choose the right university major for you.<br> <!-- سأساعدك في اختيار التخصص الجامعي المناسب لك -->
-                    Ask me any question about majors or fields of study! <!-- اسألني أي سؤال عن التخصصات أو المجالات الدراسية! -->
+                    Hello! I am the Smart Advisor 🎓<br> 
+                    I will help you choose the right university major for you.<br> 
+                    Ask me any question about majors or fields of study! 
                 </div>
             </div>
         </div>
@@ -228,9 +228,9 @@
                     id="messageInput" 
                     placeholder="Type your question here..." 
                     autocomplete="off"
-                > <!-- اكتب سؤالك هنا... -->
+                > 
                 <button id="sendBtn">
-                    <i class="fas fa-paper-plane"></i> Send <!-- إرسال -->
+                    <i class="fas fa-paper-plane"></i> Send 
                 </button>
             </div>
         </div>
@@ -278,7 +278,7 @@ async function sendMessage() {
     
     try {
         // Send request to server
-        const response = await fetch('{% url "api_chat" %}', {
+        const response = await fetch('{% url "advisor:api_chat" %}', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -304,11 +304,11 @@ async function sendMessage() {
                 data.ai_powered
             );
         } else {
-            addAIMessage('Sorry, an error occurred. Please try again.'); // عذراً، حدث خطأ. الرجاء المحاولة مرة أخرى.
+            addAIMessage('Sorry, an error occurred. Please try again.'); 
         }
     } catch (error) {
         console.error('Error:', error);
-        addAIMessage('Sorry, cannot connect to the server.'); // عذراً، لا يمكن الاتصال بالخادم.
+        addAIMessage('Sorry, cannot connect to the server.'); 
     } finally {
         // Hide typing indicator
         typingIndicator.classList.remove('active');
@@ -342,7 +342,7 @@ function addAIMessage(text, suggestedMajors = [], followUpQuestions = [], aiPowe
     // Add suggested majors
     if (suggestedMajors && suggestedMajors.length > 0) {
         html += `<div class="suggested-majors">
-            <h6><i class="fas fa-graduation-cap"></i> Suggested Majors:</h6> <!-- تخصصات مقترحة: -->
+            <h6><i class="fas fa-graduation-cap"></i> Suggested Majors:</h6> 
             ${suggestedMajors.map(major => 
                 `<span class="major-badge">${major}</span>`
             ).join('')}

@@ -4,7 +4,6 @@
 {% block content %}
 <style>
     /* General Styles */
-    /* تنسيقات عامة */
     .about-page {
         background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
         min-height: 100vh;
@@ -53,7 +52,6 @@
     }
 
     /* Content Cards */
-    /* بطاقات المحتوى */
     .content-section {
         padding: 80px 0;
     }
@@ -116,7 +114,6 @@
     }
 
     /* Goals List */
-    /* قائمة الأهداف */
     .goals-list {
         list-style: none;
         padding: 0;
@@ -162,7 +159,6 @@
     }
 
     /* Team Section */
-    /* فريق العمل */
     .team-section {
         background: #f8f9ff;
         padding: 80px 0;
@@ -264,7 +260,6 @@
     }
 
     /* Conclusion Styles */
-    /* خاتمة */
     .conclusion-section {
         padding: 80px 0;
         background: linear-gradient(135deg, #2c3e50 0%, #4a6491 100%);
@@ -363,10 +358,10 @@
 
 <div class="about-page">
     <!-- Hero Section -->
-    <!-- قسم البطولي -->
+    
     <section class="about-hero">
         <div class="hero-content">
-            <h1>About Us</h1> <!-- من نحن -->
+            <h1>About Us</h1> 
             <p>
                 We are a team of creators and experts who believe that every student deserves the opportunity 
                 to discover their passion and build their future in a field that matches their abilities and interests.
@@ -375,7 +370,7 @@
     </section>
 
     <!-- Project Idea -->
-    <!-- فكرة المشروع -->
+    
     <section class="content-section">
         <div class="container">
             <div class="row justify-content-center">
@@ -384,8 +379,8 @@
                         <div class="section-header">
                             <div class="section-icon">💡</div>
                             <div>
-                                <h2 class="section-title">The Project Idea</h2> <!-- فكرة المشروع -->
-                                <p class="section-subtitle">A vision turned into reality</p> <!-- رؤية تحولت إلى واقع -->
+                                <h2 class="section-title">The Project Idea</h2> 
+                                <p class="section-subtitle">A vision turned into reality</p> 
                             </div>
                         </div>
                         <div class="section-body">
@@ -407,7 +402,7 @@
     </section>
 
     <!-- Project Goals -->
-    <!-- أهداف المشروع -->
+    
     <section class="content-section">
         <div class="container">
             <div class="row justify-content-center">
@@ -416,35 +411,35 @@
                         <div class="section-header">
                             <div class="section-icon">🎯</div>
                             <div>
-                                <h2 class="section-title">Project Goals</h2> <!-- أهداف المشروع -->
-                                <p class="section-subtitle">Our mission towards excellence</p> <!-- رسالتنا نحو التميز -->
+                                <h2 class="section-title">Project Goals</h2> 
+                                <p class="section-subtitle">Our mission towards excellence</p> 
                             </div>
                         </div>
                         <div class="section-body">
                             <ul class="goals-list">
                                 <li class="goal-item">
                                     <span class="goal-number">1</span>
-                                    <span class="goal-text">Helping students discover their scientific and personal inclinations and abilities</span> <!-- مساعدة الطلاب... -->
+                                    <span class="goal-text">Helping students discover their scientific and personal inclinations and abilities</span> 
                                 </li>
                                 <li class="goal-item">
                                     <span class="goal-number">2</span>
-                                    <span class="goal-text">Guiding students towards suitable university majors based on scientific analysis</span> <!-- توجيه الطلاب... -->
+                                    <span class="goal-text">Guiding students towards suitable university majors based on scientific analysis</span> 
                                 </li>
                                 <li class="goal-item">
                                     <span class="goal-number">3</span>
-                                    <span class="goal-text">Providing comprehensive information about university majors and labor market requirements</span> <!-- توفير معلومات... -->
+                                    <span class="goal-text">Providing comprehensive information about university majors and labor market requirements</span> 
                                 </li>
                                 <li class="goal-item">
                                     <span class="goal-number">4</span>
-                                    <span class="goal-text">Alleviating the burden on parents and academic advisors</span> <!-- تخفيف العبء... -->
+                                    <span class="goal-text">Alleviating the burden on parents and academic advisors</span> 
                                 </li>
                                 <li class="goal-item">
                                     <span class="goal-number">5</span>
-                                    <span class="goal-text">Raising the level of job and professional satisfaction among graduates</span> <!-- رفع مستوى الرضا... -->
+                                    <span class="goal-text">Raising the level of job and professional satisfaction among graduates</span> 
                                 </li>
                                 <li class="goal-item">
                                     <span class="goal-number">6</span>
-                                    <span class="goal-text">Building a generation aware of its capabilities and qualified to face future challenges</span> <!-- بناء جيل واعٍ... -->
+                                    <span class="goal-text">Building a generation aware of its capabilities and qualified to face future challenges</span> 
                                 </li>
                             </ul>
                         </div>
@@ -455,15 +450,15 @@
     </section>
 
     <!-- Team Section -->
-    <!-- فريق العمل -->
+    
     <section class="team-section">
         <div class="container">
-            <h2 class="section-title-main">Our Team</h2> <!-- فريق العمل -->
+            <h2 class="section-title-main">Our Team</h2> 
             <div class="team-grid">
                 <div class="team-card">
                     <img src="{% static 'images/team1.jpg' %}" class="team-img" alt="Ahmed Mohamed">
-                    <h3 class="team-name">Ahmed Mohamed</h3> <!-- أحمد محمد -->
-                    <div class="team-role">Backend Developer</div> <!-- مطور الواجهة الخلفية -->
+                    <h3 class="team-name">Ahmed Mohamed</h3> 
+                    <div class="team-role">Backend Developer</div> 
                     <p class="team-bio">
                         Expert in developing smart systems and web applications, 
                         with over 8 years of experience in programming.
@@ -472,8 +467,8 @@
 
                 <div class="team-card">
                     <img src="{% static 'images/team2.jpg' %}" class="team-img" alt="Sarah Abdullah">
-                    <h3 class="team-name">Sarah Abdullah</h3> <!-- سارة عبدالله -->
-                    <div class="team-role">UX Designer</div> <!-- مصممة تجربة المستخدم -->
+                    <h3 class="team-name">Sarah Abdullah</h3> 
+                    <div class="team-role">UX Designer</div> 
                     <p class="team-bio">
                         Specialized in user interface and user experience design, 
                         aiming to make technology easy and accessible to everyone.
@@ -482,8 +477,8 @@
 
                 <div class="team-card">
                     <img src="{% static 'images/team3.jpg' %}" class="team-img" alt="Khaled Ali">
-                    <h3 class="team-name">Khaled Ali</h3> <!-- خالد علي -->
-                    <div class="team-role">Educational Expert</div> <!-- خبير تربوي -->
+                    <h3 class="team-name">Khaled Ali</h3> 
+                    <div class="team-role">Educational Expert</div> 
                     <p class="team-bio">
                         Academic advisor with 15 years of experience in career guidance, 
                         helped hundreds of students successfully choose their majors.
@@ -494,10 +489,10 @@
     </section>
 
     <!-- Conclusion -->
-    <!-- خاتمة -->
+    
     <section class="conclusion-section">
         <div class="conclusion-content">
-            <h2>Our Vision for the Future</h2> <!-- رؤيتنا للمستقبل -->
+            <h2>Our Vision for the Future</h2> 
             <p>
                 We strive to be the primary reference in university and career guidance in the region, 
                 and to contribute to building a generation of youth aware of their abilities, empowered with their skills, 
@@ -505,7 +500,7 @@
             </p>
             
             <div class="vision-statement">
-                <h3>We Believe That...</h3> <!-- نؤمن بأن... -->
+                <h3>We Believe That...</h3> 
                 <p>
                     Education is not just academic achievement, but a journey of self-discovery and skill development. 
                     And the right university choice is the first gateway towards a successful 
@@ -518,10 +513,8 @@
 
 <script>
     // Simple interactive effects
-    // تأثيرات تفاعلية بسيطة
     document.addEventListener('DOMContentLoaded', function() {
         // Effects of element appearance on scroll
-        // تأثير ظهور العناصر عند التمرير
         const observerOptions = {
             threshold: 0.1,
             rootMargin: '0px 0px -50px 0px'
@@ -537,7 +530,6 @@
         }, observerOptions);
 
         // Apply effect to elements
-        // تطبيق التأثير على العناصر
         document.querySelectorAll('.section-card, .team-card').forEach((el) => {
             el.style.opacity = '0';
             el.style.transform = 'translateY(30px)';
@@ -546,7 +538,6 @@
         });
 
         // Digital effect for progress bar in goals
-        // تأثير رقمي لشريط التقدم في الأهداف
         const goalItems = document.querySelectorAll('.goal-item');
         goalItems.forEach((item, index) => {
             item.style.animationDelay = `${index * 0.1}s`;

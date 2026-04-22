@@ -10,18 +10,17 @@ import logging
 from .models import TestCategory, TestQuestion, TestResult, UserAnswer, Question, Choice
 from .question_bank import COMPREHENSIVE_QUESTIONS, get_all_categories
 from advisor.ai_service import AIAdvisor
-# from advisor.huggingface_service import HuggingFaceService  # معطل مؤقتاً
 
 logger = logging.getLogger(__name__)
 
 
 @login_required
 def personality_test_view(request):
-    """عرض اختبار الشخصية الشامل - 10 أسئلة عشوائية"""
+    """Display the comprehensive personality test - 10 random questions"""
     
     import random
     
-    # اختيار 10 أسئلة عشوائية من كل الأسئلة المتاحة
+    # Select 10 random questions from all available questions
     all_questions = COMPREHENSIVE_QUESTIONS
     selected_questions = random.sample(all_questions, min(10, len(all_questions)))
     
@@ -35,9 +34,9 @@ def personality_test_view(request):
 
 @login_required
 def submit_test_view(request):
-    """استقبال وتحليل إجابات الاختبار"""
+    """Receive and analyze test answers"""
     
-    # تسجيل تفصيلي جداً للمساعدة في التشخيص
+    # Detailed logging to help with diagnosis
     import os
     debug_log_path = os.path.join(os.path.dirname(__file__), 'debug_submit.log')
     with open(debug_log_path, 'a', encoding='utf-8') as f:
@@ -53,7 +52,7 @@ def submit_test_view(request):
     try:
         answers_data = {}
         
-        # 1. محاولة القراءة من JSON body
+        # 1. Try reading from JSON body
         if request.body:
             try:
                 body_unicode = request.body.decode('utf-8')
@@ -62,7 +61,7 @@ def submit_test_view(request):
                 
                 body_data = json.loads(body_unicode)
                 
-                # التحقق إذا كانت البيانات هي الإجابات مباشرة
+                # Check if data contains answers directly
                 for key, value in body_data.items():
                     if key.startswith('answer_'):
                         answers_data[key] = value
@@ -73,31 +72,30 @@ def submit_test_view(request):
                 with open(debug_log_path, 'a', encoding='utf-8') as f:
                     f.write(f"JSON body parsing failed: {e}\n")
 
-        # 2. محاولة من request.POST (Form Data - للتوافقية مع الاختبار القديم والجديد)
+        # 2. Try from request.POST (Form Data - for compatibility with old and new test)
         if not answers_data and request.POST:
             for key, value in request.POST.items():
-                # دعم التنسيق الجديد: answer_X
+                # Support new format: answer_X
                 if key.startswith('answer_'):
                     try:
                         answers_data[key] = json.loads(value)
                     except:
                         answers_data[key] = value
                 
-                # دعم التنسيق القديم: question_X (للتوافقية)
+                # Support old format: question_X (for compatibility)
                 elif key.startswith('question_'):
-                    # تحويل التنسيق القديم للجديد
+                    # Convert old format to new
                     question_index = key.replace('question_', '')
                     choice_id = value
                     
-                    # إنشاء بيانات بتنسيق مشابه للتنسيق الجديد
-                    # سنضع قيمة افتراضية للتحليل
+                    # Create data in similar format to the new format
                     answers_data[f'answer_{question_index}'] = {
                         'question_id': question_index,
                         'question_text': f'Question {question_index}',
                         'choice_index': choice_id,
                         'choice_text': f'Choice {choice_id}',
-                        'traits': 'تحليلي',  # قيمة افتراضية
-                        'value': 5,  # قيمة افتراضية متوسطة
+                        'traits': 'analytical',  # default value
+                        'value': 5,  # default average value
                         'category': 'general'
                     }
             
@@ -109,13 +107,13 @@ def submit_test_view(request):
                 f.write("ERROR: No answers data found\n")
             return JsonResponse({
                 'success': False,
-                'error': 'لم يتم استلام أي إجابات أو التنسيق غير صحيح. يرجى التأكد من الإجابة على كل الأسئلة.'
+                'error': 'No answers were received or the format is incorrect. Please make sure to answer all questions.'
             }, status=400)
         
-        # تحليل الإجابات
+        # Analyze the answers
         analysis_result = analyze_test_answers_v2(request.user, answers_data)
         
-        # حفظ النتائج
+        # Save the results
         test_result = save_test_results_v2(request.user, answers_data, analysis_result)
         
         with open(debug_log_path, 'a', encoding='utf-8') as f:
@@ -138,22 +136,22 @@ def submit_test_view(request):
 
 
 def map_trait_to_arabic(trait_en):
-    """تحويل السمة من الإنجليزية للعربية"""
+    """Map a trait from English to internal key"""
     mapping = {
-        'analytical': 'تحليلي',
-        'creative': 'إبداعي',
-        'social': 'اجتماعي',
-        'organized': 'تنظيمي',
-        'practical': 'عملي'
+        'analytical': 'analytical',
+        'creative': 'creative',
+        'social': 'social',
+        'organized': 'organized',
+        'practical': 'practical'
     }
     return mapping.get(trait_en.lower(), trait_en)
 
 
 def analyze_test_answers_v2(user, answers_data):
-    """تحليل الإجابات باستخدام البيانات المرسلة مباشرة من الفرونت إند"""
+    """Analyze answers using data sent directly from the frontend"""
     
     personality_scores = {
-        'تحليلي': 0, 'إبداعي': 0, 'اجتماعي': 0, 'تنظيمي': 0, 'عملي': 0
+        'analytical': 0, 'creative': 0, 'social': 0, 'organized': 0, 'practical': 0
     }
     trait_counts = {trait: 0 for trait in personality_scores.keys()}
     
@@ -163,17 +161,17 @@ def analyze_test_answers_v2(user, answers_data):
         traits = [t.strip() for t in traits_str.split(',') if t.strip()]
         
         for trait in traits:
-            trait_ar = map_trait_to_arabic(trait)
-            if trait_ar in personality_scores:
-                personality_scores[trait_ar] += value
-                trait_counts[trait_ar] += 1
+            trait_key = map_trait_to_arabic(trait)
+            if trait_key in personality_scores:
+                personality_scores[trait_key] += value
+                trait_counts[trait_key] += 1
     
-    # حساب المتوسط
+    # Calculate the average
     for trait in personality_scores.keys():
         if trait_counts[trait] > 0:
             personality_scores[trait] = personality_scores[trait] / trait_counts[trait]
     
-    # الحصول على توصيات التخصصات
+    # Get major recommendations
     ai_advisor = AIAdvisor()
     full_result = ai_advisor.analyze_user_profile({
         'personality_scores': personality_scores,
@@ -184,40 +182,40 @@ def analyze_test_answers_v2(user, answers_data):
 
 
 def save_test_results_v2(user, answers_data, analysis_result):
-    """حفظ النتائج بتوافق مع البيانات الجديدة"""
+    """Save results compatible with the new data format"""
     
     try:
-        # الحصول على فئة الاختبار
+        # Get the test category
         category, _ = TestCategory.objects.get_or_create(
-            name='اختبار الشخصية',
-            defaults={'description': 'اختبار لتحديد الشخصية والميول الشامل'}
+            name='Personality Test',
+            defaults={'description': 'A comprehensive personality and career interest assessment test'}
         )
         
-        # استخراج البيانات للتلخيص
+        # Extract data for the summary
         personality_analysis = analysis_result.get('personality_analysis', {})
         recommendations = analysis_result.get('recommendations', [])
         
-        # حساب الدرجة (متوسط درجات الشخصية * 10 للمساواة مع 100)
+        # Calculate score (avg personality scores * 10 to scale to 100)
         scores = personality_analysis.get('scores', personality_analysis.get('dominant_traits', {}))
-        if not scores and 'personality_scores' in analysis_result: # fallback
+        if not scores and 'personality_scores' in analysis_result:
              scores = analysis_result['personality_scores']
              
         avg_score = sum(scores.values()) / len(scores) if scores else 0
         total_score = min(100, int(avg_score * 10))
         
-        # ملخص النتائج
-        result_summary = f"نوع الشخصية: {personality_analysis.get('personality_type', 'متوازن')}\n\n"
+        # Result summary
+        result_summary = f"Personality Type: {personality_analysis.get('personality_type', 'Balanced')}\n\n"
         
         strengths = personality_analysis.get('strengths', [])
         if strengths:
-            result_summary += f"نقاط القوة: {', '.join(strengths[:3])}\n\n"
+            result_summary += f"Strengths: {', '.join(strengths[:3])}\n\n"
         
         rec_names = [r.get('major_name', r.get('name', '')) for r in recommendations[:5]]
-        result_summary += f"التوصيات: {', '.join([n for n in rec_names if n])}"
+        result_summary += f"Recommendations: {', '.join([n for n in rec_names if n])}"
         
         recommended_majors = ', '.join([n for n in rec_names if n])
         
-        # إنشاء سجل النتيجة
+        # Create the result record
         test_result = TestResult.objects.create(
             user=user,
             test_category=category,
@@ -226,20 +224,20 @@ def save_test_results_v2(user, answers_data, analysis_result):
             recommended_majors=recommended_majors
         )
         
-        # حفظ الإجابات التفصيلية في قاعدة البيانات
+        # Save detailed answers to the database
         for key, data in answers_data.items():
             try:
                 question_text = data.get('question_text', f"Question {data.get('question_id')}")
                 selected_choice = data.get('choice_text', '')
                 choice_index = data.get('choice_index', '')
                 
-                # إنشاء سجل الإجابة
+                # Create answer record
                 UserAnswer.objects.create(
                     user=user,
                     test_result=test_result,
                     question_text=question_text,
                     selected_choice=selected_choice,
-                    answer=str(choice_index)[:1] # حفظ الفهرس كحرف إذا لزم الأمر
+                    answer=str(choice_index)[:1]
                 )
                 
             except Exception as e:
@@ -253,32 +251,32 @@ def save_test_results_v2(user, answers_data, analysis_result):
         raise
 
 
-def map_category_to_arabic(category_en):
-    """تحويل الفئة من الإنجليزية للعربية"""
+def map_category_to_english(category_en):
+    """Map category from internal key to English label"""
     mapping = {
-        'personality': 'الشخصية',
-        'skills': 'المهارات',
-        'academic': 'الأكاديمي',
-        'goals': 'الأهداف'
+        'personality': 'Personality',
+        'skills': 'Skills',
+        'academic': 'Academic',
+        'goals': 'Goals'
     }
     return mapping.get(category_en, category_en)
 
 
 @login_required
 def test_results_view(request, result_id):
-    """عرض نتائج الاختبار"""
+    """Display test results"""
     
     test_result = get_object_or_404(TestResult, id=result_id, user=request.user)
     
-    # تحليل التوصيات
+    # Parse recommendations
     try:
         if test_result.recommended_majors:
-            # إذا كان JSON
+            # If JSON
             if test_result.recommended_majors.startswith('{') or test_result.recommended_majors.startswith('['):
                 recommended_data = json.loads(test_result.recommended_majors)
                 recommended_majors_list = recommended_data.get('majors', [])
             else:
-                # إذا كان نص عادي مفصول بفواصل
+                # If plain text separated by commas
                 recommended_majors_list = [m.strip() for m in test_result.recommended_majors.split(',') if m.strip()]
         else:
             recommended_majors_list = []
@@ -294,9 +292,9 @@ def test_results_view(request, result_id):
     return render(request, 'tests/results.html', context)
 
 
-# ===== Views للاختبار القديم (للتوافقية) =====
+# ===== Views for the old test (for compatibility) =====
 
 @login_required
 def test_view(request):
-    """إعادة توجيه للاختبار الشامل الجديد"""
+    """Redirect to the new comprehensive test"""
     return redirect('tests:personality_test')

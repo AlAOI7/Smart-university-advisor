@@ -1,11 +1,14 @@
 # advisor/gemini_service.py
+# Uses the new google-genai SDK (replaces deprecated google-generativeai)
 
 try:
-    import google.generativeai as genai
+    from google import genai
+    from google.genai import types
     GEMINI_AVAILABLE = True
 except ImportError:
     GEMINI_AVAILABLE = False
     genai = None
+    types = None
 
 from django.conf import settings
 import json
@@ -13,103 +16,104 @@ from typing import Dict, List, Optional
 import logging
 
 from .training_examples import format_examples_for_prompt, get_examples_for_language
+from .rule_based_ai import RuleBasedAI
 
 logger = logging.getLogger(__name__)
 
+
 class GeminiService:
     """
-    خدمة مركزية للتواصل مع Google Gemini API
-    توفر وظائف لتحليل الاختبارات، توليد التوصيات، والدردشة
+    Central service for communicating with Google Gemini API.
+    Uses the new google-genai SDK (google.genai).
     """
-    
+
+    MODEL_NAME = 'gemini-2.5-flash'
+
     def __init__(self):
-        """تهيئة خدمة Gemini"""
-        # فحص توفر المكتبة أولاً
+        """Initialize Gemini service"""
+        self._fallback_ai = RuleBasedAI()
+
         if not GEMINI_AVAILABLE:
-            logger.warning("google-generativeai library not installed. Using fallback system.")
-            self.model = None
+            logger.warning("google-genai library not installed. Using RuleBasedAI fallback.")
+            self.client = None
             self.is_configured = False
             return
-        
+
         try:
-            api_key = settings.GEMINI_API_KEY
+            api_key = getattr(settings, 'GEMINI_API_KEY', '')
             if not api_key or api_key == 'your_api_key_here':
-                logger.warning("GEMINI_API_KEY غير مكون. سيتم استخدام النظام المحاكي.")
-                self.model = None
+                logger.warning("GEMINI_API_KEY not configured. Using RuleBasedAI fallback.")
+                self.client = None
                 self.is_configured = False
             else:
-                genai.configure(api_key=api_key)
-                self.model = genai.GenerativeModel('gemini-pro')
+                self.client = genai.Client(api_key=api_key)
                 self.is_configured = True
-                logger.info("تم تكوين Gemini API بنجاح")
+                logger.info("Gemini API (google-genai) configured successfully")
         except Exception as e:
-            logger.error(f"خطأ في تكوين Gemini: {str(e)}")
-            self.model = None
+            logger.error(f"Error configuring Gemini: {str(e)}")
+            self.client = None
             self.is_configured = False
-    
+
+    # ------------------------------------------------------------------
+    # Public API
+    # ------------------------------------------------------------------
+
     def generate_content(self, prompt: str) -> str:
-        """
-        توليد محتوى من Gemini
-        
-        Args:
-            prompt: النص المراد إرساله للنموذج
-            
-        Returns:
-            النص المولد من Gemini
-        """
+        """Generate content from Gemini."""
         if not self.is_configured:
-            return self._get_fallback_response(prompt)
-        
+            return self._fallback_ai.chat(prompt)
         try:
-            response = self.model.generate_content(prompt)
+            response = self.client.models.generate_content(
+                model=self.MODEL_NAME,
+                contents=prompt,
+            )
             return response.text
         except Exception as e:
-            logger.error(f"خطأ في توليد المحتوى: {str(e)}")
-            return self._get_fallback_response(prompt)
-    
-    def analyze_test_results(self, user_answers: Dict) -> Dict:
+            logger.error(f"Gemini generate_content error: {e}")
+            return self._fallback_ai.chat(prompt)
+
+    def chat_response(self, message: str, context: Optional[Dict] = None) -> str:
         """
-        تحليل نتائج الاختبار باستخدام Gemini
-        
-        Args:
-            user_answers: قاموس يحتوي على إجابات المستخدم
-            
-        Returns:
-            قاموس يحتوي على التحليل الكامل
+        Respond to a chat message from the user.
+        Bilingual (Arabic/English), diagnostic, accurate.
         """
         if not self.is_configured:
-            return self._get_fallback_analysis()
-        
-        # بناء prompt مفصل للتحليل
-        prompt = self._build_analysis_prompt(user_answers)
-        
+            return self._get_fallback_chat_response(message)
+
+        prompt = self._build_chat_prompt(message, context)
         try:
-            response = self.model.generate_content(prompt)
-            analysis_text = response.text
-            
-            # محاولة استخراج JSON من الرد
-            return self._parse_analysis_response(analysis_text)
-            
+            response = self.client.models.generate_content(
+                model=self.MODEL_NAME,
+                contents=prompt,
+            )
+            return response.text
         except Exception as e:
-            logger.error(f"خطأ في تحليل نتائج الاختبار: {str(e)}")
+            logger.error(f"Gemini chat error: {e}")
+            return self._get_fallback_chat_response(message)
+
+    def analyze_test_results(self, user_answers: Dict) -> Dict:
+        """Analyze personality test results using Gemini."""
+        if not self.is_configured:
             return self._get_fallback_analysis()
-    
+
+        prompt = self._build_analysis_prompt(user_answers)
+        try:
+            response = self.client.models.generate_content(
+                model=self.MODEL_NAME,
+                contents=prompt,
+            )
+            return self._parse_analysis_response(response.text)
+        except Exception as e:
+            logger.error(f"Gemini analyze error: {e}")
+            return self._get_fallback_analysis()
+
     def recommend_majors(self, personality_analysis: Dict, user_interests: List[str]) -> List[Dict]:
-        """
-        التوصية بالتخصصات بناءً على تحليل الشخصية
-        
-        Args:
-            personality_analysis: تحليل الشخصية
-            user_interests: اهتمامات المستخدم
-            
-        Returns:
-            قائمة التخصصات الموصى بها مع النسب والأسباب
-        """
+        """Recommend majors based on personality analysis."""
         if not self.is_configured:
             return self._get_fallback_recommendations()
-        
+
         prompt = f"""
-أنت مستشار أكاديمي خبير في توجيه الطلاب لاختيار التخصص الجامعي المناسب.
+أنت مستشار أكاديمي خبير متخصص في إرشاد الطلاب لاختيار التخصص الجامعي الصحيح.
 
 تحليل الشخصية:
 {json.dumps(personality_analysis, ensure_ascii=False, indent=2)}
@@ -118,12 +122,12 @@ class GeminiService:
 {', '.join(user_interests)}
 
 المطلوب:
-قدّم 5 تخصصات جامعية موصى بها مع:
+قدم 5 تخصصات جامعية موصى بها مع:
 1. اسم التخصص
-2. نسبة المطابقة (0-100%)
+2. نسبة التطابق (0-100%)
 3. 3 أسباب واضحة للتوصية
 4. المهارات المطلوبة
-5. الفرص الوظيفية المتوقعة
+5. فرص العمل المتوقعة
 
 قدم الإجابة بصيغة JSON كالتالي:
 {{
@@ -138,70 +142,88 @@ class GeminiService:
   ]
 }}
 """
-        
         try:
-            response = self.model.generate_content(prompt)
+            response = self.client.models.generate_content(
+                model=self.MODEL_NAME,
+                contents=prompt,
+            )
             return self._parse_recommendations_response(response.text)
         except Exception as e:
-            logger.error(f"خطأ في توليد التوصيات: {str(e)}")
+            logger.error(f"Gemini recommend error: {e}")
             return self._get_fallback_recommendations()
-    
-    def chat_response(self, message: str, context: Optional[Dict] = None) -> str:
-        """
-        الرد على رسالة دردشة من المستخدم
-        
-        Args:
-            message: رسالة المستخدم
-            context: السياق (ملف المستخدم، تاريخ المحادثة، إلخ)
-            
-        Returns:
-            رد الذكاء الاصطناعي
-        """
-        if not self.is_configured:
-            return self._get_fallback_chat_response(message)
-        
-        # بناء prompt مع السياق
-        prompt = self._build_chat_prompt(message, context)
-        
-        try:
-            response = self.model.generate_content(prompt)
-            return response.text
-        except Exception as e:
-            logger.error(f"خطأ في الدردشة: {str(e)}")
-            return self._get_fallback_chat_response(message)
-    
-    # === Helper Methods ===
-    
+
+    # ------------------------------------------------------------------
+    # Prompt Builders
+    # ------------------------------------------------------------------
+
+    def _build_chat_prompt(self, message: str, context: Optional[Dict]) -> str:
+        """Build bilingual, diagnostic, accurate chat prompt."""
+
+        # Build conversation history
+        history_str = ""
+        if context and 'conversation_history' in context:
+            history = context['conversation_history']
+            if history:
+                lines = []
+                for msg in history[-10:]:
+                    label = "الطالب" if msg['role'] == 'user' else "المستشار"
+                    lines.append(f"{label}: {msg['content']}")
+                history_str = "\n".join(lines)
+
+        user_profile_str = ""
+        if context and 'user_profile' in context:
+            user_profile_str = f"\n\nمعلومات الطالب:\n{context['user_profile']}"
+
+        prompt = f"""أنت مستشار أكاديمي ذكي ومتخصص في مساعدة الطلاب على اختيار التخصص الجامعي المناسب.
+أنت تتحدث باللغتين العربية والإنجليزية حسب لغة الطالب.
+
+مهمتك:
+1. تشخيص شخصية الطالب (تحليلي، إبداعي، اجتماعي، تنظيمي، عملي) من خلال الحوار.
+2. تحديد اهتماماته ومهاراته وتفضيلاته من خلال أسئلة ذكية.
+3. اقتراح التخصصات الجامعية الأنسب له مع شرح دقيق للأسباب.
+4. الرد دائماً بأسلوب ودي، مشجّع، ومهني.
+5. إذا كانت المعلومات غير كافية، اطرح سؤالاً واحداً ذكياً لتكملة التشخيص.
+6. تذكر ما قاله الطالب في المحادثة السابقة واستخدمه في تحليلك.
+
+قواعد مهمة:
+- رُد بنفس لغة الطالب (عربي ← عربي، إنجليزي ← إنجليزي).
+- لا تعطِ قائمة طويلة دفعة واحدة — ركّز على 2-3 تخصصات مناسبة مع تبرير واضح.
+- إذا ذكر الطالب مادة أو نشاطاً يحبه، استخدم ذلك مباشرةً في التشخيص.
+- كن دقيقاً وعلمياً في التوصية، وليس عشوائياً.
+{user_profile_str}
+
+سجل المحادثة السابقة:
+{history_str if history_str else "(محادثة جديدة)"}
+
+رسالة الطالب الآن: {message}
+
+ردّك:"""
+        return prompt
+
     def _build_analysis_prompt(self, user_answers: Dict) -> str:
-        """بناء prompt لتحليل نتائج الاختبار مع Few-Shot Examples"""
-        
-        # كشف اللغة من البيانات
+        """Build prompt for test result analysis with Few-Shot Examples."""
         language = self._detect_language(user_answers)
-        
-        # الحصول على الأمثلة التدريبية
         examples = format_examples_for_prompt(language, max_examples=2)
-        
-        if language == "arabic":
-            prompt = f"""
-أنت خبير متخصص في تحليل الشخصية والتوجيه المهني للطلاب الجامعيين.
+
+        prompt = f"""أنت خبير في تحليل الشخصية والإرشاد المهني لطلاب الجامعات.
 
 **مهمتك:** تحليل إجابات الطالب وتقديم توصيات دقيقة ومخصصة.
 
 {examples}
 
-الآن، قم بتحليل إجابات الطالب التالية بنفس الأسلوب:
+الآن، حلّل إجابات الطالب التالية باستخدام نفس الأسلوب:
 
 **بيانات الطالب:**
 {json.dumps(user_answers, ensure_ascii=False, indent=2)}
 
 **التحليل المطلوب:**
 1. **نوع الشخصية**: حدد النوع السائد (تحليلي، إبداعي، اجتماعي، تنظيمي، عملي)
-2. **نقاط القوة**: اذكر 5 نقاط قوة محددة بناءً على الإجابات
+2. **نقاط القوة**: اذكر 5 نقاط قوة محددة مبنية على الإجابات
 3. **الاهتمامات الرئيسية**: حدد أهم 3 مجالات اهتمام
-4. **أسلوب التعلم المفضل**: وصف مختصر
-5. **البيئة الدراسية المناسبة**: وصف البيئة المثالية
+4. **أسلوب التعلم المفضل**: وصف موجز
+5. **بيئة الدراسة المناسبة**: وصف البيئة المثالية
 
-**تنسيق الإجابة (JSON):**
+**صيغة الإجابة (JSON):**
 {{
   "personality_type": "نوع الشخصية",
   "strengths": ["نقطة قوة 1", "نقطة قوة 2", "نقطة قوة 3", "نقطة قوة 4", "نقطة قوة 5"],
@@ -210,145 +232,111 @@ class GeminiService:
   "suitable_environment": "وصف البيئة المناسبة"
 }}
 """
-        else:  # English
-            prompt = f"""
-You are an expert in personality analysis and career guidance for university students.
-
-**Your Task:** Analyze the student's answers and provide accurate, personalized recommendations.
-
-{examples}
-
-Now, analyze the following student's answers using the same approach:
-
-**Student Data:**
-{json.dumps(user_answers, ensure_ascii=False, indent=2)}
-
-**Required Analysis:**
-1. **Personality Type**: Identify the dominant type (analytical, creative, social, organized, practical)
-2. **Strengths**: List 5 specific strengths based on the answers
-3. **Main Interests**: Identify the top 3 areas of interest
-4. **Preferred Learning Style**: Brief description
-5. **Suitable Study Environment**: Description of the ideal environment
-
-**Response Format (JSON):**
-{{
-  "personality_type": "personality type",
-  "strengths": ["strength 1", "strength 2", "strength 3", "strength 4", "strength 5"],
-  "interests": ["interest 1", "interest 2", "interest 3"],
-  "learning_style": "learning style",
-  "suitable_environment": "description of suitable environment"
-}}
-"""
-        
         return prompt
-    
+
     def _detect_language(self, data: Dict) -> str:
-        """
-        كشف اللغة من البيانات
-        Detect language from data
-        """
-        # فحص المفاتيح في القاموس
         data_str = json.dumps(data, ensure_ascii=False).lower()
-        
-        # كلمات عربية شائعة
         arabic_keywords = ['تحليلي', 'إبداعي', 'اجتماعي', 'علوم', 'هندسة', 'طب']
-        # كلمات إنجليزية شائعة
         english_keywords = ['analytical', 'creative', 'social', 'science', 'engineering', 'medicine']
-        
-        arabic_count = sum(1 for word in arabic_keywords if word in data_str)
-        english_count = sum(1 for word in english_keywords if word in data_str)
-        
+        arabic_count = sum(1 for w in arabic_keywords if w in data_str)
+        english_count = sum(1 for w in english_keywords if w in data_str)
         return "arabic" if arabic_count > english_count else "english"
-    
-    def _build_chat_prompt(self, message: str, context: Optional[Dict]) -> str:
-        """بناء prompt للدردشة مع السياق"""
-        context_str = ""
-        if context:
-            if 'user_profile' in context:
-                context_str += f"\nمعلومات الطالب: {context['user_profile']}"
-            if 'conversation_history' in context:
-                context_str += f"\nتاريخ المحادثة: {context['conversation_history']}"
-        
-        prompt = f"""
-أنت مستشار أكاديمي ذكي ومتخصص في مساعدة الطلاب على اختيار التخصص الجامعي المناسب.
 
-{context_str}
+    # ------------------------------------------------------------------
+    # Response Parsers
+    # ------------------------------------------------------------------
 
-رسالة الطالب: {message}
-
-قدّم رداً مفيداً ومشجعاً يساعد الطالب في اتخاذ قراره. كن ودوداً ومحترفاً.
-"""
-        return prompt
-    
     def _parse_analysis_response(self, response_text: str) -> Dict:
-        """استخراج JSON من رد التحليل"""
         try:
-            # محاولة إيجاد JSON في النص
-            start = response_text.find('{')
-            end = response_text.rfind('}') + 1
+            # Strip markdown code fences if present
+            text = response_text.strip()
+            if text.startswith('```'):
+                text = text.split('```')[1]
+                if text.startswith('json'):
+                    text = text[4:]
+            start = text.find('{')
+            end = text.rfind('}') + 1
             if start != -1 and end > start:
-                json_str = response_text[start:end]
-                return json.loads(json_str)
-        except:
+                return json.loads(text[start:end])
+        except Exception:
             pass
-        
-        # إذا فشل، استخدم الرد كنص عادي
         return {
             'personality_type': 'متوازن',
-            'strengths': ['قدرة على التعلم', 'التكيف'],
+            'strengths': ['القدرة على التعلم', 'التكيف', 'حل المشكلات', 'التواصل', 'الإبداع'],
             'interests': ['اهتمامات متنوعة'],
-            'learning_style': 'مرن',
+            'learning_style': 'مرن ومتعدد',
             'suitable_environment': response_text[:200]
         }
-    
+
     def _parse_recommendations_response(self, response_text: str) -> List[Dict]:
-        """استخراج التوصيات من الرد"""
         try:
-            start = response_text.find('{')
-            end = response_text.rfind('}') + 1
+            text = response_text.strip()
+            if text.startswith('```'):
+                text = text.split('```')[1]
+                if text.startswith('json'):
+                    text = text[4:]
+            start = text.find('{')
+            end = text.rfind('}') + 1
             if start != -1 and end > start:
-                json_str = response_text[start:end]
-                data = json.loads(json_str)
+                data = json.loads(text[start:end])
                 return data.get('recommendations', [])
-        except:
+        except Exception:
             pass
-        
         return self._get_fallback_recommendations()
-    
-    # === Fallback Methods (للاستخدام عند عدم توفر API) ===
-    
-    def _get_fallback_response(self, prompt: str) -> str:
-        """رد افتراضي عند عدم توفر API"""
-        return "عذراً، خدمة الذكاء الاصطناعي غير متوفرة حالياً. الرجاء المحاولة لاحقاً."
-    
+
+    # ------------------------------------------------------------------
+    # Fallback Methods
+    # ------------------------------------------------------------------
+
+    def _get_fallback_chat_response(self, message: str) -> str:
+        return self._fallback_ai.chat(message)
+
     def _get_fallback_analysis(self) -> Dict:
-        """تحليل افتراضي"""
+        result = self._fallback_ai.analyze({})
+        pa = result.get('personality_analysis', {})
         return {
-            'personality_type': 'متوازن',
-            'strengths': ['التفكير المنطقي', 'العمل الجماعي', 'حل المشكلات'],
-            'interests': ['التعلم المستمر', 'التكنولوجيا'],
-            'learning_style': 'مرن ومتنوع',
-            'suitable_environment': 'بيئة أكاديمية متنوعة'
+            'personality_type': pa.get('personality_type', 'متوازن'),
+            'strengths': pa.get('strengths', ['التعلم المستمر', 'حل المشكلات', 'التكيف']),
+            'interests': pa.get('top_interests', ['التكنولوجيا', 'العلوم']),
+            'learning_style': pa.get('learning_style', 'مرن ومتنوع'),
+            'suitable_environment': pa.get('suitable_environment', 'بيئة أكاديمية متنوعة')
         }
-    
+
     def _get_fallback_recommendations(self) -> List[Dict]:
-        """توصيات افتراضية"""
         return [
             {
-                'major_name': 'علوم الحاسب',
+                'major_name': 'علوم الحاسب / Computer Science',
+                'match_percentage': 80,
+                'reasons': ['مجال تقني حيوي', 'فرص عمل عالمية واسعة', 'رواتب تنافسية'],
+                'required_skills': ['البرمجة', 'التفكير المنطقي', 'الرياضيات'],
+                'career_opportunities': ['مهندس برمجيات', 'عالم بيانات', 'مهندس ذكاء اصطناعي']
+            },
+            {
+                'major_name': 'إدارة الأعمال / Business Administration',
                 'match_percentage': 75,
-                'reasons': ['مجال واسع', 'فرص عمل كثيرة', 'تطور مستمر'],
-                'required_skills': ['التفكير المنطقي', 'حل المشكلات'],
-                'career_opportunities': ['مبرمج', 'مطور تطبيقات', 'محلل بيانات']
-            }
+                'reasons': ['مجال شامل ومتنوع', 'مهارات قابلة للتطبيق في كل الصناعات', 'فرص ريادة أعمال'],
+                'required_skills': ['التخطيط', 'التواصل', 'القيادة'],
+                'career_opportunities': ['مدير', 'رائد أعمال', 'محلل أعمال']
+            },
+            {
+                'major_name': 'الطب البشري / Medicine',
+                'match_percentage': 72,
+                'reasons': ['مهنة إنسانية وعلمية', 'طلب دائم في سوق العمل', 'استقرار مهني'],
+                'required_skills': ['العلوم', 'التعاطف', 'الدقة'],
+                'career_opportunities': ['طبيب', 'باحث', 'متخصص طبي']
+            },
+            {
+                'major_name': 'الهندسة / Engineering',
+                'match_percentage': 70,
+                'reasons': ['عملي وتحليلي معاً', 'تطبيقات واسعة', 'مدفوع بالابتكار'],
+                'required_skills': ['الرياضيات', 'الفيزياء', 'حل المشكلات'],
+                'career_opportunities': ['مهندس مدني', 'مهندس ميكانيكي', 'مدير مشاريع']
+            },
+            {
+                'major_name': 'التصميم الجرافيكي / Graphic Design',
+                'match_percentage': 68,
+                'reasons': ['إبداع ومهارة', 'سوق رقمي متنامٍ', 'استقلالية مهنية'],
+                'required_skills': ['أدوات التصميم', 'الإبداع', 'التواصل البصري'],
+                'career_opportunities': ['مصمم', 'متخصص علامة تجارية', 'مصمم UI/UX']
+            },
         ]
-    
-    def _get_fallback_chat_response(self, message: str) -> str:
-        """رد افتراضي للدردشة"""
-        responses = [
-            "شكراً على سؤالك! أنصحك باستكشاف التخصصات المختلفة واختيار ما يتناسب مع ميولك.",
-            "هذا سؤال ممتاز. من المهم أن تفكر في شغفك واهتماماتك عند اختيار التخصص.",
-            "دعني أساعدك. ما هي المجالات التي تثير اهتمامك أكثر؟"
-        ]
-        import random
-        return random.choice(responses)

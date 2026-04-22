@@ -16,9 +16,9 @@ class MajorCategory(models.Model):
 
 class Major(models.Model):
     LEVEL_CHOICES = [
-        ('bachelor', 'بكالوريوس'),
-        ('master', 'ماجستير'),
-        ('phd', 'دكتوراه'),
+        ('bachelor', 'Bachelor'),
+        ('master', 'Master'),
+        ('phd', 'PhD'),
     ]
     
     name = models.CharField(max_length=200)
@@ -42,8 +42,8 @@ class Major(models.Model):
 
 class Course(models.Model):
     TYPE_CHOICES = [
-        ('free', 'مجاني'),
-        ('paid', 'مدفوع'),
+        ('free', 'Free'),
+        ('paid', 'Paid'),
     ]
     
     title = models.CharField(max_length=200)
@@ -53,7 +53,7 @@ class Course(models.Model):
     duration = models.CharField(max_length=50)
     price = models.DecimalField(max_digits=10, decimal_places=2, default=0)
     type = models.CharField(max_length=10, choices=TYPE_CHOICES, default='free')
-    language = models.CharField(max_length=50, default='العربية')
+    language = models.CharField(max_length=50, default='Arabic')
     rating = models.DecimalField(max_digits=3, decimal_places=2, default=0)
     major = models.ForeignKey(Major, on_delete=models.SET_NULL, null=True, blank=True, related_name='courses')
     created_at = models.DateTimeField(auto_now_add=True)

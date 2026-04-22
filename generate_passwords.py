@@ -6,7 +6,6 @@ django.setup()
 
 from django.contrib.auth.hashers import make_password
 
-# إنشاء كلمات مرور مشفرة
 passwords = {
     'student (123456)': make_password('123456'),
     'admin (admin123)': make_password('admin123'),

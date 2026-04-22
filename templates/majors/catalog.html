@@ -1,21 +1,43 @@
 {% extends 'base.html' %}
 {% load static %}
 
+{% block extra_css %}
+<style>
+    .search-highlight {
+        background-color: #fff3cd;
+        padding: 2px 4px;
+        border-radius: 3px;
+    }
+    
+    .no-results {
+        text-align: center;
+        padding: 3rem 0;
+    }
+    
+    .search-info {
+        background-color: #e3f2fd;
+        border-left: 4px solid #2196f3;
+        padding: 1rem;
+        margin-bottom: 1rem;
+    }
+</style>
+{% endblock %}
+
 {% block content %}
 <div class="container py-5">
-    <!-- فلترة البحث -->
+    
     <div class="card shadow mb-5">
         <div class="card-body">
             <form method="get" class="row g-3">
                 <div class="col-md-6">
-                    <label for="search" class="form-label">بحث في التخصصات:</label>
+                    <label for="search" class="form-label">Search in Majors:</label>
                     <input type="text" class="form-control" id="search" name="search" 
-                           placeholder="ابحث باسم التخصص أو وصفه..." value="{{ request.GET.search }}">
+                           placeholder="Search by major name or description..." value="{{ request.GET.search }}">
                 </div>
                 <div class="col-md-4">
-                    <label for="category" class="form-label">التصنيف:</label>
+                    <label for="category" class="form-label">Category:</label>
                     <select class="form-select" id="category" name="category">
-                        <option value="">جميع التصنيفات</option>
+                        <option value="">All Categories</option>
                         {% for category in categories %}
                         <option value="{{ category.id }}" 
                                 {% if request.GET.category == category.id|stringformat:"i" %}selected{% endif %}>
@@ -26,15 +48,30 @@
                 </div>
                 <div class="col-md-2 d-flex align-items-end">
                     <button type="submit" class="btn btn-primary w-100">
-                        <i class="fas fa-search me-2"></i> بحث
+                        <i class="fas fa-search me-2"></i> Search
                     </button>
                 </div>
             </form>
         </div>
     </div>
     
-    <!-- نتائج البحث -->
-    <h2 class="mb-4">دليل التخصصات الجامعية</h2>
+    
+    <h2 class="mb-4">University Majors Directory</h2>
+    
+    {% if search_query or selected_category %}
+    <div class="search-info">
+        <h6 class="mb-2">Search Results:</h6>
+        <p class="mb-0">
+            Found <strong>{{ majors.count }}</strong> major(s)
+            {% if search_query %}
+                matching "<strong>{{ search_query }}</strong>"
+            {% endif %}
+            {% if selected_category %}
+                in category "<strong>{{ selected_category.name }}</strong>"
+            {% endif %}
+        </p>
+    </div>
+    {% endif %}
     
     {% if majors %}
     <div class="row">
@@ -50,21 +87,21 @@
                     
                     <div class="mb-3">
                         <small class="text-muted">
-                            <i class="fas fa-graduation-cap me-1"></i>
-                            <strong>طبيعة الدراسة:</strong> {{ major.study_nature|truncatechars:60 }}
+                            <i class="fas fa-clock me-1"></i>
+                            <strong>Duration:</strong> {{ major.duration }}
                         </small>
                     </div>
                     
                     <div class="mb-3">
                         <small class="text-muted">
                             <i class="fas fa-briefcase me-1"></i>
-                            <strong>فرص العمل:</strong> {{ major.job_opportunities|truncatechars:60 }}
+                            <strong>Job Opportunities:</strong> {{ major.job_opportunities|truncatechars:60 }}
                         </small>
                     </div>
                 </div>
                 <div class="card-footer bg-transparent">
                     <a href="{% url 'majors:major_detail' major.id %}" class="btn btn-outline-primary btn-sm">
-                        التفاصيل الكاملة <i class="fas fa-arrow-left ms-2"></i>
+                        Full Details <i class="fas fa-arrow-right ms-2"></i>
                     </a>
                 </div>
             </div>
@@ -72,19 +109,32 @@
         {% endfor %}
     </div>
     {% else %}
-    <div class="alert alert-info">
-        <p class="mb-0">لم يتم العثور على تخصصات تطابق معايير البحث.</p>
+    <div class="no-results">
+        <i class="fas fa-search fa-3x text-muted mb-3"></i>
+        <h4 class="text-muted">No majors found</h4>
+        <p class="text-muted">
+            {% if search_query or selected_category %}
+                Try adjusting your search criteria or browse all majors.
+            {% else %}
+                No majors are currently available in the database.
+            {% endif %}
+        </p>
+        {% if search_query or selected_category %}
+        <a href="{% url 'majors:catalog' %}" class="btn btn-primary">
+            <i class="fas fa-list me-2"></i>View All Majors
+        </a>
+        {% endif %}
     </div>
     {% endif %}
     
-    <!-- ترقيم الصفحات -->
+    
     {% if is_paginated %}
     <nav aria-label="Page navigation" class="mt-4">
         <ul class="pagination justify-content-center">
             {% if page_obj.has_previous %}
             <li class="page-item">
                 <a class="page-link" href="?page={{ page_obj.previous_page_number }}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}{% if request.GET.category %}&category={{ request.GET.category }}{% endif %}">
-                    السابق
+                    Previous
                 </a>
             </li>
             {% endif %}
@@ -104,7 +154,7 @@
             {% if page_obj.has_next %}
             <li class="page-item">
                 <a class="page-link" href="?page={{ page_obj.next_page_number }}{% if request.GET.search %}&search={{ request.GET.search }}{% endif %}{% if request.GET.category %}&category={{ request.GET.category }}{% endif %}">
-                    التالي
+                    Next
                 </a>
             </li>
             {% endif %}
@@ -112,4 +162,47 @@
     </nav>
     {% endif %}
 </div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const searchInput = document.getElementById('search');
+    const categorySelect = document.getElementById('category');
+    const searchForm = searchInput.closest('form');
+    
+    // Auto-submit form when category changes
+    categorySelect.addEventListener('change', function() {
+        searchForm.submit();
+    });
+    
+    // Add search on Enter key
+    searchInput.addEventListener('keypress', function(e) {
+        if (e.key === 'Enter') {
+            e.preventDefault();
+            searchForm.submit();
+        }
+    });
+    
+    // Clear search functionality
+    const clearBtn = document.createElement('button');
+    clearBtn.type = 'button';
+    clearBtn.className = 'btn btn-outline-secondary';
+    clearBtn.innerHTML = '<i class="fas fa-times"></i> Clear';
+    clearBtn.style.marginLeft = '10px';
+    
+    clearBtn.addEventListener('click', function() {
+        searchInput.value = '';
+        categorySelect.value = '';
+        // Redirect to catalog without parameters
+        window.location.href = '{% url "majors:catalog" %}';
+    });
+    
+    // Add clear button if there are search parameters
+    if (searchInput.value || categorySelect.value) {
+        const searchButton = document.querySelector('button[type="submit"]');
+        searchButton.parentNode.appendChild(clearBtn);
+    }
+});
+</script>
 {% endblock %}

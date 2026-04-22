@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}Personality & Aptitude Test - University Advisor{% endblock %} <!-- اختبار الشخصية والميول - University Advisor -->
+{% block title %}Personality & Aptitude Test - University Advisor{% endblock %} 
 
 {% block extra_css %}
 <style>
@@ -271,18 +271,18 @@
 <div class="test-container">
     <!-- Test Header -->
     <div class="test-header">
-        <h1>🎯 Personality and Academic Aptitude Test</h1> <!-- اختبار الشخصية والميول الأكاديمية -->
+        <h1>🎯 Personality and Academic Aptitude Test</h1> 
         <p>
-            Answer 10 questions to help us discover your personality and academic interests. <!-- أجب عن 10 أسئلة لنساعدك في اكتشاف شخصيتك وميولك الأكاديمية. -->
+            Answer 10 questions to help us discover your personality and academic interests. 
             <br>
-            <strong>Expected Time:</strong> 2-3 minutes | You will get new questions on every visit <!-- الوقت المتوقع: 2-3 دقائق | في كل زيارة ستحصل على أسئلة جديدة -->
+            <strong>Expected Time:</strong> 2-3 minutes | You will get new questions on every visit 
         </p>
     </div>
 
     <!-- Progress Bar -->
     <div class="progress-bar-container">
         <div class="progress-info">
-            <span id="progress-text">Answered <span id="current-q">0</span> of <span id="total-q">10</span> questions</span> <!-- تم الإجابة على ... من ... سؤال -->
+            <span id="progress-text">Answered <span id="current-q">0</span> of <span id="total-q">10</span> questions</span> 
             <span id="progress-percent">0%</span>
         </div>
         <div class="progress-bar">
@@ -300,19 +300,19 @@
 
         <div class="navigation-buttons" id="nav-buttons" style="display: none;">
             <button type="submit" class="btn btn-primary" id="submit-btn" disabled>
- ✓ Finish Test <!-- إنهاء الاختبار -->
+ ✓ Finish Test 
             </button>
         </div>
     </form>
 
     <!-- Tips -->
     <div class="tips-section">
-        <h3>💡 Tips for Best Results</h3> <!-- نصائح للحصول على أفضل نتائج -->
+        <h3>💡 Tips for Best Results</h3> 
         <ul>
-            <li>Answer honestly and based on how you actually feel</li> <!-- أجب بصدق وبناءً على ما تشعر به فعلياً -->
-            <li>There are no right or wrong answers</li> <!-- لا توجد إجابات صحيحة أو خاطئة -->
-            <li>Take your time to think before answering</li> <!-- خذ وقتك في التفكير قبل الإجابة -->
-            <li>You can retake the test at any time to get new questions</li> <!-- يمكنك إعادة الاختبار في أي وقت للحصول على أسئلة جديدة -->
+            <li>Answer honestly and based on how you actually feel</li> 
+            <li>There are no right or wrong answers</li> 
+            <li>Take your time to think before answering</li> 
+            <li>You can retake the test at any time to get new questions</li> 
         </ul>
     </div>
 </div>
@@ -326,10 +326,10 @@ const answers = {};
 
 // Categories in English
 const categoryNames = {
-    'personality': 'Personality', // الشخصية
-    'skills': 'Skills', // المهارات
-    'academic': 'Academic Interests', // الميول الأكاديمية
-    'goals': 'Future Goals' // الأهداف المستقبلية
+    'personality': 'Personality', 
+    'skills': 'Skills', 
+    'academic': 'Academic Interests', 
+    'goals': 'Future Goals' 
 };
 
 // Display all questions at once
@@ -402,7 +402,7 @@ document.getElementById('test-form').addEventListener('submit', (e) => {
     // Check if all questions are answered
     const unanswered = questions.length - Object.keys(answers).length;
     if (unanswered > 0) {
-        alert(`Please answer all questions. Remaining: ${unanswered}`); // الرجاء الإجابة على جميع الأسئلة. متبقي: ...
+        alert(`Please answer all questions. Remaining: ${unanswered}`); 
         return;
     }
     
@@ -438,12 +438,12 @@ document.getElementById('test-form').addEventListener('submit', (e) => {
         if (data.success) {
             window.location.href = data.redirect_url;
         } else {
-            alert('Error: ' + (data.error || 'Unknown')); // حدث خطأ: ...
+            alert('Error: ' + (data.error || 'Unknown')); 
         }
     })
     .catch(error => {
         console.error('Error:', error);
-        alert('Error sending. Please try again.'); // حدث خطأ في الإرسال. يرجى المحاولة مرة أخرى.
+        alert('Error sending. Please try again.'); 
     });
 });
 

@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 
-{% block title %}تسجيل الخروج - المرشد الجامعي{% endblock %}
+{% block title %}Logout - University Guide{% endblock %}
 
 {% block content %}
 <div class="container py-5">
@@ -9,15 +9,15 @@
             <div class="card shadow text-center">
                 <div class="card-body p-5">
                     <i class="fas fa-sign-out-alt fa-4x text-muted mb-4"></i>
-                    <h2 class="mb-3">تم تسجيل الخروج بنجاح</h2>
-                    <p class="text-muted mb-4">شكراً لاستخدامك نظام المرشد الجامعي</p>
+                    <h2 class="mb-3">You have been successfully logged out</h2>
+                    <p class="text-muted mb-4">Thank you for using the University Guide system</p>
                     
                     <div class="d-grid gap-2">
                         <a href="{% url 'login' %}" class="btn btn-primary btn-lg">
-                            <i class="fas fa-sign-in-alt me-2"></i>تسجيل الدخول مرة أخرى
+                            <i class="fas fa-sign-in-alt me-2"></i>Log in again
                         </a>
                         <a href="{% url 'home' %}" class="btn btn-outline-secondary">
-                            <i class="fas fa-home me-2"></i>العودة للصفحة الرئيسية
+                            <i class="fas fa-home me-2"></i>Return to homepage
                         </a>
                     </div>
                 </div>

@@ -13,22 +13,18 @@ def generate_daily_reports():
     """توليد تقارير يومية"""
     yesterday = timezone.now() - timedelta(days=1)
     
-    # إحصائيات المستخدمين الجدد
     new_users = User.objects.filter(
         date_joined__gte=yesterday
     ).count()
     
-    # إحصائيات الاختبارات
     new_tests = TestResult.objects.filter(
         completed_at__gte=yesterday
     ).count()
     
-    # إحصائيات التقييمات
     new_reviews = MajorReview.objects.filter(
         created_at__gte=yesterday
     ).count()
     
-    # التخصصات الأكثر بحثاً
     popular_majors = Major.objects.annotate(
         view_count=Count('majorexploration')
     ).filter(
@@ -49,7 +45,6 @@ def generate_daily_reports():
         'total_reviews': MajorReview.objects.count(),
     }
     
-    # حفظ التقرير في قاعدة البيانات أو إرساله بالبريد
     save_report_to_database(report_data)
     
     return report_data

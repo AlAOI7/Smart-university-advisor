@@ -7,16 +7,16 @@
         <div class="col-lg-8 mx-auto">
             <div class="card shadow">
                 <div class="card-header bg-primary text-white">
-                    <h4 class="mb-0"><i class="fas fa-clipboard-list me-2"></i> اختبار الميول والقدرات</h4>
+                    <h4 class="mb-0"><i class="fas fa-clipboard-list me-2"></i> Aptitude and Interests Test</h4>
                 </div>
                 <div class="card-body">
-                    <p class="lead">أجب عن الأسئلة التالية بصدق للحصول على أفضل النتائج.</p>
+                    <p class="lead">Answer the following questions honestly to get the best results.</p>
                     <hr>
                     
                     <form id="testForm">
                         {% for question in questions %}
                         <div class="question-card mb-4 p-3 border rounded">
-                            <h5 class="mb-3">سؤال {{ forloop.counter }}: {{ question.text }}</h5>
+                            <h5 class="mb-3">Question {{ forloop.counter }}: {{ question.text }}</h5>
                             <div class="choices">
                                 {% for choice in question.choices.all %}
                                 <div class="form-check mb-2">
@@ -35,7 +35,7 @@
                         
                         <div class="text-center mt-4">
                             <button type="button" id="submitTest" class="btn btn-primary btn-lg">
-                                <i class="fas fa-paper-plane me-2"></i> احصل على النتائج
+                                <i class="fas fa-paper-plane me-2"></i> Get Results
                             </button>
                         </div>
                     </form>
@@ -49,21 +49,21 @@
 <script>
 $(document).ready(function() {
     $('#submitTest').click(function() {
-        // جمع الإجابات
+        // Collect answers
         var answers = {};
         $('input[type=radio]:checked').each(function() {
             var questionId = $(this).attr('name').replace('question_', '');
             answers[questionId] = $(this).val();
         });
         
-        // التحقق من إجابة جميع الأسئلة
+        // Check if all questions are answered
         var totalQuestions = {{ questions|length }};
         if(Object.keys(answers).length < totalQuestions) {
-            alert('يرجى الإجابة على جميع الأسئلة قبل المتابعة.');
+            alert('Please answer all questions before proceeding.');
             return;
         }
         
-        // إرسال البيانات
+        // Send data
         $.ajax({
             url: "{% url 'tests:submit_test' %}",
             type: 'POST',
@@ -76,11 +76,11 @@ $(document).ready(function() {
                 if(response.success) {
                     window.location.href = "{% url 'tests:test_results' 0 %}".replace('0', response.result_id);
                 } else {
-                    alert('حدث خطأ أثناء معالجة النتائج. يرجى المحاولة مرة أخرى.');
+                    alert('An error occurred while processing the results. Please try again.');
                 }
             },
             error: function() {
-                alert('حدث خطأ في الاتصال. يرجى المحاولة مرة أخرى.');
+                alert('A connection error occurred. Please try again.');
             }
         });
     });

@@ -13,7 +13,6 @@ from majors.models import MajorCategory, Major, Course, Book
 from tests.models import QuestionCategory, Question, Choice
 
 def create_sample_data():
-    # إنشاء مستخدمين عينة
     users = [
         {'username': 'student1', 'email': 'student1@example.com', 'password': 'testpass123'},
         {'username': 'student2', 'email': 'student2@example.com', 'password': 'testpass123'},
@@ -29,7 +28,6 @@ def create_sample_data():
             )
             print(f"✅ تم إنشاء المستخدم: {user.username}")
     
-    # إنشاء فئات التخصصات
     categories_data = [
         {
             'name': 'الهندسة والتكنولوجيا',
@@ -61,7 +59,6 @@ def create_sample_data():
         if created:
             print(f"✅ تم إنشاء فئة: {category.name}")
     
-    # إنشاء تخصصات عينة
     engineering = MajorCategory.objects.get(name='الهندسة والتكنولوجيا')
     medical = MajorCategory.objects.get(name='العلوم الطبية')
     
@@ -88,7 +85,6 @@ def create_sample_data():
             'average_salary': '30,000 - 60,000 ريال',
             'universities': 'جامعة الملك سعود، جامعة الملك عبدالعزيز، جامعة الإمام عبدالرحمن بن فيصل، جامعة طيبة'
         },
-        # يمكن إضافة المزيد من التخصصات هنا
     ]
     
     for major_data in majors_data:
@@ -99,7 +95,6 @@ def create_sample_data():
         if created:
             print(f"✅ تم إنشاء تخصص: {major.name}")
     
-    # إنشاء دورات وكتب عينة
     courses_data = [
         {
             'title': 'مقدمة في البرمجة',

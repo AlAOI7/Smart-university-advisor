@@ -1,7 +1,7 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block title %}Test Results{% endblock %} <!-- نتائج الاختبار -->
+{% block title %}Test Results{% endblock %} 
 
 {% block content %}
 <style>
@@ -165,23 +165,23 @@
     <div class="result-card">
         <div class="success-header">
             <div class="success-icon">🎉</div>
-            <h1>Your answers have been analyzed successfully!</h1> <!-- تم تحليل إجاباتك بنجاح! -->
-            <p>Here are your personality and aptitude test results</p> <!-- إليك نتائج اختبار الشخصية والميول -->
+            <h1>Your answers have been analyzed successfully!</h1> 
+            <p>Here are your personality and aptitude test results</p> 
         </div>
         
         <div class="result-section">
             <div class="section-title">
-                📊 Total Score <!-- الدرجة الإجمالية -->
+                📊 Total Score 
             </div>
             <div class="score-display">
                 <div class="score-number">{{ result.score }}</div>
-                <div class="score-label">out of 100</div> <!-- من 100 -->
+                <div class="score-label">out of 100</div> 
             </div>
         </div>
         
         <div class="result-section">
             <div class="section-title">
-                📝 Results Summary <!-- ملخص النتائج -->
+                📝 Results Summary 
             </div>
             <div class="summary-text">
                 {{ result.result_summary }}
@@ -190,7 +190,7 @@
         
         <div class="result-section">
             <div class="section-title">
-                🎓 Recommended Majors <!-- التخصصات الموصى بها -->
+                🎓 Recommended Majors 
             </div>
             {% if recommended_majors %}
             <div class="majors-grid">
@@ -202,17 +202,17 @@
             </div>
             {% else %}
             <p style="color: #6c757d; text-align: center;">
-                No recommendations available at the moment <!-- لا توجد توصيات متاحة حالياً -->
+                No recommendations available at the moment 
             </p>
             {% endif %}
         </div>
         
         <div class="action-buttons">
             <a href="{% url 'tests:test_home' %}" class="btn btn-secondary">
-                🔄 Retake Test <!-- إعادة الاختبار -->
+                🔄 Retake Test 
             </a>
             <a href="{% url 'home' %}" class="btn btn-primary">
-                🏠 Return to Home <!-- العودة للرئيسية -->
+                🏠 Return to Home 
             </a>
         </div>
     </div>

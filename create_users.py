@@ -1,16 +1,13 @@
 import os
 import django
 
-# تهيئة Django
 os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'university_advisor.settings')
 django.setup()
 
 from django.contrib.auth.models import User
 
-# حذف المستخدمين القدامى إن وجدوا
 User.objects.filter(username__in=['student', 'admin', 'test']).delete()
 
-# إنشاء مستخدم طالب
 student = User.objects.create_user(
     username='student',
     email='student@test.com',
@@ -20,7 +17,6 @@ student = User.objects.create_user(
 )
 print(f'✅ مستخدم: {student.username} / 123456')
 
-# إنشاء مدير النظام
 admin = User.objects.create_superuser(
     username='admin',
     email='admin@test.com',
@@ -30,7 +26,6 @@ admin = User.objects.create_superuser(
 )
 print(f'✅ مدير: {admin.username} / admin123')
 
-# إنشاء مستخدم تجريبي
 test = User.objects.create_user(
     username='test',
     email='test@test.com',

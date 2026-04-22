@@ -11,15 +11,12 @@ print("=" * 60)
 print("📊 إحصائيات لوحة التحكم")
 print("=" * 60)
 
-# إحصائيات الكورسات
 courses_count = Course.objects.count()
 print(f"\n📚 الكورسات: {courses_count}")
 
-# إحصائيات الكتب
 books_count = Book.objects.count()
 print(f"📖 الكتب: {books_count}")
 
-# إحصائيات الأسئلة
 categories_count = QuestionCategory.objects.count()
 questions_count = Question.objects.count()
 choices_count = Choice.objects.count()
@@ -28,7 +25,6 @@ print(f"\n❓ فئات الأسئلة: {categories_count}")
 print(f"❓ الأسئلة: {questions_count}")
 print(f"✅ الخيارات: {choices_count}")
 
-# عرض الأسئلة
 if questions_count > 0:
     print(f"\n📝 آخر 5 أسئلة:")
     for q in Question.objects.all()[:5]:

@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 
-{% block title %}Create Account - Smart University Advisor{% endblock %} <!-- العنوان: إنشاء حساب -->
+{% block title %}Create Account - Smart University Advisor{% endblock %} 
 
 {% block content %}
 <div class="container py-5">
@@ -8,20 +8,20 @@
         <div class="col-md-8">
             <div class="card shadow-sm">
                 <div class="card-header bg-success text-white text-center">
-                    <h4 class="mb-0">Create New Account</h4> <!-- إنشاء حساب جديد -->
+                    <h4 class="mb-0">Create New Account</h4> 
                 </div>
                 <div class="card-body">
                     <div class="row">
                         <div class="col-md-6 mb-4 mb-md-0">
                             <div class="text-center p-4">
                                 <i class="fas fa-user-plus fa-5x text-success mb-4"></i>
-                                <h5 class="mb-3">Join Our Community</h5> <!-- انضم إلى مجتمعنا -->
+                                <h5 class="mb-3">Join Our Community</h5> 
                                 <ul class="list-unstyled text-start">
-                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Free Personality Tests</li> <!-- اختبارات شخصية مجانية -->
-                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>University Majors Guide</li> <!-- دليل التخصصات الجامعية -->
-                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Free Training Courses</li> <!-- دورات تدريبية مجانية -->
-                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Personalized Recommendations</li> <!-- توصيات مخصصة لك -->
-                                    <li><i class="fas fa-check text-success me-2"></i>Track Your Academic Progress</li> <!-- تتبع تقدمك الدراسي -->
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Free Personality Tests</li> 
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>University Majors Guide</li> 
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Free Training Courses</li> 
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Personalized Recommendations</li> 
+                                    <li><i class="fas fa-check text-success me-2"></i>Track Your Academic Progress</li> 
                                 </ul>
                             </div>
                         </div>
@@ -40,25 +40,25 @@
                                 {% endif %}
                                 
                                 <div class="mb-3">
-                                    <label for="{{ form.username.id_for_label }}" class="form-label">Username</label> <!-- اسم المستخدم -->
+                                    <label for="{{ form.username.id_for_label }}" class="form-label">Username</label> 
                                     <input type="text" name="username" id="{{ form.username.id_for_label }}" 
                                            class="form-control" required value="{{ form.username.value|default:'' }}">
                                 </div>
                                 
                                 <div class="mb-3">
-                                    <label for="{{ form.email.id_for_label }}" class="form-label">Email Address</label> <!-- البريد الإلكتروني -->
+                                    <label for="{{ form.email.id_for_label }}" class="form-label">Email Address</label> 
                                     <input type="email" name="email" id="{{ form.email.id_for_label }}" 
                                            class="form-control" required value="{{ form.email.value|default:'' }}">
                                 </div>
                                 
                                 <div class="mb-3">
-                                    <label for="{{ form.password1.id_for_label }}" class="form-label">Password</label> <!-- كلمة المرور -->
+                                    <label for="{{ form.password1.id_for_label }}" class="form-label">Password</label> 
                                     <input type="password" name="password1" id="{{ form.password1.id_for_label }}" 
                                            class="form-control" required>
                                 </div>
                                 
                                 <div class="mb-3">
-                                    <label for="{{ form.password2.id_for_label }}" class="form-label">Confirm Password</label> <!-- تأكيد كلمة المرور -->
+                                    <label for="{{ form.password2.id_for_label }}" class="form-label">Confirm Password</label> 
                                     <input type="password" name="password2" id="{{ form.password2.id_for_label }}" 
                                            class="form-control" required>
                                 </div>
@@ -66,20 +66,20 @@
                                 <div class="form-check mb-4">
                                     <input class="form-check-input" type="checkbox" required id="agreeTerms">
                                     <label class="form-check-label" for="agreeTerms">
-                                        I agree to <a href="#" class="text-primary">Terms of Use</a> and <a href="#" class="text-primary">Privacy Policy</a> <!-- أوافق على شروط الاستخدام وسياسة الخصوصية -->
+                                        I agree to <a href="#" class="text-primary">Terms of Use</a> and <a href="#" class="text-primary">Privacy Policy</a> 
                                     </label>
                                 </div>
                                 
                                 <div class="d-grid gap-2">
                                     <button type="submit" class="btn btn-success btn-lg">
-                                        <i class="fas fa-user-plus me-2"></i>Create Account <!-- إنشاء حساب -->
+                                        <i class="fas fa-user-plus me-2"></i>Create Account 
                                     </button>
                                 </div>
                             </form>
                             
                             <div class="text-center mt-4">
                                 <p class="mb-0">Already have an account? 
-                                    <a href="{% url 'accounts:profile' %}" class="btn btn-primary me-3">Login</a> <!-- لديك حساب بالفعل؟ سجل الدخول -->
+                                    <a href="{% url 'accounts:profile' %}" class="btn btn-primary me-3">Login</a> 
                                 </p>
                             </div>
                         </div>
@@ -120,20 +120,18 @@
 <script>
     document.addEventListener('DOMContentLoaded', function() {
         // Validation for Terms agreement
-        // التأكد من قبول الشروط قبل الإرسال
         const form = document.querySelector('form');
         const checkbox = document.getElementById('agreeTerms');
         
         form.addEventListener('submit', function(e) {
             if (!checkbox.checked) {
                 e.preventDefault();
-                alert('You must agree to the terms and conditions before proceeding'); // يجب الموافقة على الشروط
+                alert('You must agree to the terms and conditions before proceeding'); 
                 checkbox.focus();
             }
         });
         
         // Toggle Password Visibility
-        // إظهار/إخفاء كلمة المرور
         const passwordFields = document.querySelectorAll('input[type="password"]');
         passwordFields.forEach(field => {
             const toggleBtn = document.createElement('button');

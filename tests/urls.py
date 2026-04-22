@@ -5,11 +5,9 @@ from . import views
 app_name = 'tests'
 
 urlpatterns = [
-    # الاختبار الجديد الشامل
     path('personality/', views.personality_test_view, name='personality_test'),
     path('submit/', views.submit_test_view, name='submit_test'),
     path('results/<int:result_id>/', views.test_results_view, name='test_results'),
     
-    # الاختبار القديم (للتوافقية)
     path('', views.test_view, name='test_home'),
 ]

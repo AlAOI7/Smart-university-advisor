@@ -34,9 +34,9 @@ class FAQ(models.Model):
 
 class ContactMessage(models.Model):
     STATUS_CHOICES = [
-        ('new', 'جديد'),
-        ('read', 'تم القراءة'),
-        ('replied', 'تم الرد'),
+        ('new', 'New'),
+        ('read', 'Read'),
+        ('replied', 'Replied'),
     ]
     
     name = models.CharField(max_length=100)
@@ -63,8 +63,8 @@ class AIConversation(models.Model):
 
 class AIMessage(models.Model):
     ROLE_CHOICES = [
-        ('user', 'مستخدم'),
-        ('assistant', 'مساعد'),
+        ('user', 'User'),
+        ('assistant', 'Assistant'),
     ]
     
     conversation = models.ForeignKey(AIConversation, on_delete=models.CASCADE, related_name='messages')

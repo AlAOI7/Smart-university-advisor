@@ -3,27 +3,37 @@
 import os
 from pathlib import Path
 
-# تحميل متغيرات البيئة من ملف .env (اختياري)
+# Use PyMySQL as MySQL driver and bypass MariaDB 10.4 compatibility issues
+try:
+    import pymysql
+    pymysql.install_as_MySQLdb()
+
+    # 1) Skip MariaDB >= 10.5 version check
+    from django.db.backends.base import base as _base
+    _base.BaseDatabaseWrapper.check_database_version_supported = lambda self: None
+
+    # 2) Disable RETURNING clause - not supported in MariaDB 10.4
+    from django.db.backends.mysql import features as _mysql_features
+    _mysql_features.DatabaseFeatures.can_return_columns_from_insert = False
+    _mysql_features.DatabaseFeatures.can_return_rows_from_bulk_insert = False
+except ImportError:
+    pass
+
 # Load environment variables from .env file (optional)
 try:
     from dotenv import load_dotenv
     load_dotenv()
 except ImportError:
-    # python-dotenv غير مثبت، سنستخدم متغيرات النظام فقط
     pass
 
-# تحديد المجلد الرئيسي للمشروع
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# مفتاح الأمان (يجب تغييره عند النشر)
 SECRET_KEY = 'your-secret-key-here'
 
-# وضع التصحيح (يجب أن يكون False عند النشر)
 DEBUG = True
 
 ALLOWED_HOSTS = []
 
-# التطبيقات المثبتة
 INSTALLED_APPS = [
     'django.contrib.admin',
     'django.contrib.auth',
@@ -33,18 +43,15 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'django.contrib.humanize',
     
-    # التطبيقات المخصصة (Custom Apps)
-    'accounts',  # إدارة الحسابات
-    'advisor',   # نظام الإرشاد
-    'majors',    # إدارة التخصصات
-    'tests',     # نظام الاختبارات
+    'accounts',
+    'advisor',
+    'majors',
+    'tests',
     
-    # حزم خارجية (External Packages)
     # 'crispy_forms',
     # 'crispy_bootstrap5',
 ]
 
-# البرامج الوسيطة (Middleware)
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
@@ -55,14 +62,12 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
-# ملف إعدادات العناوين (URLs)
 ROOT_URLCONF = 'university_advisor.urls'
 
-# إعدادات القوالب (Templates)
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [os.path.join(BASE_DIR, 'templates')], # مجلد القوالب
+        'DIRS': [os.path.join(BASE_DIR, 'templates')],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -75,57 +80,63 @@ TEMPLATES = [
     },
 ]
 
-# تطبيق WSGI
 WSGI_APPLICATION = 'university_advisor.wsgi.application'
 
-# قاعدة البيانات - SQLite مؤقتاً
-# Database Configuration
+# Database Configuration - MySQL (MariaDB via XAMPP)
 DATABASES = {
     'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+        'ENGINE': 'django.db.backends.mysql',
+        'NAME': os.getenv('DB_NAME', 'university_advisor'),
+        'USER': os.getenv('DB_USER', 'root'),
+        'PASSWORD': os.getenv('DB_PASSWORD', ''),
+        'HOST': os.getenv('DB_HOST', '127.0.0.1'),
+        'PORT': os.getenv('DB_PORT', '3306'),
+        'OPTIONS': {
+            'charset': 'utf8mb4',
+        },
     }
 }
 
-# التحقق من كلمات المرور
+# Django 5 password hashers
+PASSWORD_HASHERS = [
+    'django.contrib.auth.hashers.PBKDF2PasswordHasher',
+    'django.contrib.auth.hashers.PBKDF2SHA1PasswordHasher',
+    'django.contrib.auth.hashers.Argon2PasswordHasher',
+    'django.contrib.auth.hashers.BCryptSHA256PasswordHasher',
+    'django.contrib.auth.hashers.ScryptPasswordHasher',
+]
+
 AUTH_PASSWORD_VALIDATORS = [
     {
         'NAME': 'django.contrib.auth.password_validation.MinimumLengthValidator',
         'OPTIONS': {
-            'min_length': 6,  # الحد الأدنى 6 أحرف
+            'min_length': 6,
         }
     },
 ]
 
-# إعدادات اللغة والتوقيت
 # Language and Timezone Settings
-LANGUAGE_CODE = 'en-us' # تم التغيير إلى الإنجليزية
-TIME_ZONE = 'Asia/Riyadh' # التوقيت: الرياض
-USE_I18N = True # تفعيل التدويل
-USE_L10N = True # تفعيل التوطين
-USE_TZ = True # استخدام التوقيت المنطقة
+LANGUAGE_CODE = 'en-us'
+TIME_ZONE = 'Asia/Riyadh'
+USE_I18N = True
+USE_L10N = True
+USE_TZ = True
 
-# الملفات الثابتة (Static Files)
 STATIC_URL = 'static/'
 STATICFILES_DIRS = [os.path.join(BASE_DIR, 'static')]
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
-# ملفات الوسائط (Media Files)
 MEDIA_URL = '/media/'
 MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 
-# إعدادات تسجيل الدخول والخروج
-LOGIN_REDIRECT_URL = 'home' # التوجيه بعد تسجيل الدخول
-LOGOUT_REDIRECT_URL = 'home' # التوجيه بعد تسجيل الخروج
-LOGIN_URL = 'login' # رابط صفحة تسجيل الدخول
+LOGIN_REDIRECT_URL = 'home'
+LOGOUT_REDIRECT_URL = 'home'
+LOGIN_URL = 'accounts:login'
 
-# الحقل التلقائي للمفاتيح الأساسية
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
-# إعدادات Google Gemini API
-GEMINI_API_KEY = os.getenv('GEMINI_API_KEY', 'your_api_key_here')
+GEMINI_API_KEY = os.getenv('GEMINI_API_KEY', 'AIzaSyCvU_kJpUSVz5dAzO9qAQcDgMMW7MoEfgQ')
 
-# إعدادات التسجيل (Logging)
 LOGGING = {
     'version': 1,
     'disable_existing_loggers': False,

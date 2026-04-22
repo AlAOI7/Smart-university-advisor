@@ -15,25 +15,25 @@ logger = logging.getLogger(__name__)
 
 class AIChatService:
     def __init__(self):
-        # استخدام Gemini بدلاً من OpenAI
+        # Use Gemini instead of OpenAI
         self.gemini = GeminiService()
         
     def get_response(self, message, context=None):
-        """الحصول على رد من نموذج الذكاء الاصطناعي"""
+        """Get a response from the AI model"""
         
-        # استخدام Gemini للحصول على رد ذكي
+        # Use Gemini to get a smart response
         if self.gemini.is_configured:
             try:
-                # بناء السياق من قاعدة البيانات
+                # Build context from the database
                 enhanced_context = self._build_enhanced_context(context)
                 
-                # الحصول على رد من Gemini
+                # Get response from Gemini
                 ai_response = self.gemini.chat_response(message, enhanced_context)
                 
-                # استخراج التخصصات من الرد
+                # Extract majors from the response
                 suggested_majors = self._extract_majors_from_response(ai_response)
                 
-                # توليد أسئلة متابعة ذكية
+                # Generate smart follow-up questions
                 follow_up = self._generate_smart_follow_up(message, ai_response)
                 
                 return {
@@ -43,16 +43,16 @@ class AIChatService:
                     'ai_powered': True
                 }
             except Exception as e:
-                logger.error(f"خطأ في Gemini Chat: {str(e)}")
-                # الرجوع للنظام المحاكي
+                logger.error(f"Gemini Chat Error: {str(e)}")
+                # Fall back to simulated system
         
-        # النظام المحاكي (الأصلي)
+        # Simulated system (fallback)
         responses = [
-            "بناءً على إجاباتك، أرى أنك تمتلك مهارات تحليلية قوية. هل تفكر في التخصصات الهندسية أو العلمية؟",
-            "اهتماماتك تشير إلى ميول إبداعية. ما رأيك في استكشاف تخصصات مثل التصميم أو الإعلام؟",
-            "لاحظت أن لديك مهارات اجتماعية ممتازة. التخصصات في مجال العلوم الإنسانية قد تناسبك.",
-            "مهاراتك التنظيمية قوية. هل فكرت في تخصصات إدارة الأعمال أو المحاسبة؟",
-            "بناءً على شخصيتك العملية، التخصصات الطبية أو الهندسية التطبيقية قد تكون مناسبة لك."
+            "Based on your answers, I can see you have strong analytical skills. Have you considered Engineering or Science majors?",
+            "Your interests indicate creative tendencies. What do you think about exploring Design or Media majors?",
+            "I noticed you have excellent social skills. Humanities majors might suit you well.",
+            "Your organizational skills are strong. Have you thought about Business Administration or Accounting?",
+            "Based on your practical personality, Medical or Applied Engineering majors could be a great fit for you."
         ]
         
         return {
@@ -63,13 +63,13 @@ class AIChatService:
         }
     
     def _build_enhanced_context(self, context):
-        """بناء سياق محسن من قاعدة البيانات"""
+        """Build enhanced context from the database"""
         enhanced = {}
         
         if context:
             enhanced.update(context)
         
-        # إضافة معلومات عن التخصصات المتوفرة
+        # Add information about available majors
         try:
             majors = Major.objects.all()[:10]
             major_names = [m.name for m in majors]
@@ -80,8 +80,8 @@ class AIChatService:
         return enhanced
     
     def _extract_majors_from_response(self, response_text):
-        """استخراج أسماء التخصصات from الرد"""
-        # محاولة العثور على أسماء تخصصات في النص
+        """Extract major names from the response"""
+        # Try to find major names in the text
         try:
             majors = Major.objects.all()
             mentioned_majors = []
@@ -95,24 +95,24 @@ class AIChatService:
             return []
     
     def _generate_smart_follow_up(self, user_message, ai_response):
-        """توليد أسئلة متابعة ذكية بناءً على السياق"""
+        """Generate smart follow-up questions based on context"""
         questions = [
-            "هل تريد معرفة المزيد عن متطلبات هذا التخصص؟",
-            "ما هو أسلوب التعلم المفضل لديك؟",
-            "هل لديك أي تحفظات أو مخاوف بخصوص هذا التخصص؟",
-            "هل تفضل دراسة التخصصات النظرية أم العملية؟"
+            "Would you like to know more about this major's requirements?",
+            "What is your preferred learning style?",
+            "Do you have any concerns or reservations about this major?",
+            "Do you prefer theoretical or practical study fields?"
         ]
         
         return random.sample(questions, min(2, len(questions)))
     
     def get_suggested_majors(self, user_message):
-        """استخراج التخصصات المقترحة من رسالة المستخدم"""
+        """Extract suggested majors from the user's message"""
         keywords = {
-            'برمجة': ['هندسة الحاسب', 'علوم الحاسب'],
-            'طب': ['الطب البشري', 'طب الأسنان', 'الصيدلة'],
-            'هندسة': ['الهندسة المدنية', 'الهندسة الميكانيكية'],
-            'فن': ['التصميم الجرافيكي', 'الفنون الجميلة'],
-            'تجارة': ['إدارة الأعمال', 'المحاسبة', 'التسويق'],
+            'programming': ['Computer Engineering', 'Computer Science'],
+            'medicine': ['Human Medicine', 'Dentistry', 'Pharmacy'],
+            'engineering': ['Civil Engineering', 'Mechanical Engineering'],
+            'art': ['Graphic Design', 'Fine Arts'],
+            'business': ['Business Administration', 'Accounting', 'Marketing'],
         }
         
         suggestions = []
@@ -123,13 +123,13 @@ class AIChatService:
         return suggestions[:3] if suggestions else []
     
     def generate_follow_up_questions(self):
-        """توليد أسئلة متابعة"""
+        """Generate follow-up questions"""
         questions = [
-            "ما هي المواد الدراسية التي تستمتع بها أكثر؟",
-            "هل تفضل العمل بشكل فردي أم جماعي؟",
-            "ما هي هواياتك خارج الدراسة؟",
-            "هل لديك أي خبرة عملية سابقة؟",
-            "ما هي طموحاتك المهنية المستقبلية؟"
+            "Which subjects do you enjoy studying the most?",
+            "Do you prefer working individually or in a team?",
+            "What are your hobbies outside of studying?",
+            "Do you have any previous work experience?",
+            "What are your future professional ambitions?"
         ]
         
         return random.sample(questions, 2)
@@ -137,14 +137,14 @@ class AIChatService:
 @login_required
 @csrf_exempt
 def chat_with_ai(request):
-    """واجهة المحادثة مع الذكاء الاصطناعي"""
+    """AI chat interface"""
     if request.method == 'POST':
         try:
             data = json.loads(request.body)
             message = data.get('message', '')
             conversation_id = data.get('conversation_id')
             
-            # إنشاء أو استرجاع المحادثة
+            # Create or retrieve the conversation
             if conversation_id:
                 conversation = AIConversation.objects.get(
                     id=conversation_id,
@@ -156,14 +156,14 @@ def chat_with_ai(request):
                     title=message[:50]
                 )
             
-            # حفظ رسالة المستخدم
+            # Save the user's message
             user_message = AIMessage.objects.create(
                 conversation=conversation,
                 role='user',
                 content=message
             )
             
-            # بناء سياق من المحادثة السابقة
+            # Build context from previous conversation
             context = {
                 'conversation_history': [
                     {'role': msg.role, 'content': msg.content}
@@ -171,11 +171,11 @@ def chat_with_ai(request):
                 ]
             }
             
-            # الحصول على الرد من الذكاء الاصطناعي
+            # Get response from AI
             chat_service = AIChatService()
             ai_response = chat_service.get_response(message, context)
             
-            # حفظ رد الذكاء الاصطناعي
+            # Save AI response
             ai_message = AIMessage.objects.create(
                 conversation=conversation,
                 role='assistant',
@@ -192,7 +192,7 @@ def chat_with_ai(request):
             })
             
         except Exception as e:
-            logger.error(f"خطأ في الدردشة: {str(e)}")
+            logger.error(f"Chat Error: {str(e)}")
             return JsonResponse({
                 'success': False,
                 'error': str(e)
@@ -202,7 +202,7 @@ def chat_with_ai(request):
 
 @login_required
 def get_conversations(request):
-    """الحصول على محادثات المستخدم"""
+    """Get user conversations"""
     conversations = AIConversation.objects.filter(
         user=request.user
     ).order_by('-updated_at')
